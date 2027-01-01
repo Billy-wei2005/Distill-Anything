@@ -14,6 +14,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #app{max-width:480px;height:100dvh;min-height:560px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .top{display:flex;gap:10px;justify-content:space-between;padding:12px 16px}
 .cap{height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);padding:0 16px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
+#menuBtn{width:48px;padding:0;justify-content:center}
+#menuBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#menuBtn[aria-expanded=true]{border-color:var(--cyan);color:var(--cyan)}
+[hidden]{display:none!important}
+#menu{flex:1;min-height:0;overflow-y:auto;padding:12px 16px}
+#menu button{width:100%;min-height:49px;padding:0 4px;border:0;border-bottom:1px solid #2B3444;background:none;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
+#menu button span{font-size:14px;font-weight:400;color:var(--soft)}
+#menu button:disabled{color:#9AA6B8;cursor:default}
+#menu [aria-current],#menu [aria-current] span{color:var(--cyan)}
 #word{color:var(--cyan);font-size:17px}
 #count{color:var(--soft);font-weight:400;font-size:14px}
 .video{width:100%;aspect-ratio:16/9;min-height:200px;background:#000;flex:none}
@@ -58,11 +67,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <body>
 <div id="app">
   <div class="top">
-    <button class="cap" id="genre" aria-label="切换题材">全部</button>
+    <button class="cap" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="cap" id="wordBtn" aria-label="切换词组"><span id="word" lang="en"></span><span id="count"></span></button>
   </div>
   <div class="video"><div id="player"></div></div>
   <div class="bars" id="bars"></div>
+  <nav id="menu" aria-label="主菜单" hidden>
+    <button id="goWords" aria-current="page">词汇<span>当前</span></button>
+    <button disabled>短故事<span>策划中</span></button>
+    <button disabled>游戏<span>策划中</span></button>
+    <button disabled>复习<span>策划中</span></button>
+    <button disabled>跟读<span>策划中</span></button>
+    <button disabled>我的<span>策划中</span></button>
+  </nav>
   <div id="swipe">
     <div class="text">
       <div class="src" id="src"></div>
@@ -122,7 +139,6 @@ function lineHTML(en) {
 function draw() {
   const c = cur(), L = list();
   $('word').textContent = word().text; remember();
-  $('genre').textContent = genre === '全部' ? '全部题材' : genre;
   if (!c) { $('count').textContent = ''; $('bars').innerHTML = ''; $('src').textContent = ''; $('lines').textContent = '这些片段暂时都播不了，换个词试试。'; $('json').textContent = ''; return; }
   $('count').textContent = (i + 1) + '/' + L.length;
   $('bars').innerHTML = L.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join('');
@@ -137,6 +153,7 @@ function fit() { const t = $('lines').parentNode; for (const k of [1, .93, .86, 
 addEventListener('resize', fit);
 function param() { const c = cur(); $('json').textContent = JSON.stringify({id: c.id, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
 function load() {
+  if (!$('menu').hidden) menu(false);
   draw(); const c = cur(); if (!c || !ready) return;
   jumping = Date.now();
   const o = {videoId: c.video_id, startSeconds: c.start};
@@ -173,7 +190,10 @@ window.onYouTubeIframeAPIReady = () => {
 };
 $('next').onclick = next;
 $('wordBtn').onclick = () => switchWord(1);
-$('genre').onclick = () => { const g = ['全部', ...new Set(CLIPS.filter(c => c.word === word().id && !dead.has(c.video_id)).map(c => c.genre))]; genre = g[(g.indexOf(genre) + 1) % g.length]; i = 0; load(); };
+// 菜单在视频下方展开，代替字幕区，不遮挡播放器
+function menu(open) { $('menu').hidden = !open; $('swipe').hidden = open; $('menuBtn').setAttribute('aria-expanded', open); if (!open) fit(); }
+$('menuBtn').onclick = () => menu($('menu').hidden);
+$('goWords').onclick = () => menu(false);
 $('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
 $('zhBtn').onclick = () => { showZh = !showZh; $('zhBtn').setAttribute('aria-pressed', showZh); $('zhT').textContent = showZh ? '中文' : '已隐藏'; $('lines').classList.toggle('hide-zh', !showZh); };
 $('speedBtn').onclick = () => { speed = (speed + 1) % SPEEDS.length; $('speedT').textContent = SPEEDS[speed] + '×'; setRate(); };
@@ -221,7 +241,7 @@ addEventListener('wheel', e => {
 }, {passive: false});
 z.addEventListener('wheel', e => {
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; if (Math.abs(e.deltaY) < 25 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); e.deltaY > 0 ? next() : prev(); }, {passive: true});
-addEventListener('keydown', e => { if (e.key === 'ArrowDown') next(); if (e.key === 'ArrowUp') prev(); if (e.key === 'ArrowRight') switchWord(1); if (e.key === 'ArrowLeft') switchWord(-1); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); if (e.key === 'ArrowDown') next(); if (e.key === 'ArrowUp') prev(); if (e.key === 'ArrowRight') switchWord(1); if (e.key === 'ArrowLeft') switchWord(-1); });
 (async () => {
   try {
     const d = await (await fetch('clips.json', {cache: 'no-cache'})).json();
