@@ -123,6 +123,7 @@ function next() {
   if (i < list().length - 1) i++; else { w = (w + 1) % words.length; i = 0; if (!list().length) genre = '全部'; }
   load();
 }
+function hint() { $('hint').textContent = (started ? '' : '点视频开始播放。') + '上滑换下一段，左右滑换词。' + (dead.size ? `已跳过 ${dead.size} 段播不了的。` : ''); }
 function prev() { if (i > 0) { i--; load(); } }
 function switchWord(d) { w = (w + d + words.length) % words.length; i = 0; if (!list().length) genre = '全部'; load(); }
 
@@ -142,8 +143,8 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: {playsinline: 1, rel: 0, start: Math.floor(c.start), cc_load_policy: 0, origin: location.origin},
     events: {
       onReady: () => { ready = true; load(); setInterval(tick, 100); },
-      onStateChange: e => { if (e.data === 1 && !started) { started = true; $('hint').textContent = '上滑换下一段，左右滑换词。'; } },
-      onError: () => { const c = cur(); if (!c) return; dead.add(c.video_id); if (i >= list().length) i = 0; if (!list().length && dead.size < CLIPS.length) { genre = '全部'; if (!list().length) w = (w + 1) % words.length; } load(); }
+      onStateChange: e => { if (e.data === 1) try { player.unloadModule('captions'); } catch (x) {} if ((e.data === 1 || e.data === 3) && !started) { started = true; hint(); } },
+      onError: () => { const c = cur(); if (!c) return; dead.add(c.video_id); hint(); if (i >= list().length) i = 0; if (!list().length && dead.size < CLIPS.length) { genre = '全部'; if (!list().length) w = (w + 1) % words.length; } load(); }
     }
   });
 };
