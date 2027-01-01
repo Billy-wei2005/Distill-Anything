@@ -1,123 +1,3150 @@
 {
-"words": [
-{"id": "figure-out", "text": "figure out", "meaning": "想明白，弄清楚", "forms": ["figure out", "figures out", "figured out", "figuring out", "figure it out", "figured it out"], "level": "medium"},
-{"id": "end-up", "text": "end up", "meaning": "最后落到某个结果、某个地方", "forms": ["end up", "ends up", "ended up", "ending up"], "level": "medium"},
-{"id": "come-up-with", "text": "come up with", "meaning": "想出（主意、办法、说法）", "forms": ["come up with", "comes up with", "came up with", "coming up with"], "level": "medium"},
-{"id": "turn-out", "text": "turn out", "meaning": "结果是，原来是", "forms": ["turn out", "turns out", "turned out", "turning out"], "level": "medium"},
-{"id": "show-up", "text": "show up", "meaning": "出现，到场", "forms": ["show up", "shows up", "showed up", "showing up"], "level": "medium"},
-{"id": "get-over", "text": "get over", "meaning": "走出来，不再在意；（can't get over）至今难以相信", "forms": ["get over", "gets over", "got over", "getting over"], "level": "medium"},
-{"id": "mess-up", "text": "mess up", "meaning": "搞砸，弄糟", "forms": ["mess up", "messes up", "messed up", "messing up", "mess it up", "mess this up"], "level": "medium"},
-{"id": "run-into", "text": "run into", "meaning": "偶然遇到，碰见", "forms": ["run into", "runs into", "ran into", "running into"], "level": "medium"},
-{"id": "put-up-with", "text": "put up with", "meaning": "忍受，容忍", "forms": ["put up with", "puts up with", "putting up with"], "level": "medium"},
-{"id": "get-rid-of", "text": "get rid of", "meaning": "扔掉，摆脱，弄走", "forms": ["get rid of", "gets rid of", "got rid of", "getting rid of"], "level": "medium"},
-{"id": "go-through", "text": "go through", "meaning": "经历（难熬的事）", "forms": ["go through", "goes through", "went through", "gone through", "going through"], "level": "medium"},
-{"id": "make-up-your-mind", "text": "make up your mind", "meaning": "拿定主意，下决心", "forms": ["make up your mind", "made up my mind", "made up your minds"], "level": "medium"},
-{"id": "get-away-with", "text": "get away with", "meaning": "做了坏事却没被追究，逃过惩罚", "forms": ["get away with", "gets away with", "got away with", "getting away with"], "level": "medium"},
-{"id": "work-out", "text": "work out", "meaning": "（事情）顺利解决，有好结果；想出办法", "forms": ["work out", "works out", "worked out", "working out"], "level": "medium"},
-{"id": "let-down", "text": "let (someone) down", "meaning": "让（某人）失望", "forms": ["let you down", "let me down", "let him down", "let them down"], "level": "medium"},
-{"id": "count-on", "text": "count on", "meaning": "指望，依靠", "forms": ["count on", "counts on", "counted on", "counting on"], "level": "medium"},
-{"id": "look-forward-to", "text": "look forward to", "meaning": "期待，盼着", "forms": ["look forward to", "looks forward to", "looked forward to", "looking forward to"], "level": "medium"},
-{"id": "give-up-on", "text": "give up on", "meaning": "对……不抱希望，放弃", "forms": ["give up on", "gives up on", "gave up on", "given up on", "giving up on"], "level": "medium"},
-{"id": "take-a-toll-on", "text": "take a toll on", "meaning": "对……造成损耗、伤害", "forms": ["take a toll", "takes a toll", "took its toll", "taken its toll", "taken a toll", "taking its toll"], "level": "medium"},
-{"id": "find-out", "text": "find out", "meaning": "发现，得知，弄清真相", "forms": ["find out", "finds out", "found out", "finding out"], "level": "medium"}
-],
-"clips": [
-{"id": "figure-out-1", "word": "figure-out", "video_id": "dAzuZ-V81I0", "start": 92.5, "end": 99.5, "genre": "悬疑", "title": "Happy Death Day", "status": "approved", "lines": [{"start": 93, "end": 96, "en": "So I'm supposed to keep dying...", "zh": "所以我得一直死下去……", "target": false}, {"start": 96, "end": 99.5, "en": "until I {figure out} who my killer is?", "zh": "直到我弄清楚是谁杀了我？", "target": true}]},
-{"id": "figure-out-2", "word": "figure-out", "video_id": "QlSAiI3xMh4", "start": 109, "end": 114, "genre": "惊悚", "title": "Snowden", "status": "approved", "lines": [{"start": 109, "end": 114, "en": "This is everything I have. They're gonna {figure out} what I've done.", "zh": "我手里的全在这儿了。他们会查出我做了什么。", "target": true}]},
-{"id": "figure-out-3", "word": "figure-out", "video_id": "45Iuy6YmMBs", "start": 131, "end": 137.5, "genre": "喜剧", "title": "Happiness for Beginners", "status": "approved", "lines": [{"start": 131, "end": 133.8, "en": "...life really takes a toll.", "zh": "……生活真的很消磨人。", "target": false}, {"start": 133.8, "end": 137.5, "en": "You gotta {figure out} a way to fight back.", "zh": "你得想出办法反击。", "target": true}]},
-{"id": "figure-out-4", "word": "figure-out", "video_id": "8KOgi5ENDYQ", "start": 86.5, "end": 91, "genre": "爱情", "title": "Red, White & Royal Blue", "status": "approved", "lines": [{"start": 86.5, "end": 91, "en": "You need to {figure out} if you feel forever about him.", "zh": "你得想清楚，你对他是不是一辈子的感情。", "target": true}]},
-{"id": "end-up-1", "word": "end-up", "video_id": "VOJebaUWRfg", "start": 40.5, "end": 46, "genre": "剧情", "title": "Sully", "status": "approved", "lines": [{"start": 40.5, "end": 46, "en": "Our job is to investigate how a plane {ended up} in the Hudson River.", "zh": "我们的工作是查明飞机怎么会落到哈德逊河里。", "target": true}]},
-{"id": "end-up-2", "word": "end-up", "video_id": "NqgjPRNRDSY", "start": 86, "end": 91, "genre": "犯罪", "title": "American Hustle", "status": "approved", "lines": [{"start": 86, "end": 91, "en": "...how come you {end up} in this room with me right now?", "zh": "……那你现在怎么会落到跟我坐在这屋里？", "target": true}]},
-{"id": "end-up-3", "word": "end-up", "video_id": "zEYkLkJs5g0", "start": 7.4, "end": 13, "genre": "喜剧", "title": "Anger Management", "status": "approved", "lines": [{"start": 7.4, "end": 10.2, "en": "You're having this horrible evening.", "zh": "你们这一晚过得糟透了。", "target": false}, {"start": 10.2, "end": 13, "en": "Now, how do you {end up} kissing again?", "zh": "怎么最后又亲上了？", "target": true}]},
-{"id": "end-up-4", "word": "end-up", "video_id": "vEZ0k5ySLTg", "start": 144, "end": 151, "genre": "爱情", "title": "She's All That", "status": "approved", "lines": [{"start": 144, "end": 148, "en": "I mean, what did you {end up} losing?", "zh": "我是说，你最后失去了什么？", "target": true}, {"start": 148, "end": 151, "en": "My best friend.", "zh": "我最好的朋友。", "target": false}]},
-{"id": "come-up-with-1", "word": "come-up-with", "video_id": "9GQZ2hl5oQY", "start": 99.7, "end": 105.3, "genre": "喜剧", "title": "Roger Dodger", "status": "approved", "lines": [{"start": 100, "end": 102, "en": "and the ways in which he ignores you,", "zh": "还有他无视你的那些方式，", "target": false}, {"start": 102, "end": 103, "en": "I could {come up with} a shtick.", "zh": "我就能想出一套把戏。", "target": true}, {"start": 103, "end": 105, "en": "You'd be helpless to resist.", "zh": "你根本招架不住。", "target": false}]},
-{"id": "come-up-with-2", "word": "come-up-with", "video_id": "MXjGDo4HSIM", "start": 64.7, "end": 73.3, "genre": "奇幻", "title": "Good Omens", "status": "approved", "lines": [{"start": 65, "end": 68, "en": "And just as I'm about to put one into motion,", "zh": "就在我正要把其中一个付诸行动时，", "target": false}, {"start": 68, "end": 73, "en": "they {come up with} something themselves which is so much worse than anything I could have thought of.", "zh": "他们自己就想出了一个，比我能想到的任何东西都糟糕得多。", "target": true}]},
-{"id": "come-up-with-3", "word": "come-up-with", "video_id": "geiS49_p84Q", "start": 167.7, "end": 173.3, "genre": "喜剧", "title": "Liar Liar", "status": "approved", "lines": [{"start": 168, "end": 171, "en": "With the story you {came up with}, I don't think we can lose.", "zh": "有你编的这套说法，我觉得我们不会输。", "target": true}, {"start": 171, "end": 173, "en": "I want to proceed.", "zh": "我要继续打下去。", "target": false}]},
-{"id": "come-up-with-4", "word": "come-up-with", "video_id": "UDEp68pj2_U", "start": 96.6, "end": 102.3, "genre": "喜剧", "title": "Evan Almighty", "status": "approved", "lines": [{"start": 96.9, "end": 97.9, "en": "Here we go.", "zh": "开始吧。", "target": false}, {"start": 97.9, "end": 102, "en": "Gentlemen, I have {come up with} a little construction project for us this weekend.", "zh": "先生们，我给咱们这个周末想了个小小的建造项目。", "target": true}]},
-{"id": "come-up-with-5", "word": "come-up-with", "video_id": "1u9EsW2k-vs", "start": 241.7, "end": 248.3, "genre": "剧情", "title": "Downton Abbey", "status": "approved", "lines": [{"start": 242, "end": 246, "en": "Of course Westminster Abbey is always a good day out.", "zh": "当然，去威斯敏斯特教堂玩一天总是不错的。", "target": false}, {"start": 246, "end": 248, "en": "Well, I'm sure we'll {come up with} something.", "zh": "嗯，我相信我们会想出个主意的。", "target": true}]},
-{"id": "turn-out-1", "word": "turn-out", "video_id": "7uSfWo-jr8o", "start": 26.7, "end": 39.6, "genre": "悬疑", "title": "A Simple Favor", "status": "approved", "lines": [{"start": 27, "end": 32, "en": "And my mom thought she saw ghosts...", "zh": "我妈还以为自己见鬼了……", "target": false}, {"start": 37, "end": 39.3, "en": "And it {turned out} he was my half-brother.", "zh": "结果他是我同父异母的哥哥。", "target": true}]},
-{"id": "turn-out-2", "word": "turn-out", "video_id": "YVTI2vfYJg4", "start": 223.7, "end": 231.3, "genre": "爱情", "title": "The Secret of My Success", "status": "approved", "lines": [{"start": 224, "end": 227, "en": "Well, he was sort of separated when we started.", "zh": "嗯，我们开始的时候，他算是分居了。", "target": false}, {"start": 228, "end": 231, "en": "Yeah, well, it {turned out} to be a lie.", "zh": "是啊，结果那是个谎话。", "target": true}]},
-{"id": "turn-out-3", "word": "turn-out", "video_id": "ANE8j5ay_UU", "start": 75.5, "end": 80.1, "genre": "喜剧", "title": "Saturday Night Live", "status": "approved", "lines": [{"start": 75.8, "end": 79.8, "en": "{Turns out} that I had accidentally taken Jeff Peabody's keys,", "zh": "原来我不小心拿了杰夫·皮博迪的钥匙，", "target": true}]},
-{"id": "turn-out-4", "word": "turn-out", "video_id": "e4-R3JvGdJs", "start": 17.7, "end": 24.3, "genre": "喜剧", "title": "Jimmy Kimmel Live", "status": "approved", "lines": [{"start": 18, "end": 21, "en": "Who poisoned King Joffrey?", "zh": "是谁毒死了乔佛里国王？", "target": false}, {"start": 21, "end": 24, "en": "No one did. It {turned out} to be a bad clam.", "zh": "没人下毒。结果是一只坏掉的蛤蜊。", "target": true}]},
-{"id": "turn-out-5", "word": "turn-out", "video_id": "b_dUdxcXztI", "start": 10.9, "end": 19.0, "genre": "剧情", "title": "Shameless", "status": "approved", "lines": [{"start": 11.2, "end": 18.7, "en": "What's the emergency? I came to tell you some bad news. It {turns out} I'm staying in school.", "zh": "什么急事？我来告诉你一个坏消息。原来我还得继续上学。", "target": true}]},
-{"id": "show-up-1", "word": "show-up", "video_id": "EzjFE2CnTBQ", "start": 42.7, "end": 48.3, "genre": "喜剧", "title": "Daddy's Home 2", "status": "approved", "lines": [{"start": 43, "end": 45, "en": "Well, I guess I'll move to a new town with a better airport.", "zh": "行吧，那我就搬到一个机场好一点的城市去。", "target": false}, {"start": 45, "end": 48, "en": "That way you won't be inconvenienced when you {show up} every five years or so.", "zh": "这样你每五年左右出现一次的时候，就不会觉得不方便了。", "target": true}]},
-{"id": "show-up-2", "word": "show-up", "video_id": "_gwHTYw2ThM", "start": 41.7, "end": 48.3, "genre": "历史", "title": "The King's Speech", "status": "approved", "lines": [{"start": 42, "end": 45, "en": "I don't care what woman you carry on with at night,", "zh": "我不在乎你晚上跟哪个女人来往，", "target": false}, {"start": 45, "end": 48, "en": "as long as you {show up} for duty in the morning.", "zh": "只要你早上准时到岗就行。", "target": true}]},
-{"id": "show-up-3", "word": "show-up", "video_id": "eyhFmH4XHv0", "start": 136.7, "end": 140.3, "genre": "爱情", "title": "That Awkward Moment", "status": "approved", "lines": [{"start": 137, "end": 139, "en": "You have to. It's not even a question.", "zh": "你必须去。这根本不用问。", "target": false}, {"start": 139, "end": 140, "en": "You have to {show up} at that funeral.", "zh": "那场葬礼你必须到场。", "target": true}]},
-{"id": "show-up-4", "word": "show-up", "video_id": "Ss8dY6xXNtI", "start": 99.7, "end": 105.3, "genre": "传记", "title": "Air", "status": "approved", "lines": [{"start": 100, "end": 101.5, "en": "You {show up} at the house?", "zh": "你直接找到家里来？", "target": true}, {"start": 102, "end": 105, "en": "I believe in your son.", "zh": "我相信你儿子。", "target": false}]},
-{"id": "show-up-5", "word": "show-up", "video_id": "dQKaZS9bK5U", "start": 103.7, "end": 109.3, "genre": "剧情", "title": "Blackbird", "status": "approved", "lines": [{"start": 104, "end": 106, "en": "You gonna give me some life advice?", "zh": "你要给我点人生建议吗？", "target": false}, {"start": 106, "end": 109, "en": "The trick is you just {show up} and you give life your best shot.", "zh": "诀窍就是：人先到场，然后尽力去活。", "target": true}]},
-{"id": "get-over-1", "word": "get-over", "video_id": "QnXYFiAXwO8", "start": 157.7, "end": 164.3, "genre": "科幻", "title": "Electric Dreams", "status": "approved", "lines": [{"start": 158, "end": 161, "en": "I feel like a part of me has died.", "zh": "我觉得自己有一部分死掉了。", "target": false}, {"start": 161, "end": 164, "en": "You'll {get over} it.", "zh": "你会走出来的。", "target": true}]},
-{"id": "get-over-2", "word": "get-over", "video_id": "THs9ECU_oU8", "start": 181.7, "end": 185.3, "genre": "动画", "title": "Hercules", "status": "approved", "lines": [{"start": 182, "end": 183, "en": "I'm sorry.", "zh": "对不起。", "target": false}, {"start": 183, "end": 185, "en": "Yeah, he'll {get over} it.", "zh": "没事，他会缓过来的。", "target": true}]},
-{"id": "get-over-3", "word": "get-over", "video_id": "YpuyAxUowl0", "start": 106.7, "end": 114.3, "genre": "校园", "title": "Bring It On: All or Nothing", "status": "approved", "lines": [{"start": 107, "end": 109, "en": "It's irrelevant, Amber.", "zh": "这不重要，安珀。", "target": false}, {"start": 109, "end": 111, "en": "I'm captain now, so {get over} it.", "zh": "现在我是队长，你就接受吧。", "target": true}, {"start": 111, "end": 114, "en": "I am so not over it, Winnie.", "zh": "我可一点都没接受，温妮。", "target": false}]},
-{"id": "get-over-4", "word": "get-over", "video_id": "_DbFZkXD8WA", "start": 40.7, "end": 46.3, "genre": "犯罪", "title": "Mean Streets", "status": "approved", "lines": [{"start": 41, "end": 43, "en": "What are you? A comedian?", "zh": "你算什么？喜剧演员？", "target": false}, {"start": 43, "end": 46, "en": "I can't {get over} the way he just kept going on him.", "zh": "他那样一直不停手，我到现在都不敢相信。", "target": true}]},
-{"id": "get-over-5", "word": "get-over", "video_id": "j6qjibwpEzM", "start": 0, "end": 7.3, "genre": "爱情", "title": "Hannah and Her Sisters", "status": "approved", "lines": [{"start": 0, "end": 7, "en": "Gosh, you really went through a crisis. You know that? How did you {get over} it?", "zh": "天哪，你真是经历了一场危机，你知道吗？你是怎么走出来的？", "target": true}]},
-{"id": "mess-up-1", "word": "mess-up", "video_id": "ky3KiiUK_D0", "start": 17.9, "end": 24.1, "genre": "喜剧", "title": "Friends", "status": "approved", "lines": [{"start": 18.2, "end": 22, "en": "So if I {mess this up}, there's nothing else for dessert?", "zh": "所以如果我搞砸了，就没有别的甜点了？", "target": true}, {"start": 22, "end": 23.8, "en": "You're not going to {mess it up}.", "zh": "你不会搞砸的。", "target": true}]},
-{"id": "mess-up-2", "word": "mess-up", "video_id": "f3mVNXbdOxo", "start": 21.7, "end": 29.3, "genre": "动作", "title": "Spider-Man: Far From Home", "status": "approved", "lines": [{"start": 22, "end": 25, "en": "Pick up, pick up, pick up. Hey, hey!", "zh": "接电话，接电话，接电话。嘿，嘿！", "target": false}, {"start": 25, "end": 29, "en": "I {messed up}. I need a ride.", "zh": "我搞砸了。我需要有人来接我。", "target": true}]},
-{"id": "mess-up-3", "word": "mess-up", "video_id": "DWR02POtCZI", "start": 54.7, "end": 63.3, "genre": "动作", "title": "Ant-Man and the Wasp", "status": "approved", "lines": [{"start": 55, "end": 58, "en": "I wish I could fight bad guys like you.", "zh": "真希望我能像你一样打坏人。", "target": false}, {"start": 60, "end": 63, "en": "I seem to {mess it up} almost every time.", "zh": "我好像几乎每次都搞砸。", "target": true}]},
-{"id": "mess-up-4", "word": "mess-up", "video_id": "UrGvlkRysEU", "start": 263.7, "end": 268.3, "genre": "动画", "title": "The Simpsons", "status": "approved", "lines": [{"start": 264, "end": 266, "en": "I'm sorry I {messed up} your barbecue.", "zh": "对不起，我搞砸了你的烧烤会。", "target": true}, {"start": 266, "end": 268, "en": "I understand, honey.", "zh": "我明白，宝贝。", "target": false}]},
-{"id": "mess-up-5", "word": "mess-up", "video_id": "1A7R247G0To", "start": 41.7, "end": 48.3, "genre": "校园", "title": "Easy A", "status": "approved", "lines": [{"start": 42, "end": 45, "en": "No, that's my fault. I'm so sorry, Olive.", "zh": "不，是我的错。真对不起，奥利芙。", "target": false}, {"start": 45, "end": 48, "en": "I'm sorry, but I, I {messed up}, okay?", "zh": "对不起，但是我，我搞砸了，行吗？", "target": true}]},
-{"id": "run-into-1", "word": "run-into", "video_id": "JORN2hkXLyM", "start": 30.7, "end": 34.3, "genre": "喜剧", "title": "Free Guy", "status": "approved", "lines": [{"start": 31.0, "end": 32.0, "en": "Who are you?", "zh": "你是谁？", "target": false}, {"start": 32.0, "end": 33.0, "en": "We {ran into} each other the other day.", "zh": "我们前几天碰见过。", "target": true}, {"start": 33.0, "end": 34.0, "en": "How did you find me?", "zh": "你怎么找到我的？", "target": false}]},
-{"id": "run-into-2", "word": "run-into", "video_id": "NC9bD9zmdsI", "start": 39.7, "end": 45.3, "genre": "剧情", "title": "Old Acquaintance", "status": "approved", "lines": [{"start": 40.0, "end": 41.0, "en": "What's been going on?", "zh": "出什么事了？", "target": false}, {"start": 41.0, "end": 43.0, "en": "I just {ran into} Deirdre in the hall", "zh": "我刚在走廊碰见迪尔德丽，", "target": true}, {"start": 43.0, "end": 45.0, "en": "and she was almost hysterical.", "zh": "她差点要崩溃了。", "target": false}]},
-{"id": "run-into-3", "word": "run-into", "video_id": "enJJeOqHbqE", "start": 88.7, "end": 92.3, "genre": "爱情", "title": "Along Came Polly", "status": "approved", "lines": [{"start": 89.0, "end": 92.0, "en": "I really feel like I {ran into} Polly for a reason.", "zh": "我真觉得我遇见波莉是有原因的。", "target": true}]},
-{"id": "run-into-4", "word": "run-into", "video_id": "1qOWHnmVDUI", "start": 177.7, "end": 188.3, "genre": "律政", "title": "Suits", "status": "approved", "lines": [{"start": 178.0, "end": 182.5, "en": "I wouldn't have cared what a piece of paper had to say", "zh": "我才不在乎一张纸上怎么写，", "target": false}, {"start": 182.5, "end": 188.0, "en": "because Mr. Ross is the only lawyer I ever {ran into} that ever gave a damn about my son.", "zh": "因为罗斯先生是我遇到过的律师里，唯一真正在乎我儿子的。", "target": true}]},
-{"id": "run-into-5", "word": "run-into", "video_id": "bhJSFUCBafk", "start": 27.7, "end": 32.3, "genre": "犯罪", "title": "Juice", "status": "approved", "lines": [{"start": 28.0, "end": 29.0, "en": "To the basement?", "zh": "去地下室？", "target": false}, {"start": 29.0, "end": 30.0, "en": "Well, before.", "zh": "呃，在那之前。", "target": false}, {"start": 30.0, "end": 32.0, "en": "I {ran into} an old girlfriend.", "zh": "我碰见了一个前女友。", "target": true}]},
-{"id": "put-up-with-1", "word": "put-up-with", "video_id": "1rUG_P1Pv5E", "start": 57.7, "end": 62.3, "genre": "剧情", "title": "Aristotle and Dante", "status": "approved", "lines": [{"start": 58.0, "end": 62.0, "en": "How do you {put up with} this guy?", "zh": "你怎么受得了这家伙？", "target": true}]},
-{"id": "put-up-with-2", "word": "put-up-with", "video_id": "KORZf5JL1hU", "start": 243.7, "end": 253.8, "genre": "动画", "title": "If I Was God", "status": "approved", "lines": [{"start": 244.0, "end": 249.0, "en": "God, I hate it, Augie.", "zh": "天哪，我真讨厌这样，奥吉。", "target": false}, {"start": 249.0, "end": 253.5, "en": "If I was a god, I wouldn't have to {put up with} such useless annoying pests.", "zh": "如果我是神，就不用忍受这些没用又烦人的家伙了。", "target": true}]},
-{"id": "put-up-with-3", "word": "put-up-with", "video_id": "VTQ1yw6mG44", "start": 19.7, "end": 24.3, "genre": "爱情", "title": "Fifty Shades Darker", "status": "approved", "lines": [{"start": 20.0, "end": 23.0, "en": "Well, it's very, uh, blonde.", "zh": "嗯，这可真是，呃，够金的。", "target": false}, {"start": 23.0, "end": 24.0, "en": "How do you {put up with} him?", "zh": "你怎么受得了他？", "target": true}]},
-{"id": "put-up-with-4", "word": "put-up-with", "video_id": "MtlFri-CjkQ", "start": 306.6, "end": 309.2, "genre": "喜剧", "title": "Saturday Night Live", "status": "approved", "lines": [{"start": 306.9, "end": 308.9, "en": "I don't have to {put up with} this.", "zh": "我没必要忍受这个。", "target": true}]},
-{"id": "put-up-with-5", "word": "put-up-with", "video_id": "Zl8bg9tvP9E", "start": 42.4, "end": 47.1, "genre": "爱情", "title": "Call Me by Your Name", "status": "approved", "lines": [{"start": 42.7, "end": 46.8, "en": "Meanwhile, we'll have to {put up with} him for six long weeks.", "zh": "在这期间，我们得忍他漫长的六个星期。", "target": true}]},
-{"id": "get-rid-of-1", "word": "get-rid-of", "video_id": "SD9tCCp1F8s", "start": 163.3, "end": 167.9, "genre": "动作", "title": "Iron Man", "status": "approved", "lines": [{"start": 163.6, "end": 165.6, "en": "I need you to sign this before you get on the plane.", "zh": "我需要你上飞机前把这个签了。", "target": false}, {"start": 165.6, "end": 167.6, "en": "What are you trying to {get rid of} me for? Have you got plans?", "zh": "你干嘛急着把我打发走？你有安排？", "target": true}]},
-{"id": "get-rid-of-2", "word": "get-rid-of", "video_id": "Te4G4EGjidM", "start": 76.7, "end": 83.3, "genre": "犯罪", "title": "Out of Sight", "status": "approved", "lines": [{"start": 77.0, "end": 79.0, "en": "Actually, this is my second favorite outfit.", "zh": "其实，这是我第二喜欢的一套衣服。", "target": false}, {"start": 79.0, "end": 83.0, "en": "I had a first favorite, but it got ruined, and I had to {get rid of} it.", "zh": "我本来有一套最喜欢的，但弄坏了，只好扔掉。", "target": true}]},
-{"id": "get-rid-of-3", "word": "get-rid-of", "video_id": "sLwp9j6sReA", "start": 8.7, "end": 14.3, "genre": "爱情", "title": "Friends with Benefits", "status": "approved", "lines": [{"start": 9.0, "end": 11.0, "en": "Do you think with these new planes, they practically fly themselves?", "zh": "你觉得这些新飞机，是不是差不多能自己飞了？", "target": false}, {"start": 11.0, "end": 14.0, "en": "They could {get rid of} a pilot and use his salary for a hot lunch.", "zh": "他们可以少用一个飞行员，拿他的工资提供热午餐。", "target": true}]},
-{"id": "get-rid-of-4", "word": "get-rid-of", "video_id": "9enPC37mHrM", "start": 28.7, "end": 32.3, "genre": "律政", "title": "The Devil's Advocate", "status": "approved", "lines": [{"start": 29.0, "end": 32.0, "en": "While you're at it, let's {get rid of} number four and six.", "zh": "既然你在弄，就顺便把四号和六号去掉吧。", "target": true}]},
-{"id": "get-rid-of-5", "word": "get-rid-of", "video_id": "FqdhXGD83nQ", "start": 176.7, "end": 181.3, "genre": "喜剧", "title": "Two and a Half Men", "status": "approved", "lines": [{"start": 177.0, "end": 181.0, "en": "Look, we don't feed the seagulls because you can't {get rid of} them.", "zh": "听着，我们不喂海鸥，因为喂了就赶不走了。", "target": true}]},
-{"id": "go-through-1", "word": "go-through", "video_id": "V2hbLZcgRZY", "start": 94.6, "end": 99.2, "genre": "剧情", "title": "Igby Goes Down", "status": "approved", "lines": [{"start": 94.9, "end": 98.9, "en": "I am not going to {go through} this again.", "zh": "我不要再经历一次这种事了。", "target": true}]},
-{"id": "go-through-2", "word": "go-through", "video_id": "13neeWPWnaU", "start": 79.7, "end": 87.3, "genre": "悬疑", "title": "Alert: Missing Persons Unit", "status": "approved", "lines": [{"start": 80.0, "end": 83.0, "en": "For six years I've gone to bed with a heartbreak.", "zh": "六年来，我每晚都带着心碎入睡。", "target": false}, {"start": 84.0, "end": 87.0, "en": "And I won't let these families {go through} what I {went through}.", "zh": "我不会让这些家庭经历我经历过的事。", "target": true}]},
-{"id": "go-through-3", "word": "go-through", "video_id": "AD285KSGGEg", "start": 40.7, "end": 43.3, "genre": "剧情", "title": "Fleishman Is in Trouble", "status": "approved", "lines": [{"start": 41.0, "end": 42.0, "en": "I'm sorry for what you're {going through}.", "zh": "你正在经历这些，我很难过。", "target": true}, {"start": 42.0, "end": 43.0, "en": "Oh, thanks. It's fine.", "zh": "哦，谢谢。没事的。", "target": false}]},
-{"id": "go-through-4", "word": "go-through", "video_id": "yWiMi7eoL6Y", "start": 69.7, "end": 76.3, "genre": "恐怖", "title": "Midsommar", "status": "approved", "lines": [{"start": 70.0, "end": 74.0, "en": "I know what you're {going through}, Dani.", "zh": "我知道你正在经历什么，丹妮。", "target": true}, {"start": 74.0, "end": 76.0, "en": "What am I {going through}?", "zh": "我在经历什么？", "target": true}]},
-{"id": "go-through-5", "word": "go-through", "video_id": "vO2z6nxJW-Q", "start": 12.7, "end": 21.3, "genre": "惊悚", "title": "Restless", "status": "approved", "lines": [{"start": 13.0, "end": 17.0, "en": "And you want to sit here and ask questions about details?", "zh": "你却要坐在这儿问细节？", "target": false}, {"start": 17.0, "end": 21.0, "en": "Ms. Harper, we understand what you're {going through}.", "zh": "哈珀女士，我们理解你正在经历的事。", "target": true}]},
-{"id": "make-up-your-mind-1", "word": "make-up-your-mind", "video_id": "hdIXrF34Bz0", "start": 18.7, "end": 26.3, "genre": "剧情", "title": "Five Easy Pieces", "status": "approved", "lines": [{"start": 19.0, "end": 22.0, "en": "I know what it comes with, but it's not what I want.", "zh": "我知道配的是什么，但那不是我想要的。", "target": false}, {"start": 22.0, "end": 24.0, "en": "I'll come back when you {make up your mind}.", "zh": "等你拿定主意我再来。", "target": true}, {"start": 24.0, "end": 26.0, "en": "Wait a minute. I have {made up my mind}.", "zh": "等一下。我已经拿定主意了。", "target": true}]},
-{"id": "make-up-your-mind-2", "word": "make-up-your-mind", "video_id": "KZtF_gT3Sgg", "start": 0, "end": 8.0, "genre": "喜剧", "title": "Accepted", "status": "approved", "lines": [{"start": 0.0, "end": 4.2, "en": "Mr. Gaines, answer the question.", "zh": "盖恩斯先生，回答问题。", "target": false}, {"start": 4.2, "end": 7.7, "en": "No, I'm not going to answer your question because you guys have already {made up your minds}.", "zh": "不，我不回答你的问题，因为你们早就有结论了。", "target": true}]},
-{"id": "make-up-your-mind-3", "word": "make-up-your-mind", "video_id": "STyAFwX5M-U", "start": 102.7, "end": 106.3, "genre": "爱情", "title": "Gone with the Wind", "status": "approved", "lines": [{"start": 103.0, "end": 106.0, "en": "I {made up my mind} you were the only woman for me, Scarlett.", "zh": "我早就认定，你是我唯一想要的女人，斯嘉丽。", "target": true}]},
-{"id": "make-up-your-mind-4", "word": "make-up-your-mind", "video_id": "WwEo5l_LIdg", "start": 38.7, "end": 44.3, "genre": "剧情", "title": "This Must Be the Place", "status": "approved", "lines": [{"start": 39.0, "end": 42.0, "en": "But I was looking at you, I don't know.", "zh": "可我刚才看着你，我也说不清。", "target": false}, {"start": 42.0, "end": 44.0, "en": "I haven't {made up my mind}.", "zh": "我还没拿定主意。", "target": true}]},
-{"id": "make-up-your-mind-5", "word": "make-up-your-mind", "video_id": "mZiTrlq6wUo", "start": 177.2, "end": 187.8, "genre": "惊悚", "title": "Fatal Attraction", "status": "approved", "lines": [{"start": 177.5, "end": 180.5, "en": "I definitely think it's going to be up to you.", "zh": "我觉得这肯定得由你决定。", "target": false}, {"start": 184.5, "end": 187.5, "en": "I can't say yet. I haven't {made up my mind}.", "zh": "我还说不好。我还没拿定主意。", "target": true}]},
-{"id": "get-away-with-1", "word": "get-away-with", "video_id": "5HoL98HNOr8", "start": 120.7, "end": 126.3, "genre": "喜剧", "title": "The Dukes of Hazzard", "status": "approved", "lines": [{"start": 121.0, "end": 123.0, "en": "Prickett's just collecting a paycheck.", "zh": "普里克特只是在混工资。", "target": false}, {"start": 123.0, "end": 126.0, "en": "You know he ain't going to let you {get away with} it, don't you, Hogg?", "zh": "你知道他不会让你得逞的，对吧，霍格？", "target": true}]},
-{"id": "get-away-with-2", "word": "get-away-with", "video_id": "MY15_rcd-IQ", "start": 49.5, "end": 56.6, "genre": "动画", "title": "Spider-Ham: Caught in a Ham", "status": "approved", "lines": [{"start": 49.8, "end": 53.8, "en": "Do you have any last words? Why, yes I do.", "zh": "你还有什么遗言吗？有啊，当然有。", "target": false}, {"start": 54.2, "end": 56.3, "en": "You won't {get away with} this. Oh yes I will.", "zh": "你逃不掉的。哦，我偏能。", "target": true}]},
-{"id": "get-away-with-3", "word": "get-away-with", "video_id": "RpD9PXS609Q", "start": 77.7, "end": 80.3, "genre": "恐怖", "title": "Scream", "status": "approved", "lines": [{"start": 78.0, "end": 80.0, "en": "You'll never {get away with} this.", "zh": "你们绝对逃不掉的。", "target": true}]},
-{"id": "get-away-with-4", "word": "get-away-with", "video_id": "1cHRBd6l2UM", "start": 10.7, "end": 16.3, "genre": "动作", "title": "Interrogation", "status": "approved", "lines": [{"start": 11.0, "end": 13.0, "en": "Now, impress me.", "zh": "现在，让我见识一下吧。", "target": false}, {"start": 13.0, "end": 16.0, "en": "How am I going to {get away with} it?", "zh": "我要怎么做才能逃脱？", "target": true}]},
-{"id": "get-away-with-5", "word": "get-away-with", "video_id": "Z3pAsKHRItg", "start": 89.2, "end": 95.3, "genre": "喜剧", "title": "The Office", "status": "approved", "lines": [{"start": 89.5, "end": 95.0, "en": "You don't fire the Pac-Man and expect to {get away with} it.", "zh": "你炒了我“吃豆人”，还想没事？没门。", "target": true}]},
-{"id": "work-out-1", "word": "work-out", "video_id": "21w6R51GeRI", "start": 9.7, "end": 15.3, "genre": "惊悚", "title": "Domestic Disturbance", "status": "approved", "lines": [{"start": 10.0, "end": 13.0, "en": "The truth is your mother and I tried hard to make it {work out}.", "zh": "说实话，你妈妈和我都努力过，想让这段关系走下去。", "target": true}, {"start": 13.0, "end": 15.0, "en": "She's got a right to move on with her life.", "zh": "她有权开始新的生活。", "target": false}]},
-{"id": "work-out-2", "word": "work-out", "video_id": "eiUBRjTGUSY", "start": 52.7, "end": 57.7, "genre": "喜剧", "title": "Ted Lasso", "status": "approved", "lines": [{"start": 53.0, "end": 55.4, "en": "Went out and got myself one of them sleep apnea masks.", "zh": "我就去买了个治睡眠呼吸暂停的面罩。", "target": false}, {"start": 55.4, "end": 57.4, "en": "Didn't {work out} too well for me, though, you know?", "zh": "不过对我来说效果不太好，你懂吧？", "target": true}]},
-{"id": "work-out-3", "word": "work-out", "video_id": "sCgnuhb45ik", "start": 81.7, "end": 89.3, "genre": "喜剧", "title": "Paddington", "status": "approved", "lines": [{"start": 82.0, "end": 83.0, "en": "Oh, yes, I should.", "zh": "哦，是的，我应该在家。", "target": false}, {"start": 83.0, "end": 87.0, "en": "But I haven't quite {worked out} how to find one.", "zh": "可我还没想好怎么找到一个家。", "target": true}, {"start": 87.0, "end": 89.0, "en": "Well, where are your parents?", "zh": "那你的父母在哪儿？", "target": false}]},
-{"id": "work-out-4", "word": "work-out", "video_id": "hQS3lgBM83s", "start": 28.7, "end": 33.3, "genre": "剧情", "title": "Youth in Oregon", "status": "approved", "lines": [{"start": 29.0, "end": 31.0, "en": "It sounds like he's got it all {worked out}.", "zh": "听起来他全都安排好了。", "target": true}, {"start": 31.0, "end": 33.0, "en": "I'm not having some stranger drive him.", "zh": "我可不让一个陌生人开车送他。", "target": false}]},
-{"id": "work-out-5", "word": "work-out", "video_id": "0EnXvbW49HE", "start": 206.7, "end": 215.3, "genre": "剧情", "title": "Crossroads", "status": "approved", "lines": [{"start": 207.0, "end": 210.0, "en": "He just, he didn't invite me.", "zh": "他就是，他没邀请我。", "target": false}, {"start": 210.0, "end": 212.0, "en": "It's okay. It'll {work out}.", "zh": "没关系。会好起来的。", "target": true}, {"start": 212.0, "end": 215.0, "en": "Don't worry about it.", "zh": "别担心。", "target": false}]},
-{"id": "let-down-1", "word": "let-down", "video_id": "WWdWPtCFnQM", "start": 174.7, "end": 181.3, "genre": "动画", "title": "Curious George", "status": "approved", "lines": [{"start": 175.0, "end": 178.0, "en": "Thanks to Ted and George. I knew you wouldn't {let me down}.", "zh": "多亏了泰德和乔治。我就知道你不会让我失望。", "target": true}, {"start": 178.0, "end": 181.0, "en": "Well, sir, I gotta tell you, I came pretty close.", "zh": "呃，先生，我得告诉您，我差一点就让您失望了。", "target": false}]},
-{"id": "let-down-2", "word": "let-down", "video_id": "alhVUKh36_Q", "start": 131.7, "end": 138.3, "genre": "爱情", "title": "Mamma Mia!", "status": "approved", "lines": [{"start": 132.0, "end": 135.0, "en": "You wanted your old dad to walk you down the aisle,", "zh": "你想让你老爸牵着你走红毯，", "target": false}, {"start": 135.0, "end": 136.0, "en": "but I won't {let you down}.", "zh": "我不会让你失望的。", "target": true}, {"start": 136.0, "end": 138.0, "en": "I'll be there.", "zh": "我会到的。", "target": false}]},
-{"id": "let-down-3", "word": "let-down", "video_id": "Ugg6NDxwGF4", "start": 119.7, "end": 126.3, "genre": "剧情", "title": "Rocky Balboa", "status": "approved", "lines": [{"start": 120.0, "end": 124.0, "en": "Now you're all I have", "zh": "现在我只剩下你了，", "target": false}, {"start": 124.0, "end": 126.0, "en": "and you never {let me down}.", "zh": "而你从来没让我失望过。", "target": true}]},
-{"id": "let-down-4", "word": "let-down", "video_id": "kusH2XxStsM", "start": 109.1, "end": 112.7, "genre": "悬疑", "title": "Scoop", "status": "approved", "lines": [{"start": 109.4, "end": 111.4, "en": "That way you get your last big scoop.", "zh": "那样你就能拿到最后一条大新闻。", "target": false}, {"start": 111.4, "end": 112.4, "en": "Don't {let me down}.", "zh": "别让我失望。", "target": true}]},
-{"id": "count-on-1", "word": "count-on", "video_id": "d7LkZwnfwfc", "start": 31.8, "end": 35.6, "genre": "喜剧", "title": "Cedar Rapids", "status": "approved", "lines": [{"start": 32.1, "end": 34.1, "en": "This insurance convention is important.", "zh": "这次保险业大会很重要。", "target": false}, {"start": 34.1, "end": 35.3, "en": "You can {count on} me.", "zh": "包在我身上。", "target": true}]},
-{"id": "count-on-2", "word": "count-on", "video_id": "Dy_eR047cgk", "start": 269.7, "end": 279.7, "genre": "奇幻", "title": "We Can Be Heroes", "status": "approved", "lines": [{"start": 270.0, "end": 273.7, "en": "Can we {count on} you to not just help save your planet,", "zh": "我们能不能指望你们，不只是帮忙拯救自己的星球，", "target": true}, {"start": 274.8, "end": 276.6, "en": "but the entire galaxy?", "zh": "还有整个银河系？", "target": false}, {"start": 277.9, "end": 279.4, "en": "You have our word.", "zh": "我们向你保证。", "target": false}]},
-{"id": "count-on-3", "word": "count-on", "video_id": "M_y-ZHpKCqs", "start": 137.6, "end": 141.5, "genre": "犯罪", "title": "Drop Dead Sexy", "status": "approved", "lines": [{"start": 137.9, "end": 141.2, "en": "Eddie, I need to know I can {count on} you. I'm all right.", "zh": "埃迪，我得知道我能不能靠得住你。我没事。", "target": true}]},
-{"id": "count-on-4", "word": "count-on", "video_id": "5ttoICpH0Vc", "start": 119.2, "end": 123.0, "genre": "科幻", "title": "Divergent", "status": "approved", "lines": [{"start": 119.5, "end": 122.7, "en": "I need to know that I can {count on} you to enforce the law.", "zh": "我需要知道，我能指望你来执行法律。", "target": true}]},
-{"id": "count-on-5", "word": "count-on", "video_id": "CzfpXd8093w", "start": 4.7, "end": 9.3, "genre": "惊悚", "title": "Nerve", "status": "approved", "lines": [{"start": 5.0, "end": 7.0, "en": "I'm {counting on} you to get me to the final round,", "zh": "我就指望你们把我送进决赛了，", "target": true}, {"start": 7.0, "end": 9.0, "en": "so don't let me down, and I won't let you down.", "zh": "所以别让我失望，我也不会让你们失望。", "target": false}]},
-{"id": "look-forward-to-1", "word": "look-forward-to", "video_id": "qV8m4Cg8YTQ", "start": 38.7, "end": 44.3, "genre": "喜剧", "title": "30 Rock", "status": "approved", "lines": [{"start": 39.0, "end": 41.0, "en": "Who did my Sudoku puzzle?", "zh": "谁做了我的数独？", "target": false}, {"start": 41.0, "end": 44.0, "en": "I have been {looking forward to} this puzzle all morning.", "zh": "我一上午都盼着做这道题。", "target": true}]},
-{"id": "look-forward-to-2", "word": "look-forward-to", "video_id": "LelCqSPWDC0", "start": 140.7, "end": 147.3, "genre": "动画", "title": "Trolls Holiday", "status": "approved", "lines": [{"start": 141.0, "end": 145.0, "en": "The Bergens don't have anything to {look forward to}.", "zh": "博根人现在没什么可期待的了。", "target": true}, {"start": 145.0, "end": 147.0, "en": "I feel really bad for them.", "zh": "我真替他们难过。", "target": false}]},
-{"id": "look-forward-to-3", "word": "look-forward-to", "video_id": "sSY3YUrdSJI", "start": 230.5, "end": 236.1, "genre": "剧情", "title": "Terms of Endearment", "status": "approved", "lines": [{"start": 230.8, "end": 232.8, "en": "I've heard so much about you.", "zh": "我常听人说起你。", "target": false}, {"start": 232.8, "end": 235.8, "en": "Yes, well, your mother's really been {looking forward to} this, too.", "zh": "是啊，你妈妈也一直很期待这次见面。", "target": true}]},
-{"id": "look-forward-to-4", "word": "look-forward-to", "video_id": "1nQvC58Hndo", "start": 107.7, "end": 113.3, "genre": "爱情", "title": "Love Again", "status": "approved", "lines": [{"start": 108.0, "end": 110.0, "en": "But if I tell her, she'll never speak to me again.", "zh": "可如果我告诉她，她就再也不会理我了。", "target": false}, {"start": 112.0, "end": 113.0, "en": "I was {looking forward to} this.", "zh": "我一直很期待今天。", "target": true}]},
-{"id": "look-forward-to-5", "word": "look-forward-to", "video_id": "y-TUmx2Ow74", "start": 26.7, "end": 32.3, "genre": "惊悚", "title": "The Dead Zone", "status": "approved", "lines": [{"start": 27.0, "end": 29.0, "en": "Call it off?", "zh": "取消？", "target": false}, {"start": 29.0, "end": 32.0, "en": "Chris has been {looking forward to} this all week, huh?", "zh": "克里斯盼这个盼了一整个星期了，是吧？", "target": true}]},
-{"id": "give-up-on-1", "word": "give-up-on", "video_id": "9K0r0UBwJn4", "start": 169.6, "end": 173.2, "genre": "动画", "title": "Steven Universe Future", "status": "approved", "lines": [{"start": 169.9, "end": 171.9, "en": "You never {gave up on} me for some reason.", "zh": "不知为什么，你从来没有放弃过我。", "target": true}, {"start": 171.9, "end": 172.9, "en": "I don't understand.", "zh": "我不明白。", "target": false}]},
-{"id": "give-up-on-2", "word": "give-up-on", "video_id": "Xm3HU5f3vzQ", "start": 164.7, "end": 169.3, "genre": "体育", "title": "Facing the Giants", "status": "approved", "lines": [{"start": 165.0, "end": 167.0, "en": "Then you negotiate with your body to find more strength.", "zh": "那就跟你的身体商量，再找出更多力气。", "target": false}, {"start": 167.0, "end": 169.0, "en": "But don't you {give up on} me, Brock. You keep going.", "zh": "但你别给我放弃，布罗克。继续走。", "target": true}]},
-{"id": "give-up-on-3", "word": "give-up-on", "video_id": "RK8xHq6dfAo", "start": 158.6, "end": 163.2, "genre": "传记", "title": "Hidden Figures", "status": "approved", "lines": [{"start": 158.9, "end": 162.9, "en": "It's good to know NASA hasn't {given up on} good old-fashioned brain power.", "zh": "很高兴知道 NASA 还没放弃老派的人脑运算。", "target": true}]},
-{"id": "give-up-on-4", "word": "give-up-on", "video_id": "RKWpDor2hfs", "start": 51.6, "end": 55.6, "genre": "科幻", "title": "Resident Alien", "status": "approved", "lines": [{"start": 51.9, "end": 53.9, "en": "Hey, you cannot {give up on} your mission.", "zh": "嘿，你不能放弃你的任务。", "target": true}, {"start": 53.9, "end": 55.3, "en": "You need to help us.", "zh": "你得帮我们。", "target": false}]},
-{"id": "give-up-on-5", "word": "give-up-on", "video_id": "Wm3wh_C8uvc", "start": 96.7, "end": 105.3, "genre": "剧情", "title": "Youth in Oregon", "status": "approved", "lines": [{"start": 97.0, "end": 98.0, "en": "Why are you here?", "zh": "你怎么在这儿？", "target": false}, {"start": 98.0, "end": 100.0, "en": "This is where I'm supposed to be.", "zh": "这就是我该在的地方。", "target": false}, {"start": 102.0, "end": 105.0, "en": "You all {gave up on} me a long time ago.", "zh": "你们很久以前就都放弃我了。", "target": true}]},
-{"id": "take-a-toll-on-1", "word": "take-a-toll-on", "video_id": "pi6xH4ewMp0", "start": 38.7, "end": 47.3, "genre": "犯罪", "title": "Breaking Bad", "status": "approved", "lines": [{"start": 39.0, "end": 42.0, "en": "It's, well, it's disturbing.", "zh": "这，呃，很让人不安。", "target": false}, {"start": 42.0, "end": 47.0, "en": "And it's {taken a toll on} his mental and physical well-being.", "zh": "而且已经伤到了他的身心健康。", "target": true}]},
-{"id": "take-a-toll-on-2", "word": "take-a-toll-on", "video_id": "KMT4pVK-uFo", "start": 17.7, "end": 25.3, "genre": "喜剧", "title": "Uncoupled", "status": "approved", "lines": [{"start": 18.0, "end": 20.0, "en": "Do you have any idea what it's like to be single again", "zh": "你知道重新变回单身是什么滋味吗，", "target": false}, {"start": 20.0, "end": 22.0, "en": "for a gay man at my age?", "zh": "对我这个年纪的男同志来说？", "target": false}, {"start": 22.0, "end": 25.0, "en": "I can see it's really {taking its toll}.", "zh": "我看得出来，这真的让你很受折磨。", "target": true}]},
-{"id": "take-a-toll-on-3", "word": "take-a-toll-on", "video_id": "vqPT1IbJrX8", "start": 42.7, "end": 51.3, "genre": "动画", "title": "Rise of the Guardians", "status": "approved", "lines": [{"start": 43.0, "end": 45.0, "en": "Wait, but where's Bunny?", "zh": "等等，邦尼在哪儿？", "target": false}, {"start": 45.0, "end": 48.0, "en": "Losing Easter {took its toll on} all of us.", "zh": "失去复活节，对我们所有人都是打击。", "target": true}, {"start": 49.0, "end": 51.0, "en": "Bunny, most of all.", "zh": "邦尼受的打击最大。", "target": false}]},
-{"id": "take-a-toll-on-4", "word": "take-a-toll-on", "video_id": "Y9z9llYt5x4", "start": 63.7, "end": 69.3, "genre": "喜剧", "title": "Californication", "status": "approved", "lines": [{"start": 64.0, "end": 66.0, "en": "Julia, let me take care of you. Let me ease your burden.", "zh": "茱莉娅，让我照顾你。让我减轻你的负担。", "target": false}, {"start": 66.0, "end": 69.0, "en": "I know being a single mother has {taken its toll on} you,", "zh": "我知道做单亲妈妈把你累坏了，", "target": true}]},
-{"id": "find-out-1", "word": "find-out", "video_id": "OCmqUU1yHb4", "start": 52.7, "end": 58.3, "genre": "恐怖", "title": "Fright Night", "status": "approved", "lines": [{"start": 53.0, "end": 55.0, "en": "That was before", "zh": "那是以前，", "target": false}, {"start": 55.0, "end": 58.0, "en": "I {found out} what a fake you were.", "zh": "在我发现你是个骗子之前。", "target": true}]},
-{"id": "find-out-2", "word": "find-out", "video_id": "QPG7uRFTLBM", "start": 30.2, "end": 35.8, "genre": "喜剧", "title": "Bewitched", "status": "approved", "lines": [{"start": 30.5, "end": 33.5, "en": "Oh, wait until your father {finds out}.", "zh": "哦，等你爸爸知道了就有得瞧了。", "target": true}, {"start": 33.5, "end": 35.5, "en": "Oh, what could be worse?", "zh": "哦，还有什么比这更糟？", "target": false}]},
-{"id": "find-out-3", "word": "find-out", "video_id": "kmS1BDvCINE", "start": 15.7, "end": 22.3, "genre": "动画", "title": "Tinker Bell: NeverBeast", "status": "approved", "lines": [{"start": 16.0, "end": 18.0, "en": "Excellent. What was it?", "zh": "很好。那是什么？", "target": false}, {"start": 18.0, "end": 20.0, "en": "No idea.", "zh": "不知道。", "target": false}, {"start": 20.0, "end": 22.0, "en": "But let me know as soon as you {find out}.", "zh": "不过你一弄清楚就告诉我。", "target": true}]},
-{"id": "find-out-4", "word": "find-out", "video_id": "2tz73ya_mZs", "start": 38.7, "end": 45.3, "genre": "历史", "title": "Queen Charlotte", "status": "approved", "lines": [{"start": 39.0, "end": 41.0, "en": "Perhaps it is bad.", "zh": "也许是坏事。", "target": false}, {"start": 41.0, "end": 45.0, "en": "Would you like to step indoors while we wait to {find out}?", "zh": "我们等消息的时候，你想进屋去吗？", "target": true}]},
-{"id": "find-out-5", "word": "find-out", "video_id": "oPXL4_eZ4-M", "start": 105.7, "end": 111.3, "genre": "动作", "title": "Days of Thunder", "status": "approved", "lines": [{"start": 106.0, "end": 108.0, "en": "He doesn't believe you can drive anymore.", "zh": "他不相信你还能开车。", "target": false}, {"start": 108.0, "end": 111.0, "en": "How long before you {find out}?", "zh": "你要多久才能弄清楚？", "target": true}]}
-],
-"glossary": {"so": "所以", "i'm": "我是；我在", "supposed": "应该，本该", "to": "去，到", "keep": "一直，继续", "dying": "死（正在死）", "until": "直到", "i": "我", "who": "谁", "my": "我的", "killer": "凶手", "is": "是", "this": "这", "everything": "一切", "have": "有", "they're": "他们是", "gonna": "将要（going to）", "what": "什么", "i've": "我已经", "done": "做（完成）", "life": "生活，人生", "really": "真的", "takes": "takes a toll：造成损耗", "a": "一个", "toll": "takes a toll：造成损耗", "you": "你", "gotta": "必须（have got to）", "way": "办法", "fight": "战斗", "back": "fight back：反击", "need": "需要", "if": "是否，如果", "feel": "感觉", "forever": "永远", "about": "关于，对", "him": "他", "our": "我们的", "job": "工作", "investigate": "调查", "how": "怎么", "plane": "飞机", "in": "在……里", "the": "这，那", "hudson": "哈德逊（河名）", "river": "河", "come": "来；how come：怎么会；come up with：想出", "room": "房间", "with": "和", "me": "我", "right": "right now：此刻", "now": "现在", "you're": "你是", "having": "经历，度过", "horrible": "糟糕的", "evening": "夜晚", "do": "（助动词）", "kissing": "接吻", "again": "又，再次", "mean": "意思是", "did": "（助动词，过去）", "losing": "失去", "best": "最好的", "friend": "朋友", "and": "和，而且", "ways": "方式", "which": "（引导从句）哪些", "he": "他", "ignores": "无视，不理", "could": "能，可以", "up": "come up with：想出；show up：出现；mess up：搞砸", "shtick": "惯用的把戏、套路", "you'd": "你会", "be": "是", "helpless": "无力的", "resist": "抵抗", "just": "正好；只是", "as": "正当；像", "put": "put into motion：付诸行动", "one": "一个", "into": "进入；run into：碰到", "motion": "put into motion：付诸行动", "they": "他们", "something": "某个东西", "themselves": "他们自己", "much": "……得多", "worse": "更糟", "than": "比", "anything": "任何东西", "thought": "想（think 的过去式）", "of": "……的", "story": "故事；说法", "came": "came up with：想出了", "don't": "不", "think": "认为", "we": "我们", "can": "能", "lose": "输", "want": "想要", "proceed": "继续进行", "here": "这里；here we go：开始吧", "go": "去；here we go：开始吧", "gentlemen": "先生们", "little": "小小的", "construction": "建造", "project": "项目", "for": "为了，给", "us": "我们", "weekend": "周末", "course": "of course：当然", "westminster": "威斯敏斯特", "abbey": "大教堂", "always": "总是", "good": "好的", "day": "一天", "out": "turn out：结果是；day out：出去玩一天", "well": "嗯，好吧", "sure": "确定", "we'll": "我们会", "mom": "妈妈", "she": "她", "saw": "看见（see 的过去式）", "ghosts": "鬼", "it": "它", "turned": "turned out：结果是", "was": "是（过去式）", "half-brother": "同父异母（或同母异父）的兄弟", "sort": "sort of：算是，有点", "separated": "分居的", "when": "当……时", "started": "开始", "yeah": "是啊", "lie": "谎话", "whole": "整个", "thing": "事情", "mistake": "错误", "turns": "turns out：原来是", "that": "那；（引导从句）", "had": "已经（过去完成）", "accidentally": "不小心地", "taken": "拿（take 的过去分词）", "jeff": "杰夫（人名）", "peabody's": "皮博迪的（人名）", "keys": "钥匙", "poisoned": "下毒，毒死", "king": "国王", "joffrey": "乔佛里（人名）", "no": "不；没有", "bad": "坏的", "clam": "蛤蜊", "what's": "是什么", "emergency": "紧急情况", "tell": "告诉", "some": "一些", "news": "消息", "staying": "留在", "school": "学校", "guess": "猜，想", "i'll": "我会", "move": "搬家", "new": "新的", "town": "城镇", "better": "更好的", "airport": "机场", "won't": "不会", "inconvenienced": "感到不便的", "show": "show up：出现，到场", "every": "每", "five": "五", "years": "年", "or": "或者；or so：左右", "care": "在乎", "woman": "女人", "carry": "carry on with：（与某人）有染、来往", "on": "carry on with：来往；go on：继续", "at": "在", "night": "夜晚", "long": "as long as：只要", "duty": "职责，值勤", "morning": "早上", "it's": "它是", "not": "不", "even": "甚至", "question": "问题", "funeral": "葬礼", "house": "房子，家", "believe": "believe in：相信、看好", "son": "儿子", "give": "给", "advice": "建议", "trick": "诀窍", "your": "你的", "shot": "give it your best shot：尽全力", "like": "像，好像", "part": "部分", "has": "已经（完成时）", "died": "死了", "you'll": "你会", "get": "get over：走出来，不再在意", "over": "get over：走出来；be over it：已经不在意", "sorry": "对不起", "he'll": "他会", "irrelevant": "不相关的，不重要的", "amber": "安珀（人名）", "captain": "队长", "am": "是", "winnie": "温妮（人名）", "are": "是", "comedian": "喜剧演员", "can't": "不能", "kept": "一直（keep 的过去式）", "going": "keep going：继续；be going to：将要", "gosh": "天哪", "went": "went through：经历了", "through": "go through：经历", "crisis": "危机", "know": "知道", "ran": "ran into：偶然碰到", "seemed": "看起来（过去式）", "perfectly": "完全地", "fine": "好的", "sweetie": "亲爱的", "trust": "信任", "mess": "mess up：搞砸", "there's": "有", "nothing": "什么都没有", "else": "别的", "dessert": "甜点", "pick": "pick up：接电话", "hey": "嘿", "messed": "messed up：搞砸了", "ride": "need a ride：需要人开车来接", "wish": "希望", "guys": "家伙，人", "seem": "好像", "almost": "几乎", "time": "次；时间", "still": "仍然", "stand": "stand by：坚持", "by": "stand by：坚持", "beliefs": "信念", "but": "但是", "defend": "辩护", "barbecue": "烧烤会", "understand": "明白", "honey": "宝贝", "that's": "那是", "fault": "过错", "olive": "奥利芙（人名）", "okay": "好吗，行吗", "actually": "其实", "age": "年龄", "ago": "以前", "ain't": "不是，不会（口语）", "aisle": "过道，红毯通道", "all": "全部", "already": "已经", "an": "一个", "annoying": "烦人的", "answer": "回答", "any": "任何", "anymore": "再也（不）", "apnea": "呼吸暂停", "ask": "问", "augie": "奥吉（人名）", "basement": "地下室", "bed": "床", "been": "be 的过去分词", "before": "以前，之前", "being": "作为，是", "bergens": "博根人（片中种族）", "big": "大的", "blonde": "金发的", "body": "身体", "brain": "大脑", "brock": "布罗克（人名）", "bunny": "邦尼（复活节兔子）", "burden": "负担", "call": "叫；call off：取消", "cannot": "不能", "cared": "在乎", "challenges": "挑战", "chris": "克里斯（人名）", "close": "接近的", "collecting": "领取，收集", "comes": "来；come with：附带", "convention": "大会", "dad": "爸爸", "damn": "该死；give a damn：在乎", "dani": "丹妮（人名）", "definitely": "肯定", "deirdre": "迪尔德丽（人名）", "details": "细节", "didn't": "没有", "disturbing": "令人不安的", "doesn't": "不", "down": "向下", "drive": "开车；开车送", "each": "每个", "ease": "减轻", "easter": "复活节", "eddie": "埃迪（人名）", "enforce": "执行", "ever": "曾经", "excellent": "很好", "expect": "指望，期待", "face": "面对", "fake": "骗子，假货", "families": "家庭", "father": "父亲", "favorite": "最喜欢的", "feed": "喂", "final": "最后的", "fire": "解雇", "first": "第一", "fly": "飞", "four": "四", "gaines": "盖恩斯（人名）", "gave": "给（give 的过去式）", "gay": "同性恋的", "george": "乔治（人名）", "girlfriend": "女朋友", "god": "神", "gone": "go 的过去分词", "got": "得到；有", "guy": "家伙", "hall": "走廊", "hard": "努力地", "harper": "哈珀（人名）", "hasn't": "还没有", "hate": "讨厌", "haven't": "还没有", "he's": "他是，他已经", "head": "head off：出发", "heard": "听说", "heartbreak": "心碎", "help": "帮助", "her": "她（的）", "his": "他的", "hogg": "霍格（人名）", "hot": "热的", "huh": "是吧", "hysterical": "歇斯底里的", "idea": "主意；no idea：不知道", "important": "重要的", "impress": "让人佩服", "indoors": "到室内", "insurance": "保险", "invite": "邀请", "it'll": "它会", "julia": "茱莉娅（人名）", "knew": "知道（know 的过去式）", "last": "最后的", "law": "法律", "lawyer": "律师", "let": "让", "let's": "我们来……吧", "look": "看；听着", "looking": "看着", "lunch": "午餐", "make": "使，做", "man": "男人", "masks": "面罩", "meanwhile": "与此同时", "mental": "精神上的", "minute": "分钟", "mission": "任务", "more": "更多", "most": "最", "mother": "母亲", "mother's": "母亲（已经）", "mr": "先生", "ms": "女士", "myself": "我自己", "nasa": "美国国家航空航天局", "negotiate": "协商", "never": "从不", "number": "号码", "off": "离开；call off：取消", "oh": "哦", "old": "老的", "old-fashioned": "老派的", "only": "唯一的", "other": "另外的；the other day：前几天", "outfit": "一套衣服", "pac-man": "吃豆人", "paper": "纸", "parents": "父母", "paycheck": "工资", "perhaps": "也许", "pests": "害虫；讨厌鬼", "physical": "身体上的", "piece": "张，片", "pilot": "飞行员", "planes": "飞机", "planet": "星球", "plans": "安排，计划", "polly": "波莉（人名）", "power": "力量", "practically": "几乎", "pretty": "相当", "prickett's": "普里克特（人名）", "promise": "保证", "puzzle": "谜题", "questions": "问题", "quite": "完全；相当", "reason": "原因", "ross": "罗斯（人名）", "round": "轮，回合", "ruined": "毁坏的", "salary": "薪水", "save": "拯救", "say": "说", "scarlett": "斯嘉丽（人名）", "scoop": "独家新闻", "seagulls": "海鸥", "second": "第二", "see": "看见", "she'll": "她会", "she's": "她是，她已经", "should": "应该", "sign": "签字", "single": "单身的", "sir": "先生", "sit": "坐", "six": "六", "sleep": "睡眠", "soon": "很快；as soon as：一……就", "sounds": "听起来", "speak": "说话", "step": "迈步", "stranger": "陌生人", "strength": "力气", "such": "如此", "sudoku": "数独", "take": "拿；take care of：照顾", "ted": "泰德（人名）", "thanks": "谢谢", "them": "他们", "then": "那么，然后", "there": "那里", "these": "这些", "though": "不过", "too": "也；太", "tried": "尝试（try 的过去式）", "truth": "实话", "trying": "试图", "uh": "呃", "universe": "宇宙", "use": "使用", "useless": "没用的", "very": "非常", "wait": "等", "walk": "走；陪……走", "wanted": "想要", "week": "星期", "weeks": "星期（复数）", "well-being": "健康，幸福", "were": "是（过去式）", "where": "哪里", "where's": "……在哪里", "while": "当……时", "why": "为什么", "will": "将会", "words": "话，词", "worry": "担心", "would": "会，愿意", "wouldn't": "不会", "yes": "是的", "yet": "还（没）", "because": "因为", "find": "找到", "entire": "整个的", "galaxy": "银河系", "word": "话；have our word：我们保证", "work": "work out：（事情）有好结果"}
+ "words": [
+  {
+   "id": "figure-out",
+   "text": "figure out",
+   "meaning": "想明白，弄清楚",
+   "forms": [
+    "figure out",
+    "figures out",
+    "figured out",
+    "figuring out",
+    "figure it out",
+    "figured it out"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "end-up",
+   "text": "end up",
+   "meaning": "最后落到某个结果、某个地方",
+   "forms": [
+    "end up",
+    "ends up",
+    "ended up",
+    "ending up"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "come-up-with",
+   "text": "come up with",
+   "meaning": "想出（主意、办法、说法）",
+   "forms": [
+    "come up with",
+    "comes up with",
+    "came up with",
+    "coming up with"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "turn-out",
+   "text": "turn out",
+   "meaning": "结果是，原来是",
+   "forms": [
+    "turn out",
+    "turns out",
+    "turned out",
+    "turning out"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "show-up",
+   "text": "show up",
+   "meaning": "出现，到场",
+   "forms": [
+    "show up",
+    "shows up",
+    "showed up",
+    "showing up"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "get-over",
+   "text": "get over",
+   "meaning": "走出来，不再在意；（can't get over）至今难以相信",
+   "forms": [
+    "get over",
+    "gets over",
+    "got over",
+    "getting over"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "mess-up",
+   "text": "mess up",
+   "meaning": "搞砸，弄糟",
+   "forms": [
+    "mess up",
+    "messes up",
+    "messed up",
+    "messing up",
+    "mess it up",
+    "mess this up"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "run-into",
+   "text": "run into",
+   "meaning": "偶然遇到，碰见",
+   "forms": [
+    "run into",
+    "runs into",
+    "ran into",
+    "running into"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "put-up-with",
+   "text": "put up with",
+   "meaning": "忍受，容忍",
+   "forms": [
+    "put up with",
+    "puts up with",
+    "putting up with"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "get-rid-of",
+   "text": "get rid of",
+   "meaning": "扔掉，摆脱，弄走",
+   "forms": [
+    "get rid of",
+    "gets rid of",
+    "got rid of",
+    "getting rid of"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "go-through",
+   "text": "go through",
+   "meaning": "经历（难熬的事）",
+   "forms": [
+    "go through",
+    "goes through",
+    "went through",
+    "gone through",
+    "going through"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "make-up-your-mind",
+   "text": "make up your mind",
+   "meaning": "拿定主意，下决心",
+   "forms": [
+    "make up your mind",
+    "made up my mind",
+    "made up your minds"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "get-away-with",
+   "text": "get away with",
+   "meaning": "做了坏事却没被追究，逃过惩罚",
+   "forms": [
+    "get away with",
+    "gets away with",
+    "got away with",
+    "getting away with"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "work-out",
+   "text": "work out",
+   "meaning": "（事情）顺利解决，有好结果；想出办法",
+   "forms": [
+    "work out",
+    "works out",
+    "worked out",
+    "working out"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "let-down",
+   "text": "let (someone) down",
+   "meaning": "让（某人）失望",
+   "forms": [
+    "let you down",
+    "let me down",
+    "let him down",
+    "let them down"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "count-on",
+   "text": "count on",
+   "meaning": "指望，依靠",
+   "forms": [
+    "count on",
+    "counts on",
+    "counted on",
+    "counting on"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "look-forward-to",
+   "text": "look forward to",
+   "meaning": "期待，盼着",
+   "forms": [
+    "look forward to",
+    "looks forward to",
+    "looked forward to",
+    "looking forward to"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "give-up-on",
+   "text": "give up on",
+   "meaning": "对……不抱希望，放弃",
+   "forms": [
+    "give up on",
+    "gives up on",
+    "gave up on",
+    "given up on",
+    "giving up on"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "take-a-toll-on",
+   "text": "take a toll on",
+   "meaning": "对……造成损耗、伤害",
+   "forms": [
+    "take a toll",
+    "takes a toll",
+    "took its toll",
+    "taken its toll",
+    "taken a toll",
+    "taking its toll"
+   ],
+   "level": "medium"
+  },
+  {
+   "id": "find-out",
+   "text": "find out",
+   "meaning": "发现，得知，弄清真相",
+   "forms": [
+    "find out",
+    "finds out",
+    "found out",
+    "finding out"
+   ],
+   "level": "medium"
+  }
+ ],
+ "clips": [
+  {
+   "id": "figure-out-1",
+   "word": "figure-out",
+   "video_id": "dAzuZ-V81I0",
+   "start": 92.5,
+   "end": 99.5,
+   "genre": "悬疑",
+   "title": "Happy Death Day",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 93,
+     "end": 96,
+     "en": "So I'm supposed to keep dying...",
+     "zh": "所以我得一直死下去……",
+     "target": false
+    },
+    {
+     "start": 96,
+     "end": 99.5,
+     "en": "until I {figure out} who my killer is?",
+     "zh": "直到我弄清楚是谁杀了我？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "figure-out-2",
+   "word": "figure-out",
+   "video_id": "QlSAiI3xMh4",
+   "start": 109,
+   "end": 114,
+   "genre": "惊悚",
+   "title": "Snowden",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 109,
+     "end": 114,
+     "en": "This is everything I have. They're gonna {figure out} what I've done.",
+     "zh": "我手里的全在这儿了。他们会查出我做了什么。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "figure-out-3",
+   "word": "figure-out",
+   "video_id": "45Iuy6YmMBs",
+   "start": 131,
+   "end": 137.5,
+   "genre": "喜剧",
+   "title": "Happiness for Beginners",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 131,
+     "end": 133.8,
+     "en": "...life really takes a toll.",
+     "zh": "……生活真的很消磨人。",
+     "target": false
+    },
+    {
+     "start": 133.8,
+     "end": 137.5,
+     "en": "You gotta {figure out} a way to fight back.",
+     "zh": "你得想出办法反击。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "figure-out-4",
+   "word": "figure-out",
+   "video_id": "8KOgi5ENDYQ",
+   "start": 86.5,
+   "end": 91,
+   "genre": "爱情",
+   "title": "Red, White & Royal Blue",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 86.5,
+     "end": 91,
+     "en": "You need to {figure out} if you feel forever about him.",
+     "zh": "你得想清楚，你对他是不是一辈子的感情。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "end-up-1",
+   "word": "end-up",
+   "video_id": "VOJebaUWRfg",
+   "start": 40.5,
+   "end": 46,
+   "genre": "剧情",
+   "title": "Sully",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 40.5,
+     "end": 46,
+     "en": "Our job is to investigate how a plane {ended up} in the Hudson River.",
+     "zh": "我们的工作是查明飞机怎么会落到哈德逊河里。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "end-up-2",
+   "word": "end-up",
+   "video_id": "NqgjPRNRDSY",
+   "start": 86,
+   "end": 91,
+   "genre": "犯罪",
+   "title": "American Hustle",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 86,
+     "end": 91,
+     "en": "...how come you {end up} in this room with me right now?",
+     "zh": "……那你现在怎么会落到跟我坐在这屋里？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "end-up-3",
+   "word": "end-up",
+   "video_id": "zEYkLkJs5g0",
+   "start": 7.4,
+   "end": 13,
+   "genre": "喜剧",
+   "title": "Anger Management",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 7.4,
+     "end": 10.2,
+     "en": "You're having this horrible evening.",
+     "zh": "你们这一晚过得糟透了。",
+     "target": false
+    },
+    {
+     "start": 10.2,
+     "end": 13,
+     "en": "Now, how do you {end up} kissing again?",
+     "zh": "怎么最后又亲上了？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "end-up-4",
+   "word": "end-up",
+   "video_id": "vEZ0k5ySLTg",
+   "start": 144,
+   "end": 151,
+   "genre": "爱情",
+   "title": "She's All That",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 144,
+     "end": 148,
+     "en": "I mean, what did you {end up} losing?",
+     "zh": "我是说，你最后失去了什么？",
+     "target": true
+    },
+    {
+     "start": 148,
+     "end": 151,
+     "en": "My best friend.",
+     "zh": "我最好的朋友。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "come-up-with-1",
+   "word": "come-up-with",
+   "video_id": "9GQZ2hl5oQY",
+   "start": 99.7,
+   "end": 105.3,
+   "genre": "喜剧",
+   "title": "Roger Dodger",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 100,
+     "end": 102,
+     "en": "and the ways in which he ignores you,",
+     "zh": "还有他无视你的那些方式，",
+     "target": false
+    },
+    {
+     "start": 102,
+     "end": 103,
+     "en": "I could {come up with} a shtick.",
+     "zh": "我就能想出一套把戏。",
+     "target": true
+    },
+    {
+     "start": 103,
+     "end": 105,
+     "en": "You'd be helpless to resist.",
+     "zh": "你根本招架不住。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "come-up-with-2",
+   "word": "come-up-with",
+   "video_id": "MXjGDo4HSIM",
+   "start": 64.7,
+   "end": 73.3,
+   "genre": "奇幻",
+   "title": "Good Omens",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 65,
+     "end": 68,
+     "en": "And just as I'm about to put one into motion,",
+     "zh": "就在我正要把其中一个付诸行动时，",
+     "target": false
+    },
+    {
+     "start": 68,
+     "end": 73,
+     "en": "they {come up with} something themselves which is so much worse than anything I could have thought of.",
+     "zh": "他们自己就想出了一个，比我能想到的任何东西都糟糕得多。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "come-up-with-3",
+   "word": "come-up-with",
+   "video_id": "geiS49_p84Q",
+   "start": 167.7,
+   "end": 173.3,
+   "genre": "喜剧",
+   "title": "Liar Liar",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 168,
+     "end": 171,
+     "en": "With the story you {came up with}, I don't think we can lose.",
+     "zh": "有你编的这套说法，我觉得我们不会输。",
+     "target": true
+    },
+    {
+     "start": 171,
+     "end": 173,
+     "en": "I want to proceed.",
+     "zh": "我要继续打下去。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "come-up-with-4",
+   "word": "come-up-with",
+   "video_id": "UDEp68pj2_U",
+   "start": 96.6,
+   "end": 102.3,
+   "genre": "喜剧",
+   "title": "Evan Almighty",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 96.9,
+     "end": 97.9,
+     "en": "Here we go.",
+     "zh": "开始吧。",
+     "target": false
+    },
+    {
+     "start": 97.9,
+     "end": 102,
+     "en": "Gentlemen, I have {come up with} a little construction project for us this weekend.",
+     "zh": "先生们，我给咱们这个周末想了个小小的建造项目。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "come-up-with-5",
+   "word": "come-up-with",
+   "video_id": "1u9EsW2k-vs",
+   "start": 241.7,
+   "end": 248.3,
+   "genre": "剧情",
+   "title": "Downton Abbey",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 242,
+     "end": 246,
+     "en": "Of course Westminster Abbey is always a good day out.",
+     "zh": "当然，去威斯敏斯特教堂玩一天总是不错的。",
+     "target": false
+    },
+    {
+     "start": 246,
+     "end": 248,
+     "en": "Well, I'm sure we'll {come up with} something.",
+     "zh": "嗯，我相信我们会想出个主意的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "turn-out-1",
+   "word": "turn-out",
+   "video_id": "7uSfWo-jr8o",
+   "start": 26.7,
+   "end": 39.6,
+   "genre": "悬疑",
+   "title": "A Simple Favor",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 27,
+     "end": 32,
+     "en": "And my mom thought she saw ghosts...",
+     "zh": "我妈还以为自己见鬼了……",
+     "target": false
+    },
+    {
+     "start": 37,
+     "end": 39.3,
+     "en": "And it {turned out} he was my half-brother.",
+     "zh": "结果他是我同父异母的哥哥。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "turn-out-2",
+   "word": "turn-out",
+   "video_id": "YVTI2vfYJg4",
+   "start": 223.7,
+   "end": 231.3,
+   "genre": "爱情",
+   "title": "The Secret of My Success",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 224,
+     "end": 227,
+     "en": "Well, he was sort of separated when we started.",
+     "zh": "嗯，我们开始的时候，他算是分居了。",
+     "target": false
+    },
+    {
+     "start": 228,
+     "end": 231,
+     "en": "Yeah, well, it {turned out} to be a lie.",
+     "zh": "是啊，结果那是个谎话。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "turn-out-3",
+   "word": "turn-out",
+   "video_id": "ANE8j5ay_UU",
+   "start": 75.5,
+   "end": 80.1,
+   "genre": "喜剧",
+   "title": "Saturday Night Live",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 75.8,
+     "end": 79.8,
+     "en": "{Turns out} that I had accidentally taken Jeff Peabody's keys,",
+     "zh": "原来我不小心拿了杰夫·皮博迪的钥匙，",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "turn-out-4",
+   "word": "turn-out",
+   "video_id": "e4-R3JvGdJs",
+   "start": 17.7,
+   "end": 24.3,
+   "genre": "喜剧",
+   "title": "Jimmy Kimmel Live",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 18,
+     "end": 21,
+     "en": "Who poisoned King Joffrey?",
+     "zh": "是谁毒死了乔佛里国王？",
+     "target": false
+    },
+    {
+     "start": 21,
+     "end": 24,
+     "en": "No one did. It {turned out} to be a bad clam.",
+     "zh": "没人下毒。结果是一只坏掉的蛤蜊。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "turn-out-5",
+   "word": "turn-out",
+   "video_id": "b_dUdxcXztI",
+   "start": 10.9,
+   "end": 19.0,
+   "genre": "剧情",
+   "title": "Shameless",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 11.2,
+     "end": 18.7,
+     "en": "What's the emergency? I came to tell you some bad news. It {turns out} I'm staying in school.",
+     "zh": "什么急事？我来告诉你一个坏消息。原来我还得继续上学。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "show-up-1",
+   "word": "show-up",
+   "video_id": "EzjFE2CnTBQ",
+   "start": 42.7,
+   "end": 48.3,
+   "genre": "喜剧",
+   "title": "Daddy's Home 2",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 43,
+     "end": 45,
+     "en": "Well, I guess I'll move to a new town with a better airport.",
+     "zh": "行吧，那我就搬到一个机场好一点的城市去。",
+     "target": false
+    },
+    {
+     "start": 45,
+     "end": 48,
+     "en": "That way you won't be inconvenienced when you {show up} every five years or so.",
+     "zh": "这样你每五年左右出现一次的时候，就不会觉得不方便了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "show-up-2",
+   "word": "show-up",
+   "video_id": "_gwHTYw2ThM",
+   "start": 41.7,
+   "end": 48.3,
+   "genre": "历史",
+   "title": "The King's Speech",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 42,
+     "end": 45,
+     "en": "I don't care what woman you carry on with at night,",
+     "zh": "我不在乎你晚上跟哪个女人来往，",
+     "target": false
+    },
+    {
+     "start": 45,
+     "end": 48,
+     "en": "as long as you {show up} for duty in the morning.",
+     "zh": "只要你早上准时到岗就行。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "show-up-3",
+   "word": "show-up",
+   "video_id": "eyhFmH4XHv0",
+   "start": 136.7,
+   "end": 140.3,
+   "genre": "爱情",
+   "title": "That Awkward Moment",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 137,
+     "end": 139,
+     "en": "You have to. It's not even a question.",
+     "zh": "你必须去。这根本不用问。",
+     "target": false
+    },
+    {
+     "start": 139,
+     "end": 140,
+     "en": "You have to {show up} at that funeral.",
+     "zh": "那场葬礼你必须到场。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "show-up-4",
+   "word": "show-up",
+   "video_id": "Ss8dY6xXNtI",
+   "start": 99.7,
+   "end": 105.3,
+   "genre": "传记",
+   "title": "Air",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 100,
+     "end": 101.5,
+     "en": "You {show up} at the house?",
+     "zh": "你直接找到家里来？",
+     "target": true
+    },
+    {
+     "start": 102,
+     "end": 105,
+     "en": "I believe in your son.",
+     "zh": "我相信你儿子。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "show-up-5",
+   "word": "show-up",
+   "video_id": "dQKaZS9bK5U",
+   "start": 103.7,
+   "end": 109.3,
+   "genre": "剧情",
+   "title": "Blackbird",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 104,
+     "end": 106,
+     "en": "You gonna give me some life advice?",
+     "zh": "你要给我点人生建议吗？",
+     "target": false
+    },
+    {
+     "start": 106,
+     "end": 109,
+     "en": "The trick is you just {show up} and you give life your best shot.",
+     "zh": "诀窍就是：人先到场，然后尽力去活。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-over-1",
+   "word": "get-over",
+   "video_id": "QnXYFiAXwO8",
+   "start": 157.7,
+   "end": 164.3,
+   "genre": "科幻",
+   "title": "Electric Dreams",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 158,
+     "end": 161,
+     "en": "I feel like a part of me has died.",
+     "zh": "我觉得自己有一部分死掉了。",
+     "target": false
+    },
+    {
+     "start": 161,
+     "end": 164,
+     "en": "You'll {get over} it.",
+     "zh": "你会走出来的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-over-2",
+   "word": "get-over",
+   "video_id": "THs9ECU_oU8",
+   "start": 181.7,
+   "end": 185.3,
+   "genre": "动画",
+   "title": "Hercules",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 182,
+     "end": 183,
+     "en": "I'm sorry.",
+     "zh": "对不起。",
+     "target": false
+    },
+    {
+     "start": 183,
+     "end": 185,
+     "en": "Yeah, he'll {get over} it.",
+     "zh": "没事，他会缓过来的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-over-3",
+   "word": "get-over",
+   "video_id": "YpuyAxUowl0",
+   "start": 106.7,
+   "end": 114.3,
+   "genre": "校园",
+   "title": "Bring It On: All or Nothing",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 107,
+     "end": 109,
+     "en": "It's irrelevant, Amber.",
+     "zh": "这不重要，安珀。",
+     "target": false
+    },
+    {
+     "start": 109,
+     "end": 111,
+     "en": "I'm captain now, so {get over} it.",
+     "zh": "现在我是队长，你就接受吧。",
+     "target": true
+    },
+    {
+     "start": 111,
+     "end": 114,
+     "en": "I am so not over it, Winnie.",
+     "zh": "我可一点都没接受，温妮。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "get-over-4",
+   "word": "get-over",
+   "video_id": "_DbFZkXD8WA",
+   "start": 40.7,
+   "end": 46.3,
+   "genre": "犯罪",
+   "title": "Mean Streets",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 41,
+     "end": 43,
+     "en": "What are you? A comedian?",
+     "zh": "你算什么？喜剧演员？",
+     "target": false
+    },
+    {
+     "start": 43,
+     "end": 46,
+     "en": "I can't {get over} the way he just kept going on him.",
+     "zh": "他那样一直不停手，我到现在都不敢相信。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-over-5",
+   "word": "get-over",
+   "video_id": "j6qjibwpEzM",
+   "start": 0,
+   "end": 7.3,
+   "genre": "爱情",
+   "title": "Hannah and Her Sisters",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 0,
+     "end": 7,
+     "en": "Gosh, you really went through a crisis. You know that? How did you {get over} it?",
+     "zh": "天哪，你真是经历了一场危机，你知道吗？你是怎么走出来的？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "mess-up-1",
+   "word": "mess-up",
+   "video_id": "ky3KiiUK_D0",
+   "start": 17.9,
+   "end": 24.1,
+   "genre": "喜剧",
+   "title": "Friends",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 18.2,
+     "end": 22,
+     "en": "So if I {mess this up}, there's nothing else for dessert?",
+     "zh": "所以如果我搞砸了，就没有别的甜点了？",
+     "target": true
+    },
+    {
+     "start": 22,
+     "end": 23.8,
+     "en": "You're not going to {mess it up}.",
+     "zh": "你不会搞砸的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "mess-up-2",
+   "word": "mess-up",
+   "video_id": "f3mVNXbdOxo",
+   "start": 21.7,
+   "end": 29.3,
+   "genre": "动作",
+   "title": "Spider-Man: Far From Home",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 22,
+     "end": 25,
+     "en": "Pick up, pick up, pick up. Hey, hey!",
+     "zh": "接电话，接电话，接电话。嘿，嘿！",
+     "target": false
+    },
+    {
+     "start": 25,
+     "end": 29,
+     "en": "I {messed up}. I need a ride.",
+     "zh": "我搞砸了。我需要有人来接我。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "mess-up-3",
+   "word": "mess-up",
+   "video_id": "DWR02POtCZI",
+   "start": 54.7,
+   "end": 63.3,
+   "genre": "动作",
+   "title": "Ant-Man and the Wasp",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 55,
+     "end": 58,
+     "en": "I wish I could fight bad guys like you.",
+     "zh": "真希望我能像你一样打坏人。",
+     "target": false
+    },
+    {
+     "start": 60,
+     "end": 63,
+     "en": "I seem to {mess it up} almost every time.",
+     "zh": "我好像几乎每次都搞砸。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "mess-up-4",
+   "word": "mess-up",
+   "video_id": "UrGvlkRysEU",
+   "start": 263.7,
+   "end": 268.3,
+   "genre": "动画",
+   "title": "The Simpsons",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 264,
+     "end": 266,
+     "en": "I'm sorry I {messed up} your barbecue.",
+     "zh": "对不起，我搞砸了你的烧烤会。",
+     "target": true
+    },
+    {
+     "start": 266,
+     "end": 268,
+     "en": "I understand, honey.",
+     "zh": "我明白，宝贝。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "mess-up-5",
+   "word": "mess-up",
+   "video_id": "1A7R247G0To",
+   "start": 41.7,
+   "end": 48.3,
+   "genre": "校园",
+   "title": "Easy A",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 42,
+     "end": 45,
+     "en": "No, that's my fault. I'm so sorry, Olive.",
+     "zh": "不，是我的错。真对不起，奥利芙。",
+     "target": false
+    },
+    {
+     "start": 45,
+     "end": 48,
+     "en": "I'm sorry, but I, I {messed up}, okay?",
+     "zh": "对不起，但是我，我搞砸了，行吗？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "run-into-1",
+   "word": "run-into",
+   "video_id": "JORN2hkXLyM",
+   "start": 30.7,
+   "end": 34.3,
+   "genre": "喜剧",
+   "title": "Free Guy",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 31.0,
+     "end": 32.0,
+     "en": "Who are you?",
+     "zh": "你是谁？",
+     "target": false
+    },
+    {
+     "start": 32.0,
+     "end": 33.0,
+     "en": "We {ran into} each other the other day.",
+     "zh": "我们前几天碰见过。",
+     "target": true
+    },
+    {
+     "start": 33.0,
+     "end": 34.0,
+     "en": "How did you find me?",
+     "zh": "你怎么找到我的？",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "run-into-3",
+   "word": "run-into",
+   "video_id": "enJJeOqHbqE",
+   "start": 88.7,
+   "end": 92.3,
+   "genre": "爱情",
+   "title": "Along Came Polly",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 89.0,
+     "end": 92.0,
+     "en": "I really feel like I {ran into} Polly for a reason.",
+     "zh": "我真觉得我遇见波莉是有原因的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "run-into-4",
+   "word": "run-into",
+   "video_id": "1qOWHnmVDUI",
+   "start": 177.7,
+   "end": 188.3,
+   "genre": "律政",
+   "title": "Suits",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 178.0,
+     "end": 182.5,
+     "en": "I wouldn't have cared what a piece of paper had to say",
+     "zh": "我才不在乎一张纸上怎么写，",
+     "target": false
+    },
+    {
+     "start": 182.5,
+     "end": 188.0,
+     "en": "because Mr. Ross is the only lawyer I ever {ran into} that ever gave a damn about my son.",
+     "zh": "因为罗斯先生是我遇到过的律师里，唯一真正在乎我儿子的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "run-into-5",
+   "word": "run-into",
+   "video_id": "bhJSFUCBafk",
+   "start": 27.7,
+   "end": 32.3,
+   "genre": "犯罪",
+   "title": "Juice",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 28.0,
+     "end": 29.0,
+     "en": "To the basement?",
+     "zh": "去地下室？",
+     "target": false
+    },
+    {
+     "start": 29.0,
+     "end": 30.0,
+     "en": "Well, before.",
+     "zh": "呃，在那之前。",
+     "target": false
+    },
+    {
+     "start": 30.0,
+     "end": 32.0,
+     "en": "I {ran into} an old girlfriend.",
+     "zh": "我碰见了一个前女友。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "put-up-with-1",
+   "word": "put-up-with",
+   "video_id": "1rUG_P1Pv5E",
+   "start": 57.7,
+   "end": 62.3,
+   "genre": "剧情",
+   "title": "Aristotle and Dante",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 58.0,
+     "end": 62.0,
+     "en": "How do you {put up with} this guy?",
+     "zh": "你怎么受得了这家伙？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "put-up-with-2",
+   "word": "put-up-with",
+   "video_id": "KORZf5JL1hU",
+   "start": 243.7,
+   "end": 253.8,
+   "genre": "动画",
+   "title": "If I Was God",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 244.0,
+     "end": 249.0,
+     "en": "God, I hate it, Augie.",
+     "zh": "天哪，我真讨厌这样，奥吉。",
+     "target": false
+    },
+    {
+     "start": 249.0,
+     "end": 253.5,
+     "en": "If I was a god, I wouldn't have to {put up with} such useless annoying pests.",
+     "zh": "如果我是神，就不用忍受这些没用又烦人的家伙了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "put-up-with-3",
+   "word": "put-up-with",
+   "video_id": "VTQ1yw6mG44",
+   "start": 19.7,
+   "end": 24.3,
+   "genre": "爱情",
+   "title": "Fifty Shades Darker",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 20.0,
+     "end": 23.0,
+     "en": "Well, it's very, uh, blonde.",
+     "zh": "嗯，这可真是，呃，够金的。",
+     "target": false
+    },
+    {
+     "start": 23.0,
+     "end": 24.0,
+     "en": "How do you {put up with} him?",
+     "zh": "你怎么受得了他？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "put-up-with-4",
+   "word": "put-up-with",
+   "video_id": "MtlFri-CjkQ",
+   "start": 306.6,
+   "end": 309.2,
+   "genre": "喜剧",
+   "title": "Saturday Night Live",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 306.9,
+     "end": 308.9,
+     "en": "I don't have to {put up with} this.",
+     "zh": "我没必要忍受这个。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "put-up-with-5",
+   "word": "put-up-with",
+   "video_id": "Zl8bg9tvP9E",
+   "start": 42.4,
+   "end": 47.1,
+   "genre": "爱情",
+   "title": "Call Me by Your Name",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 42.7,
+     "end": 46.8,
+     "en": "Meanwhile, we'll have to {put up with} him for six long weeks.",
+     "zh": "在这期间，我们得忍他漫长的六个星期。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-rid-of-1",
+   "word": "get-rid-of",
+   "video_id": "SD9tCCp1F8s",
+   "start": 163.3,
+   "end": 167.9,
+   "genre": "动作",
+   "title": "Iron Man",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 163.6,
+     "end": 165.6,
+     "en": "I need you to sign this before you get on the plane.",
+     "zh": "我需要你上飞机前把这个签了。",
+     "target": false
+    },
+    {
+     "start": 165.6,
+     "end": 167.6,
+     "en": "What are you trying to {get rid of} me for? Have you got plans?",
+     "zh": "你干嘛急着把我打发走？你有安排？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-rid-of-2",
+   "word": "get-rid-of",
+   "video_id": "Te4G4EGjidM",
+   "start": 76.7,
+   "end": 83.3,
+   "genre": "犯罪",
+   "title": "Out of Sight",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 77.0,
+     "end": 79.0,
+     "en": "Actually, this is my second favorite outfit.",
+     "zh": "其实，这是我第二喜欢的一套衣服。",
+     "target": false
+    },
+    {
+     "start": 79.0,
+     "end": 83.0,
+     "en": "I had a first favorite, but it got ruined, and I had to {get rid of} it.",
+     "zh": "我本来有一套最喜欢的，但弄坏了，只好扔掉。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-rid-of-3",
+   "word": "get-rid-of",
+   "video_id": "sLwp9j6sReA",
+   "start": 8.7,
+   "end": 14.3,
+   "genre": "爱情",
+   "title": "Friends with Benefits",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 9.0,
+     "end": 11.0,
+     "en": "Do you think with these new planes, they practically fly themselves?",
+     "zh": "你觉得这些新飞机，是不是差不多能自己飞了？",
+     "target": false
+    },
+    {
+     "start": 11.0,
+     "end": 14.0,
+     "en": "They could {get rid of} a pilot and use his salary for a hot lunch.",
+     "zh": "他们可以少用一个飞行员，拿他的工资提供热午餐。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-rid-of-4",
+   "word": "get-rid-of",
+   "video_id": "9enPC37mHrM",
+   "start": 28.7,
+   "end": 32.3,
+   "genre": "律政",
+   "title": "The Devil's Advocate",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 29.0,
+     "end": 32.0,
+     "en": "While you're at it, let's {get rid of} number four and six.",
+     "zh": "既然你在弄，就顺便把四号和六号去掉吧。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-rid-of-5",
+   "word": "get-rid-of",
+   "video_id": "FqdhXGD83nQ",
+   "start": 176.7,
+   "end": 181.3,
+   "genre": "喜剧",
+   "title": "Two and a Half Men",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 177.0,
+     "end": 181.0,
+     "en": "Look, we don't feed the seagulls because you can't {get rid of} them.",
+     "zh": "听着，我们不喂海鸥，因为喂了就赶不走了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "go-through-1",
+   "word": "go-through",
+   "video_id": "V2hbLZcgRZY",
+   "start": 94.6,
+   "end": 99.2,
+   "genre": "剧情",
+   "title": "Igby Goes Down",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 94.9,
+     "end": 98.9,
+     "en": "I am not going to {go through} this again.",
+     "zh": "我不要再经历一次这种事了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "go-through-2",
+   "word": "go-through",
+   "video_id": "13neeWPWnaU",
+   "start": 79.7,
+   "end": 87.3,
+   "genre": "悬疑",
+   "title": "Alert: Missing Persons Unit",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 80.0,
+     "end": 83.0,
+     "en": "For six years I've gone to bed with a heartbreak.",
+     "zh": "六年来，我每晚都带着心碎入睡。",
+     "target": false
+    },
+    {
+     "start": 84.0,
+     "end": 87.0,
+     "en": "And I won't let these families {go through} what I {went through}.",
+     "zh": "我不会让这些家庭经历我经历过的事。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "go-through-3",
+   "word": "go-through",
+   "video_id": "AD285KSGGEg",
+   "start": 40.7,
+   "end": 43.3,
+   "genre": "剧情",
+   "title": "Fleishman Is in Trouble",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 41.0,
+     "end": 42.0,
+     "en": "I'm sorry for what you're {going through}.",
+     "zh": "你正在经历这些，我很难过。",
+     "target": true
+    },
+    {
+     "start": 42.0,
+     "end": 43.0,
+     "en": "Oh, thanks. It's fine.",
+     "zh": "哦，谢谢。没事的。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "go-through-4",
+   "word": "go-through",
+   "video_id": "yWiMi7eoL6Y",
+   "start": 69.7,
+   "end": 76.3,
+   "genre": "恐怖",
+   "title": "Midsommar",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 70.0,
+     "end": 74.0,
+     "en": "I know what you're {going through}, Dani.",
+     "zh": "我知道你正在经历什么，丹妮。",
+     "target": true
+    },
+    {
+     "start": 74.0,
+     "end": 76.0,
+     "en": "What am I {going through}?",
+     "zh": "我在经历什么？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "go-through-5",
+   "word": "go-through",
+   "video_id": "vO2z6nxJW-Q",
+   "start": 12.7,
+   "end": 21.3,
+   "genre": "惊悚",
+   "title": "Restless",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 13.0,
+     "end": 17.0,
+     "en": "And you want to sit here and ask questions about details?",
+     "zh": "你却要坐在这儿问细节？",
+     "target": false
+    },
+    {
+     "start": 17.0,
+     "end": 21.0,
+     "en": "Ms. Harper, we understand what you're {going through}.",
+     "zh": "哈珀女士，我们理解你正在经历的事。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "make-up-your-mind-1",
+   "word": "make-up-your-mind",
+   "video_id": "hdIXrF34Bz0",
+   "start": 18.7,
+   "end": 26.3,
+   "genre": "剧情",
+   "title": "Five Easy Pieces",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 19.0,
+     "end": 22.0,
+     "en": "I know what it comes with, but it's not what I want.",
+     "zh": "我知道配的是什么，但那不是我想要的。",
+     "target": false
+    },
+    {
+     "start": 22.0,
+     "end": 24.0,
+     "en": "I'll come back when you {make up your mind}.",
+     "zh": "等你拿定主意我再来。",
+     "target": true
+    },
+    {
+     "start": 24.0,
+     "end": 26.0,
+     "en": "Wait a minute. I have {made up my mind}.",
+     "zh": "等一下。我已经拿定主意了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "make-up-your-mind-2",
+   "word": "make-up-your-mind",
+   "video_id": "KZtF_gT3Sgg",
+   "start": 0,
+   "end": 8.0,
+   "genre": "喜剧",
+   "title": "Accepted",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 0.0,
+     "end": 4.2,
+     "en": "Mr. Gaines, answer the question.",
+     "zh": "盖恩斯先生，回答问题。",
+     "target": false
+    },
+    {
+     "start": 4.2,
+     "end": 7.7,
+     "en": "No, I'm not going to answer your question because you guys have already {made up your minds}.",
+     "zh": "不，我不回答你的问题，因为你们早就有结论了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "make-up-your-mind-3",
+   "word": "make-up-your-mind",
+   "video_id": "STyAFwX5M-U",
+   "start": 102.7,
+   "end": 106.3,
+   "genre": "爱情",
+   "title": "Gone with the Wind",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 103.0,
+     "end": 106.0,
+     "en": "I {made up my mind} you were the only woman for me, Scarlett.",
+     "zh": "我早就认定，你是我唯一想要的女人，斯嘉丽。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "make-up-your-mind-4",
+   "word": "make-up-your-mind",
+   "video_id": "WwEo5l_LIdg",
+   "start": 38.7,
+   "end": 44.3,
+   "genre": "剧情",
+   "title": "This Must Be the Place",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 39.0,
+     "end": 42.0,
+     "en": "But I was looking at you, I don't know.",
+     "zh": "可我刚才看着你，我也说不清。",
+     "target": false
+    },
+    {
+     "start": 42.0,
+     "end": 44.0,
+     "en": "I haven't {made up my mind}.",
+     "zh": "我还没拿定主意。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "make-up-your-mind-5",
+   "word": "make-up-your-mind",
+   "video_id": "mZiTrlq6wUo",
+   "start": 177.2,
+   "end": 187.8,
+   "genre": "惊悚",
+   "title": "Fatal Attraction",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 177.5,
+     "end": 180.5,
+     "en": "I definitely think it's going to be up to you.",
+     "zh": "我觉得这肯定得由你决定。",
+     "target": false
+    },
+    {
+     "start": 184.5,
+     "end": 187.5,
+     "en": "I can't say yet. I haven't {made up my mind}.",
+     "zh": "我还说不好。我还没拿定主意。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-away-with-1",
+   "word": "get-away-with",
+   "video_id": "5HoL98HNOr8",
+   "start": 120.7,
+   "end": 126.3,
+   "genre": "喜剧",
+   "title": "The Dukes of Hazzard",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 121.0,
+     "end": 123.0,
+     "en": "Prickett's just collecting a paycheck.",
+     "zh": "普里克特只是在混工资。",
+     "target": false
+    },
+    {
+     "start": 123.0,
+     "end": 126.0,
+     "en": "You know he ain't going to let you {get away with} it, don't you, Hogg?",
+     "zh": "你知道他不会让你得逞的，对吧，霍格？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-away-with-2",
+   "word": "get-away-with",
+   "video_id": "MY15_rcd-IQ",
+   "start": 49.5,
+   "end": 56.6,
+   "genre": "动画",
+   "title": "Spider-Ham: Caught in a Ham",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 49.8,
+     "end": 53.8,
+     "en": "Do you have any last words? Why, yes I do.",
+     "zh": "你还有什么遗言吗？有啊，当然有。",
+     "target": false
+    },
+    {
+     "start": 54.2,
+     "end": 56.3,
+     "en": "You won't {get away with} this. Oh yes I will.",
+     "zh": "你逃不掉的。哦，我偏能。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-away-with-3",
+   "word": "get-away-with",
+   "video_id": "RpD9PXS609Q",
+   "start": 77.7,
+   "end": 80.3,
+   "genre": "恐怖",
+   "title": "Scream",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 78.0,
+     "end": 80.0,
+     "en": "You'll never {get away with} this.",
+     "zh": "你们绝对逃不掉的。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-away-with-4",
+   "word": "get-away-with",
+   "video_id": "1cHRBd6l2UM",
+   "start": 10.7,
+   "end": 16.3,
+   "genre": "动作",
+   "title": "Interrogation",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 11.0,
+     "end": 13.0,
+     "en": "Now, impress me.",
+     "zh": "现在，让我见识一下吧。",
+     "target": false
+    },
+    {
+     "start": 13.0,
+     "end": 16.0,
+     "en": "How am I going to {get away with} it?",
+     "zh": "我要怎么做才能逃脱？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "get-away-with-5",
+   "word": "get-away-with",
+   "video_id": "Z3pAsKHRItg",
+   "start": 89.2,
+   "end": 95.3,
+   "genre": "喜剧",
+   "title": "The Office",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 89.5,
+     "end": 95.0,
+     "en": "You don't fire the Pac-Man and expect to {get away with} it.",
+     "zh": "你炒了我“吃豆人”，还想没事？没门。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "work-out-1",
+   "word": "work-out",
+   "video_id": "21w6R51GeRI",
+   "start": 9.7,
+   "end": 15.3,
+   "genre": "惊悚",
+   "title": "Domestic Disturbance",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 10.0,
+     "end": 13.0,
+     "en": "The truth is your mother and I tried hard to make it {work out}.",
+     "zh": "说实话，你妈妈和我都努力过，想让这段关系走下去。",
+     "target": true
+    },
+    {
+     "start": 13.0,
+     "end": 15.0,
+     "en": "She's got a right to move on with her life.",
+     "zh": "她有权开始新的生活。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "work-out-2",
+   "word": "work-out",
+   "video_id": "eiUBRjTGUSY",
+   "start": 52.7,
+   "end": 57.7,
+   "genre": "喜剧",
+   "title": "Ted Lasso",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 53.0,
+     "end": 55.4,
+     "en": "Went out and got myself one of them sleep apnea masks.",
+     "zh": "我就去买了个治睡眠呼吸暂停的面罩。",
+     "target": false
+    },
+    {
+     "start": 55.4,
+     "end": 57.4,
+     "en": "Didn't {work out} too well for me, though, you know?",
+     "zh": "不过对我来说效果不太好，你懂吧？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "work-out-3",
+   "word": "work-out",
+   "video_id": "sCgnuhb45ik",
+   "start": 81.7,
+   "end": 89.3,
+   "genre": "喜剧",
+   "title": "Paddington",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 82.0,
+     "end": 83.0,
+     "en": "Oh, yes, I should.",
+     "zh": "哦，是的，我应该在家。",
+     "target": false
+    },
+    {
+     "start": 83.0,
+     "end": 87.0,
+     "en": "But I haven't quite {worked out} how to find one.",
+     "zh": "可我还没想好怎么找到一个家。",
+     "target": true
+    },
+    {
+     "start": 87.0,
+     "end": 89.0,
+     "en": "Well, where are your parents?",
+     "zh": "那你的父母在哪儿？",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "work-out-4",
+   "word": "work-out",
+   "video_id": "hQS3lgBM83s",
+   "start": 28.7,
+   "end": 33.3,
+   "genre": "剧情",
+   "title": "Youth in Oregon",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 29.0,
+     "end": 31.0,
+     "en": "It sounds like he's got it all {worked out}.",
+     "zh": "听起来他全都安排好了。",
+     "target": true
+    },
+    {
+     "start": 31.0,
+     "end": 33.0,
+     "en": "I'm not having some stranger drive him.",
+     "zh": "我可不让一个陌生人开车送他。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "work-out-5",
+   "word": "work-out",
+   "video_id": "0EnXvbW49HE",
+   "start": 206.7,
+   "end": 215.3,
+   "genre": "剧情",
+   "title": "Crossroads",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 207.0,
+     "end": 210.0,
+     "en": "He just, he didn't invite me.",
+     "zh": "他就是，他没邀请我。",
+     "target": false
+    },
+    {
+     "start": 210.0,
+     "end": 212.0,
+     "en": "It's okay. It'll {work out}.",
+     "zh": "没关系。会好起来的。",
+     "target": true
+    },
+    {
+     "start": 212.0,
+     "end": 215.0,
+     "en": "Don't worry about it.",
+     "zh": "别担心。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "let-down-1",
+   "word": "let-down",
+   "video_id": "WWdWPtCFnQM",
+   "start": 174.7,
+   "end": 181.3,
+   "genre": "动画",
+   "title": "Curious George",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 175.0,
+     "end": 178.0,
+     "en": "Thanks to Ted and George. I knew you wouldn't {let me down}.",
+     "zh": "多亏了泰德和乔治。我就知道你不会让我失望。",
+     "target": true
+    },
+    {
+     "start": 178.0,
+     "end": 181.0,
+     "en": "Well, sir, I gotta tell you, I came pretty close.",
+     "zh": "呃，先生，我得告诉您，我差一点就让您失望了。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "let-down-2",
+   "word": "let-down",
+   "video_id": "alhVUKh36_Q",
+   "start": 131.7,
+   "end": 138.3,
+   "genre": "爱情",
+   "title": "Mamma Mia!",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 132.0,
+     "end": 135.0,
+     "en": "You wanted your old dad to walk you down the aisle,",
+     "zh": "你想让你老爸牵着你走红毯，",
+     "target": false
+    },
+    {
+     "start": 135.0,
+     "end": 136.0,
+     "en": "but I won't {let you down}.",
+     "zh": "我不会让你失望的。",
+     "target": true
+    },
+    {
+     "start": 136.0,
+     "end": 138.0,
+     "en": "I'll be there.",
+     "zh": "我会到的。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "let-down-3",
+   "word": "let-down",
+   "video_id": "Ugg6NDxwGF4",
+   "start": 119.7,
+   "end": 126.3,
+   "genre": "剧情",
+   "title": "Rocky Balboa",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 120.0,
+     "end": 124.0,
+     "en": "Now you're all I have",
+     "zh": "现在我只剩下你了，",
+     "target": false
+    },
+    {
+     "start": 124.0,
+     "end": 126.0,
+     "en": "and you never {let me down}.",
+     "zh": "而你从来没让我失望过。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "let-down-4",
+   "word": "let-down",
+   "video_id": "kusH2XxStsM",
+   "start": 109.1,
+   "end": 112.7,
+   "genre": "悬疑",
+   "title": "Scoop",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 109.4,
+     "end": 111.4,
+     "en": "That way you get your last big scoop.",
+     "zh": "那样你就能拿到最后一条大新闻。",
+     "target": false
+    },
+    {
+     "start": 111.4,
+     "end": 112.4,
+     "en": "Don't {let me down}.",
+     "zh": "别让我失望。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "count-on-1",
+   "word": "count-on",
+   "video_id": "d7LkZwnfwfc",
+   "start": 31.8,
+   "end": 35.6,
+   "genre": "喜剧",
+   "title": "Cedar Rapids",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 32.1,
+     "end": 34.1,
+     "en": "This insurance convention is important.",
+     "zh": "这次保险业大会很重要。",
+     "target": false
+    },
+    {
+     "start": 34.1,
+     "end": 35.3,
+     "en": "You can {count on} me.",
+     "zh": "包在我身上。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "count-on-2",
+   "word": "count-on",
+   "video_id": "Dy_eR047cgk",
+   "start": 269.7,
+   "end": 279.7,
+   "genre": "奇幻",
+   "title": "We Can Be Heroes",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 270.0,
+     "end": 273.7,
+     "en": "Can we {count on} you to not just help save your planet,",
+     "zh": "我们能不能指望你们，不只是帮忙拯救自己的星球，",
+     "target": true
+    },
+    {
+     "start": 274.8,
+     "end": 276.6,
+     "en": "but the entire galaxy?",
+     "zh": "还有整个银河系？",
+     "target": false
+    },
+    {
+     "start": 277.9,
+     "end": 279.4,
+     "en": "You have our word.",
+     "zh": "我们向你保证。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "count-on-3",
+   "word": "count-on",
+   "video_id": "M_y-ZHpKCqs",
+   "start": 137.6,
+   "end": 141.5,
+   "genre": "犯罪",
+   "title": "Drop Dead Sexy",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 137.9,
+     "end": 141.2,
+     "en": "Eddie, I need to know I can {count on} you. I'm all right.",
+     "zh": "埃迪，我得知道我能不能靠得住你。我没事。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "count-on-4",
+   "word": "count-on",
+   "video_id": "5ttoICpH0Vc",
+   "start": 119.2,
+   "end": 123.0,
+   "genre": "科幻",
+   "title": "Divergent",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 119.5,
+     "end": 122.7,
+     "en": "I need to know that I can {count on} you to enforce the law.",
+     "zh": "我需要知道，我能指望你来执行法律。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "count-on-5",
+   "word": "count-on",
+   "video_id": "CzfpXd8093w",
+   "start": 4.7,
+   "end": 9.3,
+   "genre": "惊悚",
+   "title": "Nerve",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 5.0,
+     "end": 7.0,
+     "en": "I'm {counting on} you to get me to the final round,",
+     "zh": "我就指望你们把我送进决赛了，",
+     "target": true
+    },
+    {
+     "start": 7.0,
+     "end": 9.0,
+     "en": "so don't let me down, and I won't let you down.",
+     "zh": "所以别让我失望，我也不会让你们失望。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "look-forward-to-1",
+   "word": "look-forward-to",
+   "video_id": "qV8m4Cg8YTQ",
+   "start": 38.7,
+   "end": 44.3,
+   "genre": "喜剧",
+   "title": "30 Rock",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 39.0,
+     "end": 41.0,
+     "en": "Who did my Sudoku puzzle?",
+     "zh": "谁做了我的数独？",
+     "target": false
+    },
+    {
+     "start": 41.0,
+     "end": 44.0,
+     "en": "I have been {looking forward to} this puzzle all morning.",
+     "zh": "我一上午都盼着做这道题。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "look-forward-to-2",
+   "word": "look-forward-to",
+   "video_id": "LelCqSPWDC0",
+   "start": 140.7,
+   "end": 147.3,
+   "genre": "动画",
+   "title": "Trolls Holiday",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 141.0,
+     "end": 145.0,
+     "en": "The Bergens don't have anything to {look forward to}.",
+     "zh": "博根人现在没什么可期待的了。",
+     "target": true
+    },
+    {
+     "start": 145.0,
+     "end": 147.0,
+     "en": "I feel really bad for them.",
+     "zh": "我真替他们难过。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "look-forward-to-3",
+   "word": "look-forward-to",
+   "video_id": "sSY3YUrdSJI",
+   "start": 230.5,
+   "end": 236.1,
+   "genre": "剧情",
+   "title": "Terms of Endearment",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 230.8,
+     "end": 232.8,
+     "en": "I've heard so much about you.",
+     "zh": "我常听人说起你。",
+     "target": false
+    },
+    {
+     "start": 232.8,
+     "end": 235.8,
+     "en": "Yes, well, your mother's really been {looking forward to} this, too.",
+     "zh": "是啊，你妈妈也一直很期待这次见面。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "look-forward-to-4",
+   "word": "look-forward-to",
+   "video_id": "1nQvC58Hndo",
+   "start": 107.7,
+   "end": 113.3,
+   "genre": "爱情",
+   "title": "Love Again",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 108.0,
+     "end": 110.0,
+     "en": "But if I tell her, she'll never speak to me again.",
+     "zh": "可如果我告诉她，她就再也不会理我了。",
+     "target": false
+    },
+    {
+     "start": 112.0,
+     "end": 113.0,
+     "en": "I was {looking forward to} this.",
+     "zh": "我一直很期待今天。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "look-forward-to-5",
+   "word": "look-forward-to",
+   "video_id": "y-TUmx2Ow74",
+   "start": 26.7,
+   "end": 32.3,
+   "genre": "惊悚",
+   "title": "The Dead Zone",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 27.0,
+     "end": 29.0,
+     "en": "Call it off?",
+     "zh": "取消？",
+     "target": false
+    },
+    {
+     "start": 29.0,
+     "end": 32.0,
+     "en": "Chris has been {looking forward to} this all week, huh?",
+     "zh": "克里斯盼这个盼了一整个星期了，是吧？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "give-up-on-1",
+   "word": "give-up-on",
+   "video_id": "9K0r0UBwJn4",
+   "start": 169.6,
+   "end": 173.2,
+   "genre": "动画",
+   "title": "Steven Universe Future",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 169.9,
+     "end": 171.9,
+     "en": "You never {gave up on} me for some reason.",
+     "zh": "不知为什么，你从来没有放弃过我。",
+     "target": true
+    },
+    {
+     "start": 171.9,
+     "end": 172.9,
+     "en": "I don't understand.",
+     "zh": "我不明白。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "give-up-on-2",
+   "word": "give-up-on",
+   "video_id": "Xm3HU5f3vzQ",
+   "start": 164.7,
+   "end": 169.3,
+   "genre": "体育",
+   "title": "Facing the Giants",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 165.0,
+     "end": 167.0,
+     "en": "Then you negotiate with your body to find more strength.",
+     "zh": "那就跟你的身体商量，再找出更多力气。",
+     "target": false
+    },
+    {
+     "start": 167.0,
+     "end": 169.0,
+     "en": "But don't you {give up on} me, Brock. You keep going.",
+     "zh": "但你别给我放弃，布罗克。继续走。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "give-up-on-3",
+   "word": "give-up-on",
+   "video_id": "RK8xHq6dfAo",
+   "start": 158.6,
+   "end": 163.2,
+   "genre": "传记",
+   "title": "Hidden Figures",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 158.9,
+     "end": 162.9,
+     "en": "It's good to know NASA hasn't {given up on} good old-fashioned brain power.",
+     "zh": "很高兴知道 NASA 还没放弃老派的人脑运算。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "give-up-on-4",
+   "word": "give-up-on",
+   "video_id": "RKWpDor2hfs",
+   "start": 51.6,
+   "end": 55.6,
+   "genre": "科幻",
+   "title": "Resident Alien",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 51.9,
+     "end": 53.9,
+     "en": "Hey, you cannot {give up on} your mission.",
+     "zh": "嘿，你不能放弃你的任务。",
+     "target": true
+    },
+    {
+     "start": 53.9,
+     "end": 55.3,
+     "en": "You need to help us.",
+     "zh": "你得帮我们。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "give-up-on-5",
+   "word": "give-up-on",
+   "video_id": "Wm3wh_C8uvc",
+   "start": 96.7,
+   "end": 105.3,
+   "genre": "剧情",
+   "title": "Youth in Oregon",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 97.0,
+     "end": 98.0,
+     "en": "Why are you here?",
+     "zh": "你怎么在这儿？",
+     "target": false
+    },
+    {
+     "start": 98.0,
+     "end": 100.0,
+     "en": "This is where I'm supposed to be.",
+     "zh": "这就是我该在的地方。",
+     "target": false
+    },
+    {
+     "start": 102.0,
+     "end": 105.0,
+     "en": "You all {gave up on} me a long time ago.",
+     "zh": "你们很久以前就都放弃我了。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "take-a-toll-on-1",
+   "word": "take-a-toll-on",
+   "video_id": "pi6xH4ewMp0",
+   "start": 38.7,
+   "end": 47.3,
+   "genre": "犯罪",
+   "title": "Breaking Bad",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 39.0,
+     "end": 42.0,
+     "en": "It's, well, it's disturbing.",
+     "zh": "这，呃，很让人不安。",
+     "target": false
+    },
+    {
+     "start": 42.0,
+     "end": 47.0,
+     "en": "And it's {taken a toll on} his mental and physical well-being.",
+     "zh": "而且已经伤到了他的身心健康。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "take-a-toll-on-2",
+   "word": "take-a-toll-on",
+   "video_id": "KMT4pVK-uFo",
+   "start": 17.7,
+   "end": 25.3,
+   "genre": "喜剧",
+   "title": "Uncoupled",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 18.0,
+     "end": 20.0,
+     "en": "Do you have any idea what it's like to be single again",
+     "zh": "你知道重新变回单身是什么滋味吗，",
+     "target": false
+    },
+    {
+     "start": 20.0,
+     "end": 22.0,
+     "en": "for a gay man at my age?",
+     "zh": "对我这个年纪的男同志来说？",
+     "target": false
+    },
+    {
+     "start": 22.0,
+     "end": 25.0,
+     "en": "I can see it's really {taking its toll}.",
+     "zh": "我看得出来，这真的让你很受折磨。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "take-a-toll-on-3",
+   "word": "take-a-toll-on",
+   "video_id": "vqPT1IbJrX8",
+   "start": 42.7,
+   "end": 51.3,
+   "genre": "动画",
+   "title": "Rise of the Guardians",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 43.0,
+     "end": 45.0,
+     "en": "Wait, but where's Bunny?",
+     "zh": "等等，邦尼在哪儿？",
+     "target": false
+    },
+    {
+     "start": 45.0,
+     "end": 48.0,
+     "en": "Losing Easter {took its toll on} all of us.",
+     "zh": "失去复活节，对我们所有人都是打击。",
+     "target": true
+    },
+    {
+     "start": 49.0,
+     "end": 51.0,
+     "en": "Bunny, most of all.",
+     "zh": "邦尼受的打击最大。",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "take-a-toll-on-4",
+   "word": "take-a-toll-on",
+   "video_id": "Y9z9llYt5x4",
+   "start": 63.7,
+   "end": 69.3,
+   "genre": "喜剧",
+   "title": "Californication",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 64.0,
+     "end": 66.0,
+     "en": "Julia, let me take care of you. Let me ease your burden.",
+     "zh": "茱莉娅，让我照顾你。让我减轻你的负担。",
+     "target": false
+    },
+    {
+     "start": 66.0,
+     "end": 69.0,
+     "en": "I know being a single mother has {taken its toll on} you,",
+     "zh": "我知道做单亲妈妈把你累坏了，",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "find-out-1",
+   "word": "find-out",
+   "video_id": "OCmqUU1yHb4",
+   "start": 52.7,
+   "end": 58.3,
+   "genre": "恐怖",
+   "title": "Fright Night",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 53.0,
+     "end": 55.0,
+     "en": "That was before",
+     "zh": "那是以前，",
+     "target": false
+    },
+    {
+     "start": 55.0,
+     "end": 58.0,
+     "en": "I {found out} what a fake you were.",
+     "zh": "在我发现你是个骗子之前。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "find-out-2",
+   "word": "find-out",
+   "video_id": "QPG7uRFTLBM",
+   "start": 30.2,
+   "end": 35.8,
+   "genre": "喜剧",
+   "title": "Bewitched",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 30.5,
+     "end": 33.5,
+     "en": "Oh, wait until your father {finds out}.",
+     "zh": "哦，等你爸爸知道了就有得瞧了。",
+     "target": true
+    },
+    {
+     "start": 33.5,
+     "end": 35.5,
+     "en": "Oh, what could be worse?",
+     "zh": "哦，还有什么比这更糟？",
+     "target": false
+    }
+   ]
+  },
+  {
+   "id": "find-out-3",
+   "word": "find-out",
+   "video_id": "kmS1BDvCINE",
+   "start": 15.7,
+   "end": 22.3,
+   "genre": "动画",
+   "title": "Tinker Bell: NeverBeast",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 16.0,
+     "end": 18.0,
+     "en": "Excellent. What was it?",
+     "zh": "很好。那是什么？",
+     "target": false
+    },
+    {
+     "start": 18.0,
+     "end": 20.0,
+     "en": "No idea.",
+     "zh": "不知道。",
+     "target": false
+    },
+    {
+     "start": 20.0,
+     "end": 22.0,
+     "en": "But let me know as soon as you {find out}.",
+     "zh": "不过你一弄清楚就告诉我。",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "find-out-4",
+   "word": "find-out",
+   "video_id": "2tz73ya_mZs",
+   "start": 38.7,
+   "end": 45.3,
+   "genre": "历史",
+   "title": "Queen Charlotte",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 39.0,
+     "end": 41.0,
+     "en": "Perhaps it is bad.",
+     "zh": "也许是坏事。",
+     "target": false
+    },
+    {
+     "start": 41.0,
+     "end": 45.0,
+     "en": "Would you like to step indoors while we wait to {find out}?",
+     "zh": "我们等消息的时候，你想进屋去吗？",
+     "target": true
+    }
+   ]
+  },
+  {
+   "id": "find-out-5",
+   "word": "find-out",
+   "video_id": "oPXL4_eZ4-M",
+   "start": 105.7,
+   "end": 111.3,
+   "genre": "动作",
+   "title": "Days of Thunder",
+   "status": "approved",
+   "lines": [
+    {
+     "start": 106.0,
+     "end": 108.0,
+     "en": "He doesn't believe you can drive anymore.",
+     "zh": "他不相信你还能开车。",
+     "target": false
+    },
+    {
+     "start": 108.0,
+     "end": 111.0,
+     "en": "How long before you {find out}?",
+     "zh": "你要多久才能弄清楚？",
+     "target": true
+    }
+   ]
+  }
+ ],
+ "glossary": {
+  "so": "所以",
+  "i'm": "我是；我在",
+  "supposed": "应该，本该",
+  "to": "去，到",
+  "keep": "一直，继续",
+  "dying": "死（正在死）",
+  "until": "直到",
+  "i": "我",
+  "who": "谁",
+  "my": "我的",
+  "killer": "凶手",
+  "is": "是",
+  "this": "这",
+  "everything": "一切",
+  "have": "有",
+  "they're": "他们是",
+  "gonna": "将要（going to）",
+  "what": "什么",
+  "i've": "我已经",
+  "done": "做（完成）",
+  "life": "生活，人生",
+  "really": "真的",
+  "takes": "takes a toll：造成损耗",
+  "a": "一个",
+  "toll": "takes a toll：造成损耗",
+  "you": "你",
+  "gotta": "必须（have got to）",
+  "way": "办法",
+  "fight": "战斗",
+  "back": "fight back：反击",
+  "need": "需要",
+  "if": "是否，如果",
+  "feel": "感觉",
+  "forever": "永远",
+  "about": "关于，对",
+  "him": "他",
+  "our": "我们的",
+  "job": "工作",
+  "investigate": "调查",
+  "how": "怎么",
+  "plane": "飞机",
+  "in": "在……里",
+  "the": "这，那",
+  "hudson": "哈德逊（河名）",
+  "river": "河",
+  "come": "来；how come：怎么会；come up with：想出",
+  "room": "房间",
+  "with": "和",
+  "me": "我",
+  "right": "right now：此刻",
+  "now": "现在",
+  "you're": "你是",
+  "having": "经历，度过",
+  "horrible": "糟糕的",
+  "evening": "夜晚",
+  "do": "（助动词）",
+  "kissing": "接吻",
+  "again": "又，再次",
+  "mean": "意思是",
+  "did": "（助动词，过去）",
+  "losing": "失去",
+  "best": "最好的",
+  "friend": "朋友",
+  "and": "和，而且",
+  "ways": "方式",
+  "which": "（引导从句）哪些",
+  "he": "他",
+  "ignores": "无视，不理",
+  "could": "能，可以",
+  "up": "come up with：想出；show up：出现；mess up：搞砸",
+  "shtick": "惯用的把戏、套路",
+  "you'd": "你会",
+  "be": "是",
+  "helpless": "无力的",
+  "resist": "抵抗",
+  "just": "正好；只是",
+  "as": "正当；像",
+  "put": "put into motion：付诸行动",
+  "one": "一个",
+  "into": "进入；run into：碰到",
+  "motion": "put into motion：付诸行动",
+  "they": "他们",
+  "something": "某个东西",
+  "themselves": "他们自己",
+  "much": "……得多",
+  "worse": "更糟",
+  "than": "比",
+  "anything": "任何东西",
+  "thought": "想（think 的过去式）",
+  "of": "……的",
+  "story": "故事；说法",
+  "came": "came up with：想出了",
+  "don't": "不",
+  "think": "认为",
+  "we": "我们",
+  "can": "能",
+  "lose": "输",
+  "want": "想要",
+  "proceed": "继续进行",
+  "here": "这里；here we go：开始吧",
+  "go": "去；here we go：开始吧",
+  "gentlemen": "先生们",
+  "little": "小小的",
+  "construction": "建造",
+  "project": "项目",
+  "for": "为了，给",
+  "us": "我们",
+  "weekend": "周末",
+  "course": "of course：当然",
+  "westminster": "威斯敏斯特",
+  "abbey": "大教堂",
+  "always": "总是",
+  "good": "好的",
+  "day": "一天",
+  "out": "turn out：结果是；day out：出去玩一天",
+  "well": "嗯，好吧",
+  "sure": "确定",
+  "we'll": "我们会",
+  "mom": "妈妈",
+  "she": "她",
+  "saw": "看见（see 的过去式）",
+  "ghosts": "鬼",
+  "it": "它",
+  "turned": "turned out：结果是",
+  "was": "是（过去式）",
+  "half-brother": "同父异母（或同母异父）的兄弟",
+  "sort": "sort of：算是，有点",
+  "separated": "分居的",
+  "when": "当……时",
+  "started": "开始",
+  "yeah": "是啊",
+  "lie": "谎话",
+  "whole": "整个",
+  "thing": "事情",
+  "mistake": "错误",
+  "turns": "turns out：原来是",
+  "that": "那；（引导从句）",
+  "had": "已经（过去完成）",
+  "accidentally": "不小心地",
+  "taken": "拿（take 的过去分词）",
+  "jeff": "杰夫（人名）",
+  "peabody's": "皮博迪的（人名）",
+  "keys": "钥匙",
+  "poisoned": "下毒，毒死",
+  "king": "国王",
+  "joffrey": "乔佛里（人名）",
+  "no": "不；没有",
+  "bad": "坏的",
+  "clam": "蛤蜊",
+  "what's": "是什么",
+  "emergency": "紧急情况",
+  "tell": "告诉",
+  "some": "一些",
+  "news": "消息",
+  "staying": "留在",
+  "school": "学校",
+  "guess": "猜，想",
+  "i'll": "我会",
+  "move": "搬家",
+  "new": "新的",
+  "town": "城镇",
+  "better": "更好的",
+  "airport": "机场",
+  "won't": "不会",
+  "inconvenienced": "感到不便的",
+  "show": "show up：出现，到场",
+  "every": "每",
+  "five": "五",
+  "years": "年",
+  "or": "或者；or so：左右",
+  "care": "在乎",
+  "woman": "女人",
+  "carry": "carry on with：（与某人）有染、来往",
+  "on": "carry on with：来往；go on：继续",
+  "at": "在",
+  "night": "夜晚",
+  "long": "as long as：只要",
+  "duty": "职责，值勤",
+  "morning": "早上",
+  "it's": "它是",
+  "not": "不",
+  "even": "甚至",
+  "question": "问题",
+  "funeral": "葬礼",
+  "house": "房子，家",
+  "believe": "believe in：相信、看好",
+  "son": "儿子",
+  "give": "给",
+  "advice": "建议",
+  "trick": "诀窍",
+  "your": "你的",
+  "shot": "give it your best shot：尽全力",
+  "like": "像，好像",
+  "part": "部分",
+  "has": "已经（完成时）",
+  "died": "死了",
+  "you'll": "你会",
+  "get": "get over：走出来，不再在意",
+  "over": "get over：走出来；be over it：已经不在意",
+  "sorry": "对不起",
+  "he'll": "他会",
+  "irrelevant": "不相关的，不重要的",
+  "amber": "安珀（人名）",
+  "captain": "队长",
+  "am": "是",
+  "winnie": "温妮（人名）",
+  "are": "是",
+  "comedian": "喜剧演员",
+  "can't": "不能",
+  "kept": "一直（keep 的过去式）",
+  "going": "keep going：继续；be going to：将要",
+  "gosh": "天哪",
+  "went": "went through：经历了",
+  "through": "go through：经历",
+  "crisis": "危机",
+  "know": "知道",
+  "ran": "ran into：偶然碰到",
+  "seemed": "看起来（过去式）",
+  "perfectly": "完全地",
+  "fine": "好的",
+  "sweetie": "亲爱的",
+  "trust": "信任",
+  "mess": "mess up：搞砸",
+  "there's": "有",
+  "nothing": "什么都没有",
+  "else": "别的",
+  "dessert": "甜点",
+  "pick": "pick up：接电话",
+  "hey": "嘿",
+  "messed": "messed up：搞砸了",
+  "ride": "need a ride：需要人开车来接",
+  "wish": "希望",
+  "guys": "家伙，人",
+  "seem": "好像",
+  "almost": "几乎",
+  "time": "次；时间",
+  "still": "仍然",
+  "stand": "stand by：坚持",
+  "by": "stand by：坚持",
+  "beliefs": "信念",
+  "but": "但是",
+  "defend": "辩护",
+  "barbecue": "烧烤会",
+  "understand": "明白",
+  "honey": "宝贝",
+  "that's": "那是",
+  "fault": "过错",
+  "olive": "奥利芙（人名）",
+  "okay": "好吗，行吗",
+  "actually": "其实",
+  "age": "年龄",
+  "ago": "以前",
+  "ain't": "不是，不会（口语）",
+  "aisle": "过道，红毯通道",
+  "all": "全部",
+  "already": "已经",
+  "an": "一个",
+  "annoying": "烦人的",
+  "answer": "回答",
+  "any": "任何",
+  "anymore": "再也（不）",
+  "apnea": "呼吸暂停",
+  "ask": "问",
+  "augie": "奥吉（人名）",
+  "basement": "地下室",
+  "bed": "床",
+  "been": "be 的过去分词",
+  "before": "以前，之前",
+  "being": "作为，是",
+  "bergens": "博根人（片中种族）",
+  "big": "大的",
+  "blonde": "金发的",
+  "body": "身体",
+  "brain": "大脑",
+  "brock": "布罗克（人名）",
+  "bunny": "邦尼（复活节兔子）",
+  "burden": "负担",
+  "call": "叫；call off：取消",
+  "cannot": "不能",
+  "cared": "在乎",
+  "challenges": "挑战",
+  "chris": "克里斯（人名）",
+  "close": "接近的",
+  "collecting": "领取，收集",
+  "comes": "来；come with：附带",
+  "convention": "大会",
+  "dad": "爸爸",
+  "damn": "该死；give a damn：在乎",
+  "dani": "丹妮（人名）",
+  "definitely": "肯定",
+  "deirdre": "迪尔德丽（人名）",
+  "details": "细节",
+  "didn't": "没有",
+  "disturbing": "令人不安的",
+  "doesn't": "不",
+  "down": "向下",
+  "drive": "开车；开车送",
+  "each": "每个",
+  "ease": "减轻",
+  "easter": "复活节",
+  "eddie": "埃迪（人名）",
+  "enforce": "执行",
+  "ever": "曾经",
+  "excellent": "很好",
+  "expect": "指望，期待",
+  "face": "面对",
+  "fake": "骗子，假货",
+  "families": "家庭",
+  "father": "父亲",
+  "favorite": "最喜欢的",
+  "feed": "喂",
+  "final": "最后的",
+  "fire": "解雇",
+  "first": "第一",
+  "fly": "飞",
+  "four": "四",
+  "gaines": "盖恩斯（人名）",
+  "gave": "给（give 的过去式）",
+  "gay": "同性恋的",
+  "george": "乔治（人名）",
+  "girlfriend": "女朋友",
+  "god": "神",
+  "gone": "go 的过去分词",
+  "got": "得到；有",
+  "guy": "家伙",
+  "hall": "走廊",
+  "hard": "努力地",
+  "harper": "哈珀（人名）",
+  "hasn't": "还没有",
+  "hate": "讨厌",
+  "haven't": "还没有",
+  "he's": "他是，他已经",
+  "head": "head off：出发",
+  "heard": "听说",
+  "heartbreak": "心碎",
+  "help": "帮助",
+  "her": "她（的）",
+  "his": "他的",
+  "hogg": "霍格（人名）",
+  "hot": "热的",
+  "huh": "是吧",
+  "hysterical": "歇斯底里的",
+  "idea": "主意；no idea：不知道",
+  "important": "重要的",
+  "impress": "让人佩服",
+  "indoors": "到室内",
+  "insurance": "保险",
+  "invite": "邀请",
+  "it'll": "它会",
+  "julia": "茱莉娅（人名）",
+  "knew": "知道（know 的过去式）",
+  "last": "最后的",
+  "law": "法律",
+  "lawyer": "律师",
+  "let": "让",
+  "let's": "我们来……吧",
+  "look": "看；听着",
+  "looking": "看着",
+  "lunch": "午餐",
+  "make": "使，做",
+  "man": "男人",
+  "masks": "面罩",
+  "meanwhile": "与此同时",
+  "mental": "精神上的",
+  "minute": "分钟",
+  "mission": "任务",
+  "more": "更多",
+  "most": "最",
+  "mother": "母亲",
+  "mother's": "母亲（已经）",
+  "mr": "先生",
+  "ms": "女士",
+  "myself": "我自己",
+  "nasa": "美国国家航空航天局",
+  "negotiate": "协商",
+  "never": "从不",
+  "number": "号码",
+  "off": "离开；call off：取消",
+  "oh": "哦",
+  "old": "老的",
+  "old-fashioned": "老派的",
+  "only": "唯一的",
+  "other": "另外的；the other day：前几天",
+  "outfit": "一套衣服",
+  "pac-man": "吃豆人",
+  "paper": "纸",
+  "parents": "父母",
+  "paycheck": "工资",
+  "perhaps": "也许",
+  "pests": "害虫；讨厌鬼",
+  "physical": "身体上的",
+  "piece": "张，片",
+  "pilot": "飞行员",
+  "planes": "飞机",
+  "planet": "星球",
+  "plans": "安排，计划",
+  "polly": "波莉（人名）",
+  "power": "力量",
+  "practically": "几乎",
+  "pretty": "相当",
+  "prickett's": "普里克特（人名）",
+  "promise": "保证",
+  "puzzle": "谜题",
+  "questions": "问题",
+  "quite": "完全；相当",
+  "reason": "原因",
+  "ross": "罗斯（人名）",
+  "round": "轮，回合",
+  "ruined": "毁坏的",
+  "salary": "薪水",
+  "save": "拯救",
+  "say": "说",
+  "scarlett": "斯嘉丽（人名）",
+  "scoop": "独家新闻",
+  "seagulls": "海鸥",
+  "second": "第二",
+  "see": "看见",
+  "she'll": "她会",
+  "she's": "她是，她已经",
+  "should": "应该",
+  "sign": "签字",
+  "single": "单身的",
+  "sir": "先生",
+  "sit": "坐",
+  "six": "六",
+  "sleep": "睡眠",
+  "soon": "很快；as soon as：一……就",
+  "sounds": "听起来",
+  "speak": "说话",
+  "step": "迈步",
+  "stranger": "陌生人",
+  "strength": "力气",
+  "such": "如此",
+  "sudoku": "数独",
+  "take": "拿；take care of：照顾",
+  "ted": "泰德（人名）",
+  "thanks": "谢谢",
+  "them": "他们",
+  "then": "那么，然后",
+  "there": "那里",
+  "these": "这些",
+  "though": "不过",
+  "too": "也；太",
+  "tried": "尝试（try 的过去式）",
+  "truth": "实话",
+  "trying": "试图",
+  "uh": "呃",
+  "universe": "宇宙",
+  "use": "使用",
+  "useless": "没用的",
+  "very": "非常",
+  "wait": "等",
+  "walk": "走；陪……走",
+  "wanted": "想要",
+  "week": "星期",
+  "weeks": "星期（复数）",
+  "well-being": "健康，幸福",
+  "were": "是（过去式）",
+  "where": "哪里",
+  "where's": "……在哪里",
+  "while": "当……时",
+  "why": "为什么",
+  "will": "将会",
+  "words": "话，词",
+  "worry": "担心",
+  "would": "会，愿意",
+  "wouldn't": "不会",
+  "yes": "是的",
+  "yet": "还（没）",
+  "because": "因为",
+  "find": "找到",
+  "entire": "整个的",
+  "galaxy": "银河系",
+  "word": "话；have our word：我们保证",
+  "work": "work out：（事情）有好结果"
+ }
 }
