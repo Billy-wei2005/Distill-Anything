@@ -232,14 +232,14 @@ function turn(v) {
 function glide(to) { goal = to; last = performance.now(); if (!spin) spin = requestAnimationFrame(roll); }
 function roll(now) {
   const d = (goal - pos) * (1 - Math.exp(-Math.max(0, now - last) / GLIDE)); last = now;
-  if (Math.abs(goal - pos) < .004) { spin = 0; turn(goal); return; }
+  if (Math.abs(goal - pos) < .01) { spin = 0; turn(goal); return; }
   turn(pos + d); spin = requestAnimationFrame(roll);
 }
 const halt = () => { cancelAnimationFrame(spin); spin = 0; };
 function pick() { const m = item(Math.round(pos)); m[1] ? m[1]() : $('wheelHint').textContent = m[0] + '还在策划中'; }
 const wheel = $('wheel');
 wheel.addEventListener('pointerdown', e => {
-  if (grab) return; soundOn(); grab = {id: e.pointerId, y: e.clientY, pos, moved: false, spinning: !!spin, track: [[e.timeStamp, e.clientY]]}; halt();
+  if (grab) return; soundOn(); grab = {id: e.pointerId, y: e.clientY, pos, moved: false, spinning: !!spin && Math.abs(goal - pos) > .15, track: [[e.timeStamp, e.clientY]]}; halt();
   try { wheel.setPointerCapture(e.pointerId); } catch (x) {}
 });
 wheel.addEventListener('pointermove', e => {
