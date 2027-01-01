@@ -27,8 +27,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .src{font-size:13px;color:var(--soft)}
 .row{margin-top:14px;color:#9AA6B8}
 .row.on{color:#fff}
-.en{margin:0;font-size:clamp(21px,6.2vw,28px);line-height:1.38;font-weight:700}
-.zh{margin:4px 0 0;font-size:17px;line-height:1.5}
+.en{margin:0;font-size:calc(clamp(21px,6.2vw,28px)*var(--k,1));line-height:1.38;font-weight:700}
+.zh{margin:4px 0 0;font-size:calc(17px*var(--k,1));line-height:1.5}
 .hide-zh .zh{opacity:0;filter:blur(5px)}
 .w{border:0;background:none;padding:0;font-weight:inherit}
 .hit{background:var(--cyan);color:#06232A;border-radius:7px;padding:1px 7px}
@@ -128,10 +128,13 @@ function draw() {
   $('bars').innerHTML = L.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join('');
   $('src').textContent = c.genre + ' · ' + c.title;
   $('lines').innerHTML = c.lines.map(l => `<div class="row"><p class="en" lang="en">${lineHTML(l.en)}</p><p class="zh">${esc(l.zh)}</p></div>`).join('');
-  $('pop').textContent = '';
+  $('pop').textContent = ''; fit();
   $('save').setAttribute('aria-pressed', isSaved(c)); drawList();
   param();
 }
+// 字幕太长时缩小字号，保证中文不被挡住
+function fit() { const t = $('lines').parentNode; for (const k of [1, .93, .86, .8, .74]) { t.style.setProperty('--k', k); if (t.scrollHeight <= t.clientHeight) break; } }
+addEventListener('resize', fit);
 function param() { const c = cur(); $('json').textContent = JSON.stringify({id: c.id, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
 function load() {
   draw(); const c = cur(); if (!c || !ready) return;
