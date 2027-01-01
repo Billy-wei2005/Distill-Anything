@@ -28,14 +28,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .row.on{color:#fff}
 .en{margin:0;font-size:clamp(21px,6.2vw,28px);line-height:1.38;font-weight:700}
 .zh{margin:4px 0 0;font-size:17px;line-height:1.5}
+.hide-zh .zh{opacity:0;filter:blur(5px)}
 .w{border:0;background:none;padding:0;font-weight:inherit}
 .hit{background:var(--cyan);color:#06232A;border-radius:7px;padding:1px 7px}
 #pop{min-height:26px;margin-top:10px;font-size:16px;line-height:1.5;color:var(--cyan)}
 #hint{margin-top:auto;font-size:14px;color:var(--soft)}
-.rail{flex:none;width:74px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding-right:10px}
-.rail button{border:0;background:none;padding:6px 0;min-height:58px;font-size:12px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:5px}
+.rail{flex:none;width:74px;display:flex;flex-direction:column;justify-content:safe center;gap:4px;padding-right:10px;overflow-y:auto}
+.rail button{border:0;background:none;padding:6px 0;min-height:54px;flex:none;font-size:12px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:5px}
 .rail svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rail button[aria-pressed=true]{color:var(--cyan)}
+#speedT{height:27px;display:flex;align-items:center;font-size:16px;font-weight:800;color:#fff}
 #save[aria-pressed=true] svg{fill:currentColor}
 .param{border-top:1px solid #2B3444;padding:6px 16px 10px;font-size:13px;color:var(--soft)}
 .param summary{min-height:36px;display:flex;align-items:center;cursor:pointer}
@@ -61,6 +63,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     </div>
     <div class="rail">
       <button id="save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/></svg>收藏</button>
+      <button id="zhBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span id="zhT">中文</span></button>
+      <button id="speedBtn"><span id="speedT">1×</span>倍速</button>
       <button id="loop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg><span id="loopT">循环</span></button>
       <button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>换剧</button>
     </div>
@@ -88,6 +92,8 @@ const GLOSS = {so:'所以',"i'm":'我是',supposed:'应该，本该',to:'去，�
 const $ = id => document.getElementById(id);
 const words = [...new Set(CLIPS.map(c => c.word))];
 let w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
+const SPEEDS = [1, 0.75, 1.25]; let speed = 0, showZh = true;
+const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
 const dead = new Set();
 let saved = {}; try { saved = JSON.parse(localStorage.getItem('shuaci-saved') || '{}'); } catch (e) {}
 
@@ -143,7 +149,7 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: {playsinline: 1, rel: 0, start: Math.floor(c.start), cc_load_policy: 0, origin: location.origin},
     events: {
       onReady: () => { ready = true; load(); setInterval(tick, 100); },
-      onStateChange: e => { if (e.data === 1) try { player.unloadModule('captions'); } catch (x) {} if ((e.data === 1 || e.data === 3) && !started) { started = true; hint(); } },
+      onStateChange: e => { if (e.data === 1) { setRate(); try { player.unloadModule('captions'); } catch (x) {} } if ((e.data === 1 || e.data === 3) && !started) { started = true; hint(); } },
       onError: () => { const c = cur(); if (!c) return; dead.add(c.video_id); hint(); if (i >= list().length) i = 0; if (!list().length && dead.size < CLIPS.length) { genre = '全部'; if (!list().length) w = (w + 1) % words.length; } load(); }
     }
   });
@@ -155,6 +161,8 @@ $('next').onclick = next;
 $('wordBtn').onclick = () => switchWord(1);
 $('genre').onclick = () => { const g = ['全部', ...new Set(CLIPS.filter(c => c.word === words[w] && !dead.has(c.video_id)).map(c => c.genre))]; genre = g[(g.indexOf(genre) + 1) % g.length]; i = 0; load(); };
 $('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
+$('zhBtn').onclick = () => { showZh = !showZh; $('zhBtn').setAttribute('aria-pressed', showZh); $('zhT').textContent = showZh ? '中文' : '已隐藏'; $('lines').classList.toggle('hide-zh', !showZh); };
+$('speedBtn').onclick = () => { speed = (speed + 1) % SPEEDS.length; $('speedT').textContent = SPEEDS[speed] + '×'; setRate(); };
 $('save').onclick = () => { const c = cur(); if (!c) return; saved[c.video_id] = !saved[c.video_id]; try { localStorage.setItem('shuaci-saved', JSON.stringify(saved)); } catch (e) {} $('save').setAttribute('aria-pressed', saved[c.video_id]); };
 $('lines').onclick = e => {
   const b = e.target.closest('.w'); if (!b) return;
