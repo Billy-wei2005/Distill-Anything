@@ -119,6 +119,9 @@ let w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started 
 const SPEEDS = [1, 0.5]; let speed = 0, showZh = true;
 const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
 const dead = new Set();
+// 看完的片段记下来，一个词组看完 3 段就进入复习（practice.html）
+let seen = {}; try { seen = JSON.parse(localStorage.getItem('shuaci-seen') || '{}'); } catch (e) {}
+function markSeen(c) { if (seen[c.id]) return; seen[c.id] = 1; try { localStorage.setItem('shuaci-seen', JSON.stringify(seen)); } catch (e) {} }
 const isSaved = c => !!(saved[c.id] ?? saved[c.video_id]);
 let trims = {}; try { trims = JSON.parse(localStorage.getItem('shuaci-trims') || '{}'); } catch (e) {}
 const keepTrims = () => { try { localStorage.setItem('shuaci-trims', JSON.stringify(trims)); } catch (e) {} };
@@ -157,7 +160,6 @@ function fit() { const t = $('lines').parentNode; for (const k of [1, .93, .86, 
 addEventListener('resize', fit);
 function param() { const c = cur(); $('json').textContent = JSON.stringify({id: c.id, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
 function load() {
-  if (!$('menu').hidden) menu(false);
   draw(); const c = cur(); if (!c || !ready) return;
   jumping = Date.now();
   const o = {videoId: c.video_id, startSeconds: c.start};
@@ -169,7 +171,7 @@ function next() {
 }
 function hint() { $('hint').textContent = (started ? '' : '点视频开始播放。') + '上滑换下一段，左右滑换词。' + (dead.size ? `已跳过 ${dead.size} 段播不了的。` : ''); }
 function prev() { if (i > 0) { i--; load(); } }
-function switchWord(d) { w = (w + d + words().length) % words().length; i = 0; if (!list().length) genre = '全部'; load(); }
+function switchWord(d) { if (!$('menu').hidden) menu(false); w = (w + d + words().length) % words().length; i = 0; if (!list().length) genre = '全部'; load(); }
 
 function tick() {
   const c = cur(); if (!ready || !c || !player.getCurrentTime) return;
@@ -178,7 +180,7 @@ function tick() {
   if (Date.now() - jumping < 1500 && (t < c.start - 2 || t > c.end + 1)) return;
   document.querySelectorAll('.row').forEach((r, k) => r.classList.toggle('on', t >= c.lines[k].start - .3 && t < c.lines[k].end));
   const b = $('bars').children[i]; if (b) b.firstChild.style.width = Math.max(0, Math.min(100, (t - c.start) / (c.end - c.start) * 100)) + '%';
-  if (t >= c.end) { jumping = Date.now(); loop ? player.seekTo(c.start, true) : next(); }
+  if (t >= c.end) { markSeen(c); jumping = Date.now(); loop ? player.seekTo(c.start, true) : next(); }
 }
 window.onYouTubeIframeAPIReady = () => {
   const c = cur();
@@ -198,7 +200,7 @@ $('wordBtn').onclick = () => switchWord(1);
 function menu(open) { $('menu').hidden = !open; $('swipe').hidden = open; $('menuBtn').setAttribute('aria-expanded', open); if (open) { soundOn(); halt(); turn(0); $('wheelHint').textContent = HINT; } else fit(); }
 $('menuBtn').onclick = () => menu($('menu').hidden);
 // 滚轮：上下拨动，松手带惯性并停在最近一项，首尾循环，每过一项响一声
-const ITEMS = [['词汇', () => menu(false)], ['短故事'], ['复习'], ['跟读'], ['我的']];
+const ITEMS = [['词汇', () => menu(false)], ['短故事'], ['复习', () => location.href = 'practice.html'], ['跟读'], ['我的']];
 const ROW = 48, STEP = 24 * Math.PI / 180, RAD = ROW / STEP, GLIDE = 240, HINT = '上下滚动，点中间一项进入';
 let pos = 0, goal = 0, spin = 0, last = 0, lastTick = 0, grab = null, audio = null, tickBuf = null;
 const item = n => ITEMS[((n % ITEMS.length) + ITEMS.length) % ITEMS.length];
@@ -227,7 +229,7 @@ function turn(v) {
     b.style.visibility = on ? '' : 'hidden'; if (!on) return;
     b.textContent = item(n)[0]; b.style.transform = `translateY(${RAD * Math.sin(t)}px) scaleY(${Math.cos(t)})`; b.style.opacity = Math.cos(t) ** 1.2;
   }));
-  if (c !== was || !$('wheelT').textContent) { const m = item(c); $('wheelT').textContent = m[1] ? '当前' : '策划中'; $('wheel').setAttribute('aria-valuetext', m[0] + (m[1] ? '' : '，策划中')); $('wheelHint').textContent = HINT; }
+  if (c !== was || !$('wheelT').textContent) { const m = item(c); $('wheelT').textContent = m === ITEMS[0] ? '当前' : m[1] ? '进入' : '策划中'; $('wheel').setAttribute('aria-valuetext', m[0] + (m[1] ? '' : '，策划中')); $('wheelHint').textContent = HINT; }
 }
 function glide(to) { goal = to; last = performance.now(); if (!spin) spin = requestAnimationFrame(roll); }
 function roll(now) {
@@ -291,7 +293,7 @@ $('listP').onclick = e => {
   const find = () => list().findIndex(c => c.id === b.dataset.id);
   let k = find(); if (k < 0) { genre = '全部'; k = find(); }
   if (k < 0) return;
-  i = k; $('listT').click(); load();
+  i = k; $('listT').click(); if (!$('menu').hidden) menu(false); load();
 };
 
 let p0 = null, wheelAt = 0; const z = $('swipe');
