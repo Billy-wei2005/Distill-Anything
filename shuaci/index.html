@@ -95,7 +95,7 @@ const $ = id => document.getElementById(id);
 const words = () => WORDS.filter(x => CLIPS.some(c => c.word === x.id));
 const word = () => words()[w];
 let w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
-const SPEEDS = [1, 0.75, 1.25]; let speed = 0, showZh = true;
+const SPEEDS = [1, 0.5]; let speed = 0, showZh = true;
 const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
 const dead = new Set();
 const isSaved = c => !!(saved[c.id] ?? saved[c.video_id]);
