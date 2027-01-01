@@ -3241,5 +3241,55 @@
   "galaxy": "银河系",
   "word": "话；have our word：我们保证",
   "work": "work out：（事情）有好结果"
- }
+ },
+ "groups": [
+  {
+   "id": "project",
+   "title": "赶项目",
+   "note": "想办法、搞砸、指望队友",
+   "words": [
+    "come-up-with",
+    "figure-out",
+    "mess-up",
+    "count-on",
+    "look-forward-to"
+   ]
+  },
+  {
+   "id": "quarrel",
+   "title": "感情闹矛盾",
+   "note": "失望、忍耐、放下",
+   "words": [
+    "let-down",
+    "put-up-with",
+    "get-over",
+    "find-out",
+    "make-up-your-mind"
+   ]
+  },
+  {
+   "id": "party",
+   "title": "聚会出状况",
+   "note": "到场、偶遇、侥幸逃过",
+   "words": [
+    "show-up",
+    "run-into",
+    "turn-out",
+    "get-rid-of",
+    "get-away-with"
+   ]
+  },
+  {
+   "id": "endure",
+   "title": "硬撑过来",
+   "note": "熬过去、代价、放弃",
+   "words": [
+    "go-through",
+    "take-a-toll-on",
+    "give-up-on",
+    "work-out",
+    "end-up"
+   ]
+  }
+ ]
 }

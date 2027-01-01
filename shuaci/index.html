@@ -4,329 +4,486 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B0E14">
 <title>刷词：看影视片段学英语词组</title>
 <style>
-:root{--bg:#0B0E14;--panel:#141923;--line:#66748A;--soft:#B6C0CF;--cyan:#22D3EE;color-scheme:dark}
+:root{--bg:#0B0E14;--key:#1C2432;--line:#252D3B;--soft:#AEB9C9;--mid:#C6CFDB;--cyan:#22D3EE;--ink:#06232A;--big:clamp(24px,7.9vw,31px);color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;overscroll-behavior:none}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#app{max-width:480px;height:100dvh;min-height:560px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.top{display:flex;gap:10px;justify-content:space-between;padding:12px 16px}
-.cap{height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);padding:0 16px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
-#menuBtn{width:48px;padding:0;justify-content:center}
-#menuBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#menuBtn[aria-expanded=true]{border-color:var(--cyan);color:var(--cyan)}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
-#menu{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-#wheel{position:relative;flex:none;height:236px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-#wheel:focus{outline:none}
-#wheel:focus-visible .band{outline:2px solid #fff;outline-offset:-2px}
-.drum{position:absolute;left:0;right:0;top:50%;height:0}
-.drum b{position:absolute;left:0;right:0;top:-24px;height:48px;line-height:48px;text-align:center;font-size:23px;font-weight:500;color:#8C98AA;will-change:transform}
-.band{position:absolute;left:0;right:0;top:94px;height:48px;overflow:hidden;background:#1E2533}
-.band .drum b{font-size:25px;font-weight:700;color:var(--cyan)}
-#wheelT{position:absolute;right:20px;top:0;line-height:48px;font-size:14px;color:var(--soft)}
-#wheelHint{margin:10px 16px 0;text-align:center;font-size:14px;color:var(--soft)}
-#word{color:var(--cyan);font-size:17px}
-#count{color:var(--soft);font-weight:400;font-size:14px}
+p,h1{margin:0}
+#app{max-width:480px;height:100dvh;min-height:520px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#head{flex:none;height:64px;padding:0 12px;display:flex;align-items:center;gap:12px}
+#nav{width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+#nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#bar{flex:1;height:6px;margin-right:16px;border-radius:3px;background:var(--line);overflow:hidden}
+#bar i{display:block;height:6px;border-radius:3px;background:var(--cyan);width:0;transition:width .4s ease}
 .video{width:100%;aspect-ratio:16/9;min-height:200px;background:#000;flex:none}
-.video iframe,.video #player{display:block;width:100%;height:100%;border:0}
-.bars{display:flex;gap:5px;padding:10px 16px 0}
-.bars i{flex:1;height:4px;border-radius:2px;background:#3A4558;overflow:hidden}
-.bars b{display:block;height:100%;width:0;background:var(--cyan)}
-#swipe *{touch-action:none}
-#swipe{flex:1;min-height:0;display:flex;touch-action:none;user-select:none;-webkit-user-select:none}
-.text{flex:1;min-width:0;padding:16px 6px 12px 16px;display:flex;flex-direction:column;overflow:hidden}
-.src{font-size:13px;color:var(--soft)}
-.row{margin-top:14px;color:#9AA6B8}
-.row.on{color:#fff}
-.en{margin:0;font-size:calc(clamp(21px,6.2vw,28px)*var(--k,1));line-height:1.38;font-weight:700}
-.zh{margin:4px 0 0;font-size:calc(17px*var(--k,1));line-height:1.5}
-.hide-zh .zh{opacity:0;filter:blur(5px)}
-.w{border:0;background:none;padding:0;font-weight:inherit}
-.hit{background:var(--cyan);color:#06232A;border-radius:7px;padding:1px 7px}
-#pop{min-height:26px;margin-top:10px;font-size:16px;line-height:1.5;color:var(--cyan)}
-#hint{margin-top:auto;font-size:14px;color:var(--soft)}
-.rail{flex:none;width:74px;display:flex;flex-direction:column;justify-content:safe center;gap:4px;padding-right:10px;overflow-y:auto}
-.rail button{border:0;background:none;padding:6px 0;min-height:54px;flex:none;font-size:12px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:5px}
-.rail svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rail button[aria-pressed=true]{color:var(--cyan)}
-#speedT{height:27px;display:flex;align-items:center;font-size:16px;font-weight:800;color:#fff}
-#save[aria-pressed=true] svg{fill:currentColor}
-.foot{flex:none;border-top:1px solid #2B3444;padding:4px 16px 8px;font-size:13px;color:var(--soft)}
-.tabs{display:flex;gap:24px}
-.tabs button{border:0;background:none;padding:0;min-height:40px;font-size:13px;color:var(--soft)}
-.tabs button[aria-expanded=true]{color:#fff;font-weight:700}
-#listP:not([hidden]){display:flex;flex-direction:column;max-height:200px;overflow-y:auto;padding-bottom:4px}
-#listP button{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:0 10px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;color:#fff}
-#listP button span{flex:none;color:var(--soft);font-size:13px}
-#listP button[aria-current]{background:var(--panel)}
-#listP button[aria-current] b{color:var(--cyan)}
-#listP button:disabled{opacity:.5}
-#paramP code{display:block;overflow-wrap:anywhere;color:#fff;font-size:12px;line-height:1.5}
-.adj{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.adj button{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
+.video iframe,#player{display:block;width:100%;height:100%;border:0}
+#stage{flex:1;min-height:0;overflow-y:auto;padding:20px 28px 0;display:flex;flex-direction:column}
+#stage.still{touch-action:none;user-select:none;-webkit-user-select:none}
+#stage.still *{touch-action:none}
+.gap1{flex:1}
+#foot{flex:none;min-height:104px;padding:12px 24px 0;display:flex;flex-direction:column;align-items:center}
+#foot button{width:100%;max-width:342px;height:64px;border-radius:32px;font-size:20px}
+#main{background:var(--cyan);color:var(--ink);font-weight:700}
+#side{color:var(--mid);font-size:18px!important}
+.lead{font-size:18px;line-height:1.6;color:var(--soft)}
+.hero{margin:16px 0 24px;font-size:clamp(40px,15vw,60px);line-height:1.12;font-weight:700;letter-spacing:-.03em;overflow-wrap:break-word}
+.h{font-size:clamp(36px,12vw,48px);line-height:1.2;font-weight:700;margin-bottom:18px}
+.h2{font-size:clamp(27px,8.4vw,34px);line-height:1.3;font-weight:700}
+.en{font-size:calc(var(--big)*var(--k,1));line-height:1.32;font-weight:700;letter-spacing:-.01em;text-wrap:pretty}
+.zh{margin-top:12px;font-size:max(15px,calc(18px*var(--k,1)));line-height:1.5;color:var(--mid)}
+.ctx{font-size:max(13px,calc(16px*var(--k,1)));line-height:1.4;color:#8D99AB}
+.ctx.on{color:#fff}
+.ctx+.en,.en+.ctx,.zh+.ctx{margin-top:10px}
+.zh+.en{margin-top:10px}
+.w{text-align:inherit;font-weight:inherit;letter-spacing:inherit}
+.hit{color:var(--cyan)}
+button.hit{border-bottom:2px solid var(--cyan)}
+.blank{display:inline-block;width:3.6em;border-bottom:3px solid var(--cyan)}
+#mean{min-height:26px;margin-top:10px;font-size:17px;line-height:1.5;color:var(--cyan)}
+.dots{display:flex;gap:6px;margin-bottom:16px;flex:none}
+.dots i{width:28px;height:4px;border-radius:2px;background:#343E4F}
+.dots i.on{background:var(--cyan)}
+.tools{display:flex;justify-content:space-between;flex:none;font-size:16px;color:var(--mid)}
+.tools button{min-width:72px;height:48px}
+.tools button:first-child{text-align:left}.tools button:last-child{text-align:right}
+.tools [aria-pressed=true]{color:var(--cyan)}
+#say{min-height:28px;margin-top:12px;font-size:18px;line-height:1.5;color:var(--mid)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opts button,.tile{min-height:60px;padding:6px 10px;border-radius:18px;background:var(--key);font-size:18px;font-weight:600}
+.opts .no,.opts.over button{background:#10151E;color:#8390A3}
+.opts button.yes{background:var(--cyan);color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tile{min-height:max(44px,calc(54px*var(--k,1)));padding:4px calc(20px*var(--k,1));font-size:calc(18px*var(--k,1));transition:opacity .2s}
+.tile.used{opacity:0;pointer-events:none}
+.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#built{min-height:1.32em;margin-top:12px;color:var(--cyan)}
+#rec{flex:none;width:108px;height:108px;margin:0 auto;border-radius:54px;border:4px solid #fff;display:flex;align-items:center;justify-content:center}
+#rec i{display:block;width:84px;height:84px;border-radius:42px;background:#FF5147;transition:all .25s ease}
+#rec.on i{width:38px;height:38px;border-radius:10px}
+#rec:disabled{opacity:.5}
+.mid{text-align:center}
+.quiet{height:48px;font-size:16px;color:var(--soft)}
+.quiet[aria-pressed=true]{color:var(--cyan)}
+.rowline{border-bottom:1px solid var(--line);flex:none}
+.rowbtn{width:100%;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:21px;font-weight:600}
+.rowbtn span{font-size:16px;font-weight:400;color:var(--soft);flex:none}
+.rowbtn .cy{color:var(--cyan)}
+.word{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;font-size:18px}
+.word span:last-child{font-size:15px;color:var(--soft);text-align:right}
+.word span:first-child{flex:none;max-width:60%}
+.word:disabled{color:#8390A3}
+.word[aria-pressed=true]{color:var(--cyan)}
+.mins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 28px;flex:none}
+.mins button{height:80px;border-radius:20px;background:var(--key);font-size:15px}
+.mins b{display:block;font-size:28px;line-height:1.2}
+.mins [aria-pressed=true]{background:var(--cyan);color:var(--ink)}
+textarea{width:100%;flex:1;min-height:120px;margin-top:16px;padding:14px;border:1px solid #66748A;border-radius:16px;background:#141923;color:#fff;font:14px/1.5 ui-monospace,monospace;resize:none}
+#wheel{position:relative;flex:none;height:300px;margin:0 -12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#wheel:focus{outline:none}
+#wheel:focus-visible .band{outline:3px solid #fff;outline-offset:-3px}
+.drum{position:absolute;left:0;right:0;top:50%;height:0}
+.drum b{position:absolute;left:0;right:0;top:-32px;height:64px;line-height:64px;text-align:center;font-size:27px;font-weight:600;color:var(--soft);will-change:transform}
+.band{position:absolute;left:0;right:0;top:118px;height:64px;overflow:hidden;border-radius:20px;background:var(--key)}
+.band .drum b{font-size:29px;color:#fff}
+@media (max-height:700px){#head{height:56px}#stage{padding-top:14px}#foot{min-height:84px;padding-top:8px}#foot button{height:58px}.opts{gap:9px;margin-top:10px}.opts button{min-height:50px}:root{--big:25px}#say{margin-top:6px;font-size:16px}.tile{min-height:44px;padding:2px calc(16px*var(--k,1));border-radius:14px}.tiles{gap:7px}#rec{width:88px;height:88px}#rec i{width:66px;height:66px}#wheel{height:240px}.band{top:88px}.dots{margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="top">
-    <button class="cap" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button class="cap" id="wordBtn" aria-label="切换词组"><span id="word" lang="en"></span><span id="count"></span></button>
-  </div>
-  <div class="video"><div id="player"></div></div>
-  <div class="bars" id="bars"></div>
-  <nav id="menu" aria-label="主菜单" hidden>
-    <div id="wheel" role="spinbutton" tabindex="0" aria-label="主菜单，上下滚动选择">
-      <div class="drum"></div>
-      <div class="band"><div class="drum"></div><span id="wheelT"></span></div>
-    </div>
-    <p id="wheelHint"></p>
-  </nav>
-  <div id="swipe">
-    <div class="text">
-      <div class="src" id="src"></div>
-      <div id="lines"></div>
-      <div id="pop" aria-live="polite"></div>
-      <div id="hint">点视频开始播放。上滑换下一段，左右滑换词。</div>
-    </div>
-    <div class="rail">
-      <button id="save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/></svg>收藏</button>
-      <button id="zhBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span id="zhT">中文</span></button>
-      <button id="speedBtn"><span id="speedT">1×</span>倍速</button>
-      <button id="loop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg><span id="loopT">循环</span></button>
-      <button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>换剧</button>
-    </div>
-  </div>
-  <div class="foot">
-    <div class="tabs"><button id="listT" aria-expanded="false" aria-controls="listP">片段列表</button><button id="paramT" aria-expanded="false" aria-controls="paramP">片段参数</button></div>
-    <div id="listP" hidden></div>
-    <div id="paramP" hidden>
-      <code id="json"></code>
-      <div class="adj"><button data-k="start" data-d="-0.5">起点早 0.5 秒</button><button data-k="start" data-d="0.5">起点晚 0.5 秒</button><button data-k="end" data-d="-0.5">终点早 0.5 秒</button><button data-k="end" data-d="0.5">终点晚 0.5 秒</button><button id="reset">还原</button><button id="copy">复制参数</button></div>
-    </div>
-  </div>
+  <div id="head"><button id="nav"></button><div id="bar" role="progressbar" aria-label="今天的进度" hidden><i></i></div></div>
+  <div class="video" id="video" hidden><div id="player"></div></div>
+  <div id="stage"></div>
+  <div id="foot"><button id="main" hidden></button><button id="side" hidden></button></div>
 </div>
 <script>
-// 片段库在 clips.json：加词、加片段只改那个文件
-let CLIPS = [], WORDS = [], GLOSS = {};
+// 片段、词组、分组都在 clips.json；学习进度只存在这台设备的浏览器里
+// 网址加 ?demo 用一份独立的空进度，试用时不影响自己的
+const $ = id => document.getElementById(id), stage = $('stage'), Q = new URLSearchParams(location.search);
+const P = Q.has('demo') ? 'demo-' : 'shuaci-';
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(P + k)) ?? d; } catch (e) { return d; } };
+const put = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} };
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const shuffle = a => { a = [...a]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const brief = m => m.replace(/（[^）]*）/g, '').split('；')[0];
 
-const $ = id => document.getElementById(id);
-const words = () => WORDS.filter(x => CLIPS.some(c => c.word === x.id));
-const word = () => words()[w];
-let w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
-const SPEEDS = [1, 0.5]; let speed = 0, showZh = true;
-const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
+/* ---------- 进度 ---------- */
+// srs[词] = {step 已连续通过几次, due 下次哪天, last 上次用的片段, done 毕业}
+const GAPS = [1, 3, 7, 14, 30, 90], NEED = 3, NEW_A_DAY = {5: 1, 10: 2, 15: 3}, T_NEW = 1.5, T_REV = 1.2, T_LATE = .6;
+let WORDS = [], CLIPS = [], GROUPS = [], GLOSS = {}, srs, mins, today, star, groupId, mine;
+function readAll() {
+  srs = get('srs', {}); mins = get('mins', 10); star = get('saved', {}); groupId = get('group', null); mine = get('mine', null);
+  today = get('today', {}); if (today.day !== day()) today = {day: day(), fresh: 0, rev: 0};
+}
+const W = id => WORDS.find(w => w.id === id), clipsOf = id => CLIPS.filter(c => c.word === id && c.lines.some(l => l.target));
+const canLearn = id => !!W(id) && !srs[id] && clipsOf(id).length > 0;
+const groups = () => mine && mine.length ? [{id: 'mine', title: '自己挑的', note: '你选的词组', words: mine}, ...GROUPS] : GROUPS;
+const left = g => g.words.filter(canLearn);
+const group = () => groups().find(g => g.id === groupId) || GROUPS.find(g => left(g).length) || GROUPS[0];
+const needPick = () => !left(group()).length && GROUPS.some(g => left(g).length);
+const late = id => srs[id].step >= 4;
+function dueList() { return Object.keys(srs).filter(id => W(id) && !srs[id].done && srs[id].due <= day() && clipsOf(id).length).sort((a, b) => srs[a].due < srs[b].due ? -1 : 1); }
+// 今天学什么：先复习，时间有剩再学新的；欠得太多就先不加新词
+function plan(more) {
+  const cost = id => late(id) ? T_LATE : T_REV, due = dueList(); let room = mins - (more ? 0 : today.fresh * T_NEW + today.rev * T_REV), n = NEW_A_DAY[mins] - (more ? 0 : today.fresh);
+  const owed = due.reduce((a, id) => a + cost(id), 0); if (owed > mins * 2) n = 0;
+  const fresh = left(group()).slice(0, Math.max(0, n)); room -= fresh.length * T_NEW;
+  const rev = []; for (const id of due) { if (room < cost(id) - .01) break; rev.push(id); room -= cost(id); }
+  return {rev, fresh, time: Math.max(1, Math.round(rev.reduce((a, id) => a + cost(id), 0) + fresh.length * T_NEW)), due};
+}
+function grade(id, ok) {
+  const s = srs[id];
+  srs[id] = !ok ? {step: 1, due: day(1), last: clip.id} : s.step >= GAPS.length ? {...s, done: true, last: clip.id} : {step: s.step + 1, due: day(GAPS[s.step]), last: clip.id};
+  today.rev++; put('srs', srs); put('today', today);
+}
+function learned(id) { if (!srs[id]) srs[id] = {step: 0, due: day(1)}; today.fresh++; put('srs', srs); put('today', today); }
+
+/* ---------- 播放器：只播 seg 这一小段 ---------- */
+let player, ready = false, seg = null, last = null, loaded = '', jump = 0, stuck = 0, fails = 0, capAt = 0, clip = null, line = null;
 const dead = new Set();
-// 看完的片段记下来，一个词组看完 3 段就进入复习（practice.html）
-let seen = {}; try { seen = JSON.parse(localStorage.getItem('shuaci-seen') || '{}'); } catch (e) {}
-function markSeen(c) { if (seen[c.id]) return; seen[c.id] = 1; try { localStorage.setItem('shuaci-seen', JSON.stringify(seen)); } catch (e) {} }
-const isSaved = c => !!(saved[c.id] ?? saved[c.video_id]);
-let trims = {}; try { trims = JSON.parse(localStorage.getItem('shuaci-trims') || '{}'); } catch (e) {}
-const keepTrims = () => { try { localStorage.setItem('shuaci-trims', JSON.stringify(trims)); } catch (e) {} };
-const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-// 地址栏带上当前的词，复制链接就能直接打开它
-function remember() { const u = new URL(location.href); u.searchParams.set('w', word().id); history.replaceState(null, '', u); }
-function drawList() {
-  const c = cur();
-  $('listP').innerHTML = CLIPS.filter(x => x.word === word().id).map(x => `<button data-id="${x.id}" ${x === c ? 'aria-current="true"' : ''} ${dead.has(x.video_id) ? 'disabled' : ''}><b>${esc(x.title)}</b><span>${dead.has(x.video_id) ? '播不了' : esc(x.genre) + ' · ' + clock(x.start) + (isSaved(x) ? ' · 已收藏' : '')}</span></button>`).join('');
+function play(a, b, o = {}) {
+  seg = last = {a, b, r: o.r || 1, loop: !!o.loop, then: o.then || null};
+  if (!player && window.YT && YT.Player) return makePlayer(); if (!ready) return;
+  jump = Date.now();
+  if (loaded !== clip.video_id) { loaded = clip.video_id; player.loadVideoById({videoId: clip.video_id, startSeconds: a}); }
+  else { player.seekTo(a, true); player.playVideo(); }
+  player.setPlaybackRate(seg.r);
+  clearTimeout(stuck); stuck = setTimeout(() => { const s = player.getPlayerState(); if (seg && s !== 1 && s !== 3) tip('点一下视频，开始播放。'); }, 2200);
 }
-let saved = {}; try { saved = JSON.parse(localStorage.getItem('shuaci-saved') || '{}'); } catch (e) {}
-
-const list = () => CLIPS.filter(c => c.word === word().id && !dead.has(c.video_id) && (genre === '全部' || c.genre === genre));
-const cur = () => list()[i];
-
-const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-function lineHTML(en) {
-  return esc(en).split(/(\{[^}]+\})/).filter(Boolean).map(p => p[0] === '{'
-    ? `<button class="w hit" data-hit="1">${p.slice(1, -1)}</button>`
-    : p.replace(/[A-Za-z']+/g, m => `<button class="w" data-w="${m.toLowerCase()}">${m}</button>`)).join('');
-}
-function draw() {
-  const c = cur(), L = list();
-  $('word').textContent = word().text; remember();
-  if (!c) { $('count').textContent = ''; $('bars').innerHTML = ''; $('src').textContent = ''; $('lines').textContent = '这些片段暂时都播不了，换个词试试。'; $('json').textContent = ''; return; }
-  $('count').textContent = (i + 1) + '/' + L.length;
-  $('bars').innerHTML = L.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join('');
-  $('src').textContent = c.genre + ' · ' + c.title;
-  $('lines').innerHTML = c.lines.map(l => `<div class="row"><p class="en" lang="en">${lineHTML(l.en)}</p><p class="zh">${esc(l.zh)}</p></div>`).join('');
-  $('pop').textContent = ''; fit();
-  $('save').setAttribute('aria-pressed', isSaved(c)); drawList();
-  param();
-}
-// 字幕太长时缩小字号，保证中文不被挡住
-function fit() { const t = $('lines').parentNode; for (const k of [1, .93, .86, .8, .74]) { t.style.setProperty('--k', k); if (t.scrollHeight <= t.clientHeight) break; } }
-addEventListener('resize', fit);
-function param() { const c = cur(); $('json').textContent = JSON.stringify({id: c.id, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
-function load() {
-  draw(); const c = cur(); if (!c || !ready) return;
-  jumping = Date.now();
-  const o = {videoId: c.video_id, startSeconds: c.start};
-  started ? player.loadVideoById(o) : player.cueVideoById(o);
-}
-function next() {
-  if (i < list().length - 1) i++; else { w = (w + 1) % words().length; i = 0; if (!list().length) genre = '全部'; }
-  load();
-}
-function hint() { $('hint').textContent = (started ? '' : '点视频开始播放。') + '上滑换下一段，左右滑换词。' + (dead.size ? `已跳过 ${dead.size} 段播不了的。` : ''); }
-function prev() { if (i > 0) { i--; load(); } }
-function switchWord(d) { if (!$('menu').hidden) menu(false); w = (w + d + words().length) % words().length; i = 0; if (!list().length) genre = '全部'; load(); }
-
-function tick() {
-  const c = cur(); if (!ready || !c || !player.getCurrentTime) return;
-  if (player.getPlayerState() !== 1) return;
-  const t = player.getCurrentTime();
-  if (Date.now() - jumping < 1500 && (t < c.start - 2 || t > c.end + 1)) return;
-  document.querySelectorAll('.row').forEach((r, k) => r.classList.toggle('on', t >= c.lines[k].start - .3 && t < c.lines[k].end));
-  const b = $('bars').children[i]; if (b) b.firstChild.style.width = Math.max(0, Math.min(100, (t - c.start) / (c.end - c.start) * 100)) + '%';
-  if (t >= c.end) { markSeen(c); jumping = Date.now(); loop ? player.seekTo(c.start, true) : next(); }
-}
-window.onYouTubeIframeAPIReady = () => {
-  const c = cur();
+function hush() { seg = null; clearTimeout(stuck); if (ready && player.pauseVideo) player.pauseVideo(); }
+const clipPlay = o => play(clip.start, clip.end, o), linePlay = o => play(Math.max(0, line.start - .3), line.end + .3, o);
+function setRate(r) { if (last) last.r = r; if (seg) seg.r = r; if (ready) player.setPlaybackRate(r); }
+// YouTube 自带字幕会露答案：真开着才关，最多每 0.5 秒一次（放进 onApiChange 会互相触发卡死）
+function noCaptions() { if (Date.now() - capAt < 500) return; capAt = Date.now(); try { const t = player.getOption('captions', 'track'); if (t && t.languageCode) player.setOption('captions', 'track', {}); } catch (e) {} }
+setInterval(() => {
+  if (!ready || !seg || player.getPlayerState() !== 1) return;
+  noCaptions(); const t = player.getCurrentTime(); if (Date.now() - jump < 1500 && (t < seg.a - 2 || t > seg.b + 1)) return;
+  stage.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', t >= +e.dataset.s - .3 && t < +e.dataset.e));
+  if (t < seg.b) return;
+  if (seg.loop) { jump = Date.now(); player.seekTo(seg.a, true); return; }
+  const f = seg.then; hush(); if (f) f();
+}, 60);
+function makePlayer() {
+  if (!clip) return;
   player = new YT.Player('player', {
-    videoId: c.video_id, width: '100%', height: '100%',
-    playerVars: {playsinline: 1, rel: 0, start: Math.floor(c.start), cc_load_policy: 0, origin: location.origin},
+    videoId: clip.video_id, width: '100%', height: '100%', playerVars: {playsinline: 1, rel: 0, start: Math.floor(clip.start), cc_load_policy: 0, origin: location.origin},
     events: {
-      onReady: () => { ready = true; load(); setInterval(tick, 100); },
-      onStateChange: e => { if (e.data === 1) { setRate(); try { player.unloadModule('captions'); } catch (x) {} } if ((e.data === 1 || e.data === 3) && !started) { started = true; hint(); } },
-      onError: () => { const c = cur(); if (!c) return; dead.add(c.video_id); hint(); if (i >= list().length) i = 0; if (!list().length && dead.size < CLIPS.length) { genre = '全部'; if (!list().length) w = (w + 1) % words().length; } load(); }
+      onReady: () => { ready = true; loaded = ''; if (seg) play(seg.a, seg.b, seg); },
+      onStateChange: e => {
+        if (e.data !== 1) return;
+        if ($('video').hidden) { hush(); return; }
+        if (!seg && last) { seg = {...last, then: null}; if (player.getCurrentTime() > last.b - .2) { jump = Date.now(); player.seekTo(last.a, true); } }
+        player.setPlaybackRate(seg ? seg.r : 1); try { player.unloadModule('captions'); } catch (x) {}
+        tip(''); setTimeout(() => { if (player.getPlayerState() === 1) fails = 0; }, 800);
+      },
+      onError: () => { if (!clip || $('video').hidden) return; dead.add(clip.video_id); hush(); loaded = ''; ++fails >= 3 ? broken() : swap(); }
     }
   });
-};
-$('next').onclick = next;
-$('wordBtn').onclick = () => switchWord(1);
-// 菜单在视频下方展开，代替字幕区，不遮挡播放器
-function menu(open) { $('menu').hidden = !open; $('swipe').hidden = open; $('menuBtn').setAttribute('aria-expanded', open); if (open) { soundOn(); halt(); turn(0); $('wheelHint').textContent = HINT; } else fit(); }
-$('menuBtn').onclick = () => menu($('menu').hidden);
-// 滚轮：上下拨动，松手带惯性并停在最近一项，首尾循环，每过一项响一声
-const ITEMS = [['词汇', () => menu(false)], ['短故事'], ['复习', () => location.href = 'practice.html'], ['跟读'], ['我的']];
-const ROW = 48, STEP = 24 * Math.PI / 180, RAD = ROW / STEP, GLIDE = 240, HINT = '上下滚动，点中间一项进入';
-let pos = 0, goal = 0, spin = 0, last = 0, lastTick = 0, grab = null, audio = null, tickBuf = null;
-const item = n => ITEMS[((n % ITEMS.length) + ITEMS.length) % ITEMS.length];
-const drums = [...document.querySelectorAll('.drum')];
-drums.forEach(d => d.innerHTML = '<b></b>'.repeat(9));
+}
+window.onYouTubeIframeAPIReady = () => { if (seg) makePlayer(); };
+// 提示行：$('say') 平时写题目，播放提示临时替换它，播起来再换回去
+let sayText = '';
+const say = t => { sayText = t; if ($('say')) $('say').textContent = t; };
+const tip = t => { if ($('say')) $('say').textContent = t || sayText; };
+
+/* ---------- 界面骨架 ---------- */
+const ICON = {menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>', close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+let browse = null, screen = '';
+function view(name, html, o = {}) {
+  screen = name; stage.innerHTML = html; stage.scrollTop = 0; stage.classList.toggle('still', !!o.still); stage.style.setProperty('--k', 1);
+  $('video').hidden = !o.video; if (!o.video) hush();
+  $('nav').hidden = !!o.noNav; $('nav').innerHTML = o.menu ? ICON.menu : ICON.close; $('nav').setAttribute('aria-label', o.menu ? '菜单' : '关闭'); $('nav').onclick = o.menu ? menu : o.back || home;
+  $('bar').hidden = o.bar === undefined; if (o.bar !== undefined) { $('bar').firstChild.style.width = o.bar + '%'; $('bar').setAttribute('aria-valuenow', Math.round(o.bar)); }
+  foot();
+}
+function foot(main, side) { [['main', main], ['side', main ? null : side]].forEach(([id, b]) => { $(id).hidden = !b; if (b) { $(id).textContent = b[0]; $(id).onclick = b[1]; } }); }
+function fit() { for (const k of [1, .92, .84, .76, .7]) { stage.style.setProperty('--k', k); if (stage.scrollHeight <= stage.clientHeight + 1) break; } }
+addEventListener('resize', () => { if (!$('video').hidden) fit(); });
+
+/* ---------- 今天 ---------- */
+let S = null;
+// more：刚选了新的一组，今天的量做完了也接着给
+function home(more) {
+  release(); S = null; browse = null; clip = null;
+  const p = more === true && !plan().fresh.length ? plan(true) : plan(), busy = p.rev.length + p.fresh.length, did = today.rev + today.fresh;
+  let h;
+  if (p.fresh.length) h = `<p class="lead">${did ? '接着学' : '今天的新词组'}</p><h1 class="hero" lang="en">${p.fresh.map(id => esc(W(id).text)).join('<br>')}</h1><p class="lead">${p.rev.length ? `先复习 ${p.rev.length} 个学过的，再学${p.fresh.length > 1 ? `这 ${p.fresh.length} 个` : '它'}。<br>` : ''}大约 ${p.time} 分钟。</p>`;
+  else if (p.rev.length) h = `<h1 class="h">${did ? '还有' : '今天复习'} ${p.rev.length} 个</h1><p class="lead">${p.due.length > p.rev.length && !did ? '攒得有点多，先复习，不加新词。<br>' : ''}大约 ${p.time} 分钟。</p>`;
+  else {
+    const soon = Object.keys(srs).filter(id => !srs[id].done && srs[id].due > day()).map(id => srs[id].due).sort()[0], n = soon ? Object.values(srs).filter(s => !s.done && s.due === soon).length : 0;
+    h = `<h1 class="h">${did ? '今天学完了' : '今天没有要学的'}</h1><p class="lead">${soon ? (soon === day(1) ? '明天' : soon.slice(5).replace(/^0?(\d+)-0?(\d+)$/, '$1 月 $2 日')) + `复习 ${n} 个。` : '词组都学会了。'}</p>`;
+  }
+  view('home', '<div style="height:3vh;flex:none"></div>' + h, {menu: true});
+  const m = plan(true);
+  foot(busy ? ['开始', () => begin(p)] : needPick() ? ['学下一组', pickGroup] : m.rev.length + m.fresh.length ? ['再学一点', () => begin(m)] : ['看看词汇', words]);
+}
+function begin(p) {
+  const rev = shuffle(p.rev).map(id => ({kind: 'rev', id, steps: late(id) ? ['cloze', 'order'] : ['cloze', 'order', 'shadow']}));
+  const fresh = p.fresh.map(id => ({kind: 'new', id, clips: clipsOf(id).filter(c => !dead.has(c.video_id)).slice(0, NEED)})).filter(t => t.clips.length).map(t => ({...t, steps: t.clips.map(() => 'watch')}));
+  S = {tasks: [...rev, ...fresh], t: 0, s: 0, fresh: p.fresh, rev: p.rev.length}; enter();
+}
+const pct = () => { const a = S.tasks.reduce((n, t) => n + t.steps.length, 0), b = S.tasks.slice(0, S.t).reduce((n, t) => n + t.steps.length, 0) + S.s; return (b + .4) / a * 100; };
+function enter() {
+  release(); const t = S.tasks[S.t]; if (!t) return done();
+  if (t.kind === 'rev' && S.s === 0) {
+    const ok = clipsOf(t.id).filter(c => !dead.has(c.video_id)), other = ok.filter(c => c.id !== srs[t.id].last);
+    if (!ok.length) { S.tasks.splice(S.t, 1); return enter(); } t.clip = shuffle(other.length ? other : ok)[0]; t.miss = 0; t.help = false;
+  }
+  clip = t.kind === 'rev' ? t.clip : t.clips[S.s]; line = clip.lines.find(l => l.target);
+  ({cloze, order, shadow, watch})[t.steps[S.s]](t);
+}
+function step() { const t = S.tasks[S.t]; if (++S.s >= t.steps.length) { if (t.kind === 'new') learned(t.id); S.t++; S.s = 0; } enter(); }
+// 当前片段放不出来：自动换一段
+function swap() {
+  if (browse) { browse.list = browse.list.filter(c => !dead.has(c.video_id)); if (!browse.list.length) return broken(); browse.i = Math.min(browse.i, browse.list.length - 1); return browse.show(); }
+  const t = S && S.tasks[S.t]; if (!t) return;
+  if (t.kind === 'rev') { if (S.s === 2) return step(); S.s = 0; return enter(); }
+  const spare = clipsOf(t.id).find(c => !dead.has(c.video_id) && !t.clips.includes(c));
+  if (spare) t.clips[S.s] = spare; else { t.clips.splice(S.s, 1); t.steps.pop(); }
+  if (!t.clips.length) { S.tasks.splice(S.t, 1); S.s = 0; } else if (S.s >= t.steps.length) { S.s--; return step(); }
+  enter();
+}
+function broken() {
+  dead.clear(); fails = 0; const again = browse ? browse.show : enter;
+  view('broken', '<h1 class="h2">视频暂时放不出来</h1><p class="lead" style="margin-top:14px">检查网络后再试。进度没有丢。</p>'); foot(['再试一次', () => again()]);
+}
+function done() {
+  const list = S.fresh, n = S.rev; S = null; clip = null;
+  view('done', `<div style="height:3vh;flex:none"></div><h1 class="h">今天学完了</h1><p class="lead">${list.length ? '明天再见到它们，就更牢了。' : `复习了 ${n} 个。`}</p><div style="margin-top:28px">${list.map(id => `<div class="word" style="min-height:58px"><b lang="en" style="font-size:25px;flex:none;max-width:62%">${esc(W(id).text)}</b><span>${esc(brief(W(id).meaning))}</span></div>`).join('')}</div>`, {noNav: true});
+  foot(['好', () => needPick() ? pickGroup() : home()]);
+}
+
+/* ---------- 刷片 ---------- */
+let zhOn = get('zh', true), slow = false;
+const marked = (en, tap) => esc(en).split(/(\{[^}]+\})/).filter(Boolean).map(p => p[0] === '{' ? (tap ? `<button class="w hit" data-hit="1">${p.slice(1, -1)}</button>` : `<span class="hit">${p.slice(1, -1)}</span>`) : tap ? p.replace(/[A-Za-z']+/g, m => `<button class="w" data-w="${m.toLowerCase()}">${m}</button>`) : p).join('');
+function watch(t) {
+  const b = browse, n = b ? b.list.length : t.clips.length, i = b ? b.i : S.s, w = W(clip.word);
+  const rows = clip.lines.map(l => { const at = `data-s="${l.start}" data-e="${l.end}"`; return l.target ? `<p class="en" lang="en">${marked(l.en, true)}</p>${`<p class="zh">${esc(l.zh)}</p>`}` : `<p class="ctx" lang="en" ${at}>${esc(l.en)}</p>`; }).join('');
+  view('watch', `<div class="dots" role="img" aria-label="第 ${i + 1} 段，共 ${n} 段">${Array.from({length: n}, (_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div><div id="lines">${rows}</div><p id="mean" aria-live="polite"></p><p id="say" role="status" style="min-height:0;margin:0"></p><div class="gap1"></div><div class="tools"><button id="slow" aria-pressed="${slow}">慢放</button><button id="zhb"></button><button id="star"></button></div>`, {video: true, still: true, bar: b ? undefined : pct(), back: b ? b.back : home});
+  say('');
+  const paint = () => { $('zhb').textContent = zhOn ? '隐藏中文' : '显示中文'; stage.querySelectorAll('.zh').forEach(e => e.hidden = !zhOn); const on = !!star[clip.id]; $('star').textContent = on ? '已收藏' : '收藏'; $('star').setAttribute('aria-pressed', on); fit(); };
+  paint();
+  $('slow').onclick = () => { slow = !slow; $('slow').setAttribute('aria-pressed', slow); setRate(slow ? .5 : 1); };
+  $('zhb').onclick = () => { zhOn = !zhOn; put('zh', zhOn); paint(); };
+  $('star').onclick = () => { star[clip.id] = !star[clip.id]; put('saved', star); paint(); };
+  $('lines').onclick = e => { const x = e.target.closest('.w'); if (x) { $('mean').textContent = x.dataset.hit ? w.text + '：' + w.meaning : x.textContent + '：' + (GLOSS[x.dataset.w] || ''); fit(); } };
+  foot(b ? (i < n - 1 ? ['下一段', () => move(1)] : ['好', b.back]) : [i < n - 1 ? '下一段' : '继续', step]);
+  clipPlay({loop: true, r: slow ? .5 : 1});
+}
+// 上滑下一段、下滑上一段；从词汇进来时，左右滑换同组的词组
+function move(d) {
+  if (browse) { const i = browse.i + d; if (i < 0 || i >= browse.list.length) return; browse.i = i; return browse.show(); }
+  if (d > 0) return step(); if (S.s > 0) { S.s--; enter(); }
+}
+function sideways(d) { if (!browse || !browse.ids) return; const a = browse.ids, k = (a.indexOf(clip.word) + d + a.length) % a.length; openWord(a[k], a, browse.back); }
+let p0 = null, wheelAt = 0;
+stage.addEventListener('pointerdown', e => { p0 = screen === 'watch' ? [e.clientX, e.clientY] : null; });
+addEventListener('pointerup', e => { if (!p0) return; const x = e.clientX - p0[0], y = e.clientY - p0[1]; p0 = null; if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) sideways(x < 0 ? 1 : -1); else if (Math.abs(y) > 45) move(y < 0 ? 1 : -1); });
+addEventListener('pointercancel', () => p0 = null);
+stage.addEventListener('wheel', e => { if (screen !== 'watch' || Date.now() - wheelAt < 900) return; const h = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = h ? e.deltaX : e.deltaY; if (Math.abs(d) < 25) return; wheelAt = Date.now(); h ? sideways(d > 0 ? 1 : -1) : move(d > 0 ? 1 : -1); }, {passive: true});
+addEventListener('keydown', e => { if (screen !== 'watch') return; const k = {ArrowDown: [move, 1], ArrowUp: [move, -1], ArrowRight: [sideways, 1], ArrowLeft: [sideways, -1]}[e.key]; if (k) { e.preventDefault(); k[0](k[1]); } });
+function openClips(list, ids, back, i = 0) { release(); S = null; browse = {list, ids, back, i, show() { clip = browse.list[browse.i]; line = clip.lines.find(l => l.target); watch(); }}; browse.show(); }
+function openWord(id, ids, back) { openClips(clipsOf(id).filter(c => !dead.has(c.video_id)), ids, back); }
+
+/* ---------- 复习 1：听声音填空 ---------- */
+const kind = f => { const a = f.toLowerCase().split(' ')[0]; return /ing$/.test(a) ? 'ing' : /^(given|taken|gone)$/.test(a) ? 'pp' : /(ed|came|got|ran|went|made|gave|found|took)$/.test(a) ? 'past' : /[^s]s$/.test(a) || a === 'messes' ? 's' : 'base'; };
+function options(t) {
+  const hit = line.en.match(/\{([^}]+)\}/)[1].toLowerCase(), k = kind(hit), same = w => shuffle(w.forms.filter(x => kind(x) === k))[0] || (k === 'pp' && w.forms.find(x => kind(x) === 'past')) || w.forms[0];
+  const known = WORDS.filter(w => w.id !== t.id && srs[w.id]), rest = WORDS.filter(w => w.id !== t.id && !srs[w.id]);
+  return shuffle([hit, ...[...shuffle(known), ...shuffle(rest)].slice(0, 3).map(same)]).map(x => ({x, ok: x === hit}));
+}
+function cloze(t) {
+  view('cloze', `<p class="en" lang="en" id="q">${esc(line.en).replace(/\{[^}]+\}/g, '<span class="blank" role="img" aria-label="空格">&nbsp;</span>')}</p><p id="say" role="status"></p><div class="opts" lang="en"></div>`, {video: true, bar: pct()});
+  say('你听到了什么？'); const box = stage.querySelector('.opts');
+  options(t).forEach(o => {
+    const b = document.createElement('button'); b.textContent = o.x; box.append(b);
+    b.onclick = () => {
+      b.disabled = true;
+      if (!o.ok) { t.miss = 9; b.className = 'no'; say('再听一遍，慢一点放给你。'); linePlay({r: .5}); return; }
+      box.classList.add('over'); b.className = 'yes'; box.querySelectorAll('button').forEach(x => x.disabled = true);
+      $('q').innerHTML = marked(line.en); say(line.zh); fit(); foot(['继续', step]);
+    };
+  });
+  foot(null, ['再听一遍', () => clipPlay()]); fit(); clipPlay();
+}
+
+/* ---------- 复习 2：看中文排句子，点一个判一个 ---------- */
+function pieces() {
+  const clean = x => x.replace(/^[^A-Za-z0-9$']+|[^A-Za-z0-9%']+$/g, '');
+  const parts = line.en.split(/(\{[^}]+\})/).filter(Boolean).map(p => ({hit: p[0] === '{', w: p.replace(/[{}]/g, '').split(/\s+/).map(clean).filter(Boolean)})).filter(p => p.w.length);
+  const n = parts.reduce((a, p) => a + p.w.length, 0); if (n <= 8) return parts.flatMap(p => p.w);
+  const by = n > 10 ? 3 : 2;
+  return parts.flatMap(p => { if (p.hit) return [p.w.join(' ')]; const r = []; for (let k = 0; k < p.w.length; k += by) r.push(p.w.slice(k, k + by).join(' ')); return r; });
+}
+function order(t) {
+  const want = pieces(); let n = 0, tiles = shuffle(want); if (want.length > 1 && tiles.every((x, k) => x === want[k])) tiles.push(tiles.shift());
+  hush(); view('order', `<p class="h2" style="font-size:calc(24px*var(--k,1))">${esc(line.zh)}</p><p class="en" lang="en" id="built" aria-live="polite"></p><div class="tiles" lang="en"></div><p id="say" role="status"></p>`, {video: true, bar: pct()});
+  say('按顺序点出英文。'); const box = stage.querySelector('.tiles');
+  const win = () => { box.remove(); $('built').style.color = '#fff'; $('built').innerHTML = marked(line.en); const ok = t.miss <= 1 && !t.help; grade(t.id, ok); say(ok ? (srs[t.id].done ? '这个词组，你已经掌握了。' : '对了。') : '排好了，明天再来一次。'); stage.style.setProperty('--k', 1); fit(); foot(['继续', step]); linePlay(); };
+  const put1 = b => { b.classList.add('used'); b.disabled = true; n++; $('built').textContent = want.slice(0, n).join(' '); if (n > 1) say(''); fit(); if (n === want.length) win(); };
+  tiles.forEach(x => { const b = document.createElement('button'); b.className = 'tile'; b.textContent = x; box.append(b); b.onclick = () => { if (x === want[n]) return put1(b); t.miss++; say('还不是它，换一个。'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }; });
+  foot(null, ['提示一个词', () => { t.help = true; put1([...box.children].find(b => !b.disabled && b.textContent === want[n])); }]); fit();
+}
+
+/* ---------- 复习 3：跟读录音。录音只在内存里，换句就丢 ---------- */
+let phones = get('phones', false), rec = null, mic = null, take = 0, mineBuf = null, mineUrl = '', voice = null;
+function release() { take++; if (rec && rec.state !== 'inactive') { rec.onstop = null; rec.stop(); } rec = null; if (mic) mic.getTracks().forEach(t => t.stop()); mic = null; quiet(); mineBuf = null; if (mineUrl) URL.revokeObjectURL(mineUrl); mineUrl = ''; }
+function quiet() { if (voice) { try { voice.stop ? voice.stop() : voice.pause(); } catch (e) {} } voice = null; }
+function shadow(t) {
+  release(); const free = !t, next = free ? freeTalk : step;
+  view('shadow', `<p class="en" lang="en">${marked(line.en)}</p><p class="zh">${esc(line.zh)}</p><div class="gap1" style="min-height:10px"></div><button id="rec" aria-label="开始跟读"><i></i></button><p id="say" class="mid" role="status"></p><button id="ear" class="quiet"></button><div class="gap1"></div>`, {video: true, bar: free ? undefined : pct()});
+  const R = $('rec'), E = $('ear');
+  const idle = () => { R.disabled = false; R.className = ''; R.setAttribute('aria-label', '开始跟读'); say(phones ? '点一下，边听边说' : '点一下，听完就说'); E.hidden = false; E.textContent = phones ? '戴着耳机：边放边跟' : '我戴着耳机'; E.setAttribute('aria-pressed', phones); E.onclick = () => { phones = !phones; put('phones', phones); idle(); }; };
+  const both = id => { say('先听原声，再听你的'); linePlay({then: () => { if (id === take) hear(id); }}); };
+  const over = id => { R.disabled = false; R.className = ''; R.setAttribute('aria-label', '重录'); E.hidden = false; E.removeAttribute('aria-pressed'); E.textContent = '再对比一遍'; E.onclick = () => { quiet(); both(id); }; foot([free ? '下一句' : '继续', next]); };
+  const fail = m => { release(); idle(); say(m); foot(null, [free ? '下一句' : '这句不读', next]); };
+  const hear = id => {
+    say('这是你的'); const end = () => { if (id === take) say('点红色按钮可以重录'); };
+    if (mineBuf && audio) { const a = audio.createBufferSource(); a.buffer = mineBuf; a.connect(audio.destination); a.onended = end; voice = a; a.start(); }
+    else { voice = new Audio(mineUrl); voice.onended = end; voice.play().catch(() => say('录音没能播放，重录一次试试。')); }
+  };
+  R.onclick = async () => {
+    if (rec) { rec.stop(); return; }
+    release(); hush(); soundOn(); const id = take; R.disabled = true; E.hidden = true; foot(); say('正在打开麦克风');
+    if (!navigator.mediaDevices || !window.MediaRecorder) return fail('这个浏览器不能录音，用 Safari 或 Chrome 打开。');
+    let s; try { s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: !phones, noiseSuppression: !phones}}); }
+    catch (e) { if (id === take) fail(e.name === 'NotAllowedError' ? '没有麦克风权限，在浏览器设置里允许后再试。' : '麦克风打不开，检查后再试。'); return; }
+    if (id !== take) { s.getTracks().forEach(x => x.stop()); return; }
+    mic = s; const len = line.end - line.start + .6;
+    const roll = () => {
+      const bits = []; rec = new MediaRecorder(s); rec.ondataavailable = e => e.data.size && bits.push(e.data);
+      rec.onstop = async () => {
+        const type = rec.mimeType; rec = null; s.getTracks().forEach(x => x.stop()); mic = null; if (id !== take) return; if (!bits.length) return fail('没有录到声音，再试一次。');
+        const blob = new Blob(bits, {type}); mineUrl = URL.createObjectURL(blob); try { mineBuf = await audio.decodeAudioData(await blob.arrayBuffer()); } catch (e) { mineBuf = null; }
+        if (id !== take) return; over(id); both(id);
+      };
+      rec.start(); R.disabled = false; R.className = 'on'; R.setAttribute('aria-label', '停止录音'); say('正在录，说吧');
+    };
+    const stop = () => { if (id === take && rec && rec.state !== 'inactive') rec.stop(); };
+    if (phones) { roll(); linePlay({then: () => setTimeout(stop, 900)}); setTimeout(stop, len * 1000 + 12000); }
+    else { say('先听'); linePlay({then: () => { if (id === take) { roll(); setTimeout(stop, len * 2000 + 2500); } }}); setTimeout(() => { if (id === take && mic && !rec && !mineUrl) fail('原声没放出来，点一下视频再试。'); }, len * 1000 + 12000); }
+  };
+  idle(); foot(null, [free ? '下一句' : '这句不读', next]); fit(); if (!t) linePlay();
+}
+// 菜单里的“跟读”：优先练学过的
+function freeTalk() {
+  const pool = CLIPS.filter(c => !dead.has(c.video_id) && c !== clip && c.lines.some(l => l.target)), known = pool.filter(c => srs[c.word]);
+  S = null; browse = {list: pool, i: 0, show: freeTalk}; clip = shuffle(known.length > 3 ? known : pool)[0]; line = clip.lines.find(l => l.target); shadow();
+}
+
+/* ---------- 滚轮：主菜单和选下一组共用 ---------- */
+const STEP = 24 * Math.PI / 180, GLIDE = 240;
+let items = [], pos = 0, goal = 0, spin = 0, lastT = 0, lastTick = 0, grab = null, audio = null, tickBuf = null, drums = [], ROW = 64, RAD = ROW / STEP;
+const item = n => items[((n % items.length) + items.length) % items.length];
 function soundOn() {
   try {
     if (!audio) {
-      audio = new (window.AudioContext || window.webkitAudioContext)();
-      const n = Math.round(audio.sampleRate * .012); tickBuf = audio.createBuffer(1, n, audio.sampleRate);
-      const d = tickBuf.getChannelData(0);
-      for (let k = 0; k < n; k++) d[k] = Math.sin(2 * Math.PI * 1900 * k / audio.sampleRate) * Math.exp(-k / n * 7);
+      audio = new (window.AudioContext || window.webkitAudioContext)(); const n = Math.round(audio.sampleRate * .012); tickBuf = audio.createBuffer(1, n, audio.sampleRate);
+      const d = tickBuf.getChannelData(0); for (let k = 0; k < n; k++) d[k] = Math.sin(2 * Math.PI * 1900 * k / audio.sampleRate) * Math.exp(-k / n * 7);
     }
     if (audio.state !== 'running') audio.resume();
   } catch (e) {}
 }
-function click() {
-  if (!audio || audio.state !== 'running' || audio.currentTime - lastTick < .02) return;
-  lastTick = audio.currentTime; const a = audio.createBufferSource(), g = audio.createGain();
-  a.buffer = tickBuf; g.gain.value = .5; a.connect(g).connect(audio.destination); a.start();
-}
-function turn(v) {
+function click() { if (!audio || audio.state !== 'running' || audio.currentTime - lastTick < .02) return; lastTick = audio.currentTime; const a = audio.createBufferSource(), g = audio.createGain(); a.buffer = tickBuf; g.gain.value = .5; a.connect(g).connect(audio.destination); a.start(); }
+function turn(v, force) {
   const was = Math.round(pos), c = Math.round(v); pos = v; if (c !== was) click();
-  drums.forEach(d => [...d.children].forEach((b, k) => {
-    const n = c + k - 4, t = (n - pos) * STEP, on = Math.abs(t) < Math.PI / 2;
-    b.style.visibility = on ? '' : 'hidden'; if (!on) return;
-    b.textContent = item(n)[0]; b.style.transform = `translateY(${RAD * Math.sin(t)}px) scaleY(${Math.cos(t)})`; b.style.opacity = Math.cos(t) ** 1.2;
-  }));
-  if (c !== was || !$('wheelT').textContent) { const m = item(c); $('wheelT').textContent = m === ITEMS[0] ? '当前' : m[1] ? '进入' : '策划中'; $('wheel').setAttribute('aria-valuetext', m[0] + (m[1] ? '' : '，策划中')); $('wheelHint').textContent = HINT; }
+  drums.forEach(d => [...d.children].forEach((b, k) => { const n = c + k - 4, t = (n - pos) * STEP, on = Math.abs(t) < Math.PI / 2; b.style.visibility = on ? '' : 'hidden'; if (!on) return; b.textContent = item(n).t; b.style.transform = `translateY(${RAD * Math.sin(t)}px) scaleY(${Math.cos(t)})`; b.style.opacity = Math.cos(t) ** 1.2; }));
+  if (c !== was || force) { const m = item(c); $('wheelT').textContent = m.note; $('wheel').setAttribute('aria-valuetext', m.t + '，' + m.note); foot(m.go ? [m.label, () => m.go()] : null, ['还在做', () => {}]); $('side').disabled = !m.go; }
 }
-function glide(to) { goal = to; last = performance.now(); if (!spin) spin = requestAnimationFrame(roll); }
-function roll(now) {
-  const d = (goal - pos) * (1 - Math.exp(-Math.max(0, now - last) / GLIDE)); last = now;
-  if (Math.abs(goal - pos) < .01) { spin = 0; turn(goal); return; }
-  turn(pos + d); spin = requestAnimationFrame(roll);
-}
+function glide(to) { goal = to; lastT = performance.now(); if (!spin) spin = requestAnimationFrame(roll); }
+function roll(now) { if (!$('wheel')) { spin = 0; return; } const d = (goal - pos) * (1 - Math.exp(-Math.max(0, now - lastT) / GLIDE)); lastT = now; if (Math.abs(goal - pos) < .01) { spin = 0; turn(goal); return; } turn(pos + d); spin = requestAnimationFrame(roll); }
 const halt = () => { cancelAnimationFrame(spin); spin = 0; };
-function pick() { const m = item(Math.round(pos)); m[1] ? m[1]() : $('wheelHint').textContent = m[0] + '还在策划中'; }
-const wheel = $('wheel');
-wheel.addEventListener('pointerdown', e => {
-  if (grab) return; soundOn(); grab = {id: e.pointerId, y: e.clientY, pos, moved: false, spinning: !!spin && Math.abs(goal - pos) > .15, track: [[e.timeStamp, e.clientY]]}; halt();
-  try { wheel.setPointerCapture(e.pointerId); } catch (x) {}
-});
-wheel.addEventListener('pointermove', e => {
-  if (!grab || e.pointerId !== grab.id) return; const dy = e.clientY - grab.y;
-  if (!grab.moved && Math.abs(dy) < 5) return;
-  grab.moved = true; grab.track.push([e.timeStamp, e.clientY]); grab.track = grab.track.filter(p => e.timeStamp - p[0] < 90);
-  turn(grab.pos - dy / ROW);
-});
-function drop(e) {
-  if (!grab || e.pointerId !== grab.id) return; const g = grab; grab = null; soundOn();
-  if (!g.moved && !g.spinning && e.type === 'pointerup') {
-    const q = wheel.getBoundingClientRect(), y = e.clientY - q.top - q.height / 2, n = Math.round(Math.asin(Math.max(-1, Math.min(1, y / RAD))) / STEP);
-    n ? glide(Math.round(pos) + n) : pick(); return;
-  }
-  const a = g.track[0], b = g.track[g.track.length - 1], still = e.timeStamp - b[0] > 60 || b[0] === a[0];
-  const v = still ? 0 : -(b[1] - a[1]) / ROW / (b[0] - a[0]);
-  glide(Math.round(pos + Math.max(-18, Math.min(18, v * GLIDE))));
+function wheelView(name, top, list, label, o) {
+  soundOn(); halt(); items = list;
+  view(name, `${top}<div class="gap1"></div><div id="wheel" role="spinbutton" tabindex="0" aria-label="${label}"><div class="drum"></div><div class="band"><div class="drum"></div></div></div><p id="wheelT" class="lead mid" style="margin-top:10px;min-height:56px"></p><div class="gap1"></div>`, o);
+  drums = [...stage.querySelectorAll('.drum')]; drums.forEach(d => d.innerHTML = '<b></b>'.repeat(9)); pos = 0; turn(0, true);
+  const el = $('wheel'), pick = () => { const m = item(Math.round(pos)); if (m.go) m.go(); };
+  el.onpointerdown = e => { if (grab) return; soundOn(); grab = {id: e.pointerId, y: e.clientY, pos, moved: false, spinning: !!spin && Math.abs(goal - pos) > .15, track: [[e.timeStamp, e.clientY]]}; halt(); try { el.setPointerCapture(e.pointerId); } catch (x) {} };
+  el.onpointermove = e => { if (!grab || e.pointerId !== grab.id) return; const dy = e.clientY - grab.y; if (!grab.moved && Math.abs(dy) < 5) return; grab.moved = true; grab.track.push([e.timeStamp, e.clientY]); grab.track = grab.track.filter(p => e.timeStamp - p[0] < 90); turn(grab.pos - dy / ROW); };
+  el.onpointerup = el.onpointercancel = e => {
+    if (!grab || e.pointerId !== grab.id) return; const g = grab; grab = null; soundOn();
+    if (!g.moved && !g.spinning && e.type === 'pointerup') { const q = el.getBoundingClientRect(), n = Math.round(Math.asin(Math.max(-1, Math.min(1, (e.clientY - q.top - q.height / 2) / RAD))) / STEP); n ? glide(Math.round(pos) + n) : pick(); return; }
+    const a = g.track[0], b = g.track[g.track.length - 1], v = e.timeStamp - b[0] > 60 || b[0] === a[0] ? 0 : -(b[1] - a[1]) / ROW / (b[0] - a[0]); glide(Math.round(pos + Math.max(-18, Math.min(18, v * GLIDE))));
+  };
+  let sum = 0; el.addEventListener('wheel', e => { e.preventDefault(); sum += e.deltaY; const n = Math.trunc(sum / 40); if (n) { sum -= n * 40; glide((spin ? goal : Math.round(pos)) + n); } }, {passive: false});
+  el.onkeydown = e => { const n = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (n) { e.preventDefault(); soundOn(); glide((spin ? goal : Math.round(pos)) + n); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
 }
-wheel.addEventListener('pointerup', drop); wheel.addEventListener('pointercancel', drop);
-let rollSum = 0;
-wheel.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; rollSum += e.deltaY; const n = Math.trunc(rollSum / 40); if (n) { rollSum -= n * 40; glide((spin ? goal : Math.round(pos)) + n); } }, {passive: false});
-wheel.addEventListener('keydown', e => {
-  const n = {ArrowDown: 1, ArrowUp: -1}[e.key];
-  if (n) { e.preventDefault(); e.stopPropagation(); soundOn(); glide((spin ? goal : Math.round(pos)) + n); }
-  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
-});
-turn(0);
-$('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
-$('zhBtn').onclick = () => { showZh = !showZh; $('zhBtn').setAttribute('aria-pressed', showZh); $('zhT').textContent = showZh ? '中文' : '已隐藏'; $('lines').classList.toggle('hide-zh', !showZh); };
-$('speedBtn').onclick = () => { speed = (speed + 1) % SPEEDS.length; $('speedT').textContent = SPEEDS[speed] + '×'; setRate(); };
-$('save').onclick = () => { const c = cur(); if (!c) return; saved[c.id] = !isSaved(c); try { localStorage.setItem('shuaci-saved', JSON.stringify(saved)); } catch (e) {} $('save').setAttribute('aria-pressed', isSaved(c)); drawList(); };
-$('lines').onclick = e => {
-  const b = e.target.closest('.w'); if (!b) return;
-  $('pop').textContent = b.dataset.hit ? word().text + '：' + word().meaning : b.textContent + '：' + (GLOSS[b.dataset.w] || '');
-};
-const replay = c => { if (started) { jumping = Date.now(); player.seekTo(c.start, true); } };
-document.querySelectorAll('.adj [data-k]').forEach(b => b.onclick = () => {
-  const c = cur(); if (!c) return;
-  const v = Math.max(0, Math.round((c[b.dataset.k] + Number(b.dataset.d)) * 10) / 10);
-  if (b.dataset.k === 'start' ? v > c.end - 1 : v < c.start + 1) return;
-  c[b.dataset.k] = v; trims[c.id] = {start: c.start, end: c.end}; keepTrims(); param(); drawList(); replay(c);
-});
-$('reset').onclick = () => { const c = cur(); if (!c) return; c.start = c.start0; c.end = c.end0; delete trims[c.id]; keepTrims(); param(); drawList(); replay(c); };
-$('copy').onclick = async () => { let ok = false; try { await navigator.clipboard.writeText($('json').textContent); ok = true; } catch (e) {} $('copy').textContent = ok ? '已复制' : '请长按上面的文字复制'; setTimeout(() => $('copy').textContent = '复制参数', 1500); };
-const panels = [['listT', 'listP'], ['paramT', 'paramP']];
-panels.forEach(([t, p]) => $(t).onclick = () => { const open = $(p).hidden; panels.forEach(([a, b]) => { $(b).hidden = !(open && a === t); $(a).setAttribute('aria-expanded', open && a === t); }); });
-$('listP').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const find = () => list().findIndex(c => c.id === b.dataset.id);
-  let k = find(); if (k < 0) { genre = '全部'; k = find(); }
-  if (k < 0) return;
-  i = k; $('listT').click(); if (!$('menu').hidden) menu(false); load();
-};
+function menu() {
+  wheelView('menu', '', [
+    {t: '今天', note: '复习和新词，都在这里。', go: home, label: '进入'},
+    {t: '短故事', note: '用学过的 5 个词组，讲一个故事。'},
+    {t: '词汇', note: '所有场景和词组。', go: words, label: '进入'},
+    {t: '跟读', note: '来一句，跟着说。', go: () => { clip = null; freeTalk(); }, label: '进入'},
+    {t: '我的', note: '时长、收藏和备份。', go: me, label: '进入'}], '主菜单，上下滚动选择', {});
+}
+function useGroup(id) { groupId = id; put('group', id); home(true); }
+function pickGroup() {
+  const list = GROUPS.filter(g => left(g).length).map(g => ({t: g.title, note: g.note, go: () => useGroup(g.id), label: '就学这个'}));
+  wheelView('pick', '<h1 class="h2">这组学完了。<br>接下来学哪种场景？</h1>', [...list, {t: '自己挑几个', note: '从没学过的里面选。', go: () => choose(pickGroup), label: '去挑'}], '选下一组，上下滚动选择', {noNav: true});
+}
 
-let p0 = null, wheelAt = 0; const z = $('swipe');
-z.addEventListener('pointerdown', e => p0 = [e.clientX, e.clientY]);
-addEventListener('pointerup', e => {
-  if (!p0) return; const dx = e.clientX - p0[0], dy = e.clientY - p0[1]; p0 = null;
-  if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) switchWord(dx < 0 ? 1 : -1);
-  else if (dy < -45) next(); else if (dy > 45) prev();
-});
-addEventListener('pointercancel', () => p0 = null);
-// 触控板左右滑：累计横向位移，触发一次后等手势停下再接受下一次
-let sideSum = 0, sideAt = 0, sideLock = false;
-addEventListener('wheel', e => {
-  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-  e.preventDefault();
-  const now = Date.now();
-  if (now - sideAt > 200) { sideSum = 0; sideLock = false; }
-  sideAt = now; sideSum += e.deltaX;
-  if (!sideLock && Math.abs(sideSum) > 40) { sideLock = true; switchWord(sideSum > 0 ? 1 : -1); }
-}, {passive: false});
-z.addEventListener('wheel', e => {
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; if (Math.abs(e.deltaY) < 25 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); e.deltaY > 0 ? next() : prev(); }, {passive: true});
-addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); if (e.key === 'ArrowDown') next(); if (e.key === 'ArrowUp') prev(); if (e.key === 'ArrowRight') switchWord(1); if (e.key === 'ArrowLeft') switchWord(-1); });
+/* ---------- 词汇 ---------- */
+let openG = null;
+function words() {
+  S = null; browse = null; clip = null; release(); const cur = group(); if (openG === null) openG = cur.id;
+  const rows = groups().map(g => {
+    const can = g.words.filter(id => clipsOf(id).length), n = can.filter(id => srs[id]).length, st = !left(g).length ? '学完了' : g.id === cur.id ? '正在学' : n ? `${n}/${can.length}` : '';
+    return `<div class="rowline"><button class="rowbtn" data-g="${g.id}" aria-expanded="${g.id === openG}">${esc(g.title)}<span class="${st === '正在学' ? 'cy' : ''}">${st}</span></button>${g.id === openG ? `<div style="padding-bottom:12px">${g.words.map(id => { const has = clipsOf(id).length; return `<button class="word" data-w="${id}" ${has ? '' : 'disabled'}><span lang="en">${esc(W(id).text)}</span><span>${has ? esc(brief(W(id).meaning)) : '片段还没找到'}</span></button>`; }).join('')}</div>` : ''}</div>`;
+  }).join('');
+  view('words', `<h1 class="h" style="margin-bottom:6px">词汇</h1>${rows}<button class="rowbtn" id="own" style="flex:none">自己挑几个</button>`);
+  stage.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const y = stage.scrollTop; openG = openG === b.dataset.g ? '' : b.dataset.g; words(); stage.scrollTop = y; });
+  stage.querySelectorAll('[data-w]').forEach(b => b.onclick = () => openWord(b.dataset.w, groups().find(g => g.id === openG).words.filter(id => clipsOf(id).length), words));
+  $('own').onclick = () => choose(words);
+  const g = groups().find(x => x.id === openG); foot(g && g.id !== cur.id && left(g).length ? ['改学这组', () => useGroup(g.id)] : ['继续学', home]);
+}
+function choose(back) {
+  const list = WORDS.filter(w => canLearn(w.id)), on = new Set();
+  view('choose', `<h1 class="h2">自己挑几个</h1><p class="lead" style="margin:6px 0 10px">${list.length ? '最多 7 个。' : '能学的都学过了。'}</p>${list.map(w => `<button class="word rowline" data-c="${w.id}" aria-pressed="false" style="min-height:58px"><span lang="en">${esc(w.text)}</span><span>${esc(brief(w.meaning))}</span></button>`).join('')}`, {back});
+  const paint = () => foot(on.size ? [`就学这 ${on.size} 个`, () => { mine = list.map(w => w.id).filter(id => on.has(id)); put('mine', mine); openG = null; useGroup('mine'); }] : null, ['点词组就选上', () => {}]); paint();
+  stage.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const id = b.dataset.c; if (on.has(id)) on.delete(id); else if (on.size < 7) on.add(id); b.setAttribute('aria-pressed', on.has(id)); paint(); });
+}
+
+/* ---------- 我的 ---------- */
+const KEYS = ['srs', 'mins', 'today', 'saved', 'group', 'mine', 'zh', 'phones'];
+function me() {
+  S = null; browse = null; clip = null; release();
+  const fav = CLIPS.filter(c => star[c.id]);
+  view('me', `<h1 class="h">我的</h1><p class="lead" id="how">每天想学多久</p><div class="mins" role="group" aria-labelledby="how">${[5, 10, 15].map(n => `<button data-n="${n}" aria-pressed="${n === mins}"><b>${n}</b>分钟</button>`).join('')}</div><button class="rowbtn rowline" id="fav" ${fav.length ? '' : 'disabled'}>收藏的片段<span>${fav.length || '还没有'}</span></button><button class="rowbtn rowline" id="out">备份进度<span id="outT" role="status"></span></button><button class="rowbtn rowline" id="in">恢复进度</button>`);
+  stage.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { mins = +b.dataset.n; put('mins', mins); stage.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('fav').onclick = () => openClips(fav, null, me); $('in').onclick = restore;
+  $('out').onclick = async () => {
+    const o = {app: 'shuaci', v: 1, day: day()}; KEYS.forEach(k => { const v = get(k, null); if (v !== null) o[k] = v; }); const t = JSON.stringify(o);
+    try { await navigator.clipboard.writeText(t); $('outT').textContent = '已复制，粘贴到备忘录保存'; }
+    catch (e) { view('backup', `<h1 class="h2">备份进度</h1><p class="lead" style="margin-top:8px">复制下面的文字，存到备忘录。</p><textarea readonly aria-label="备份内容">${esc(t)}</textarea>`, {back: me}); stage.querySelector('textarea').select(); foot(['好', me]); }
+  };
+  foot(['好', home]);
+}
+function restore() {
+  view('restore', '<h1 class="h2">恢复进度</h1><p class="lead" style="margin-top:8px">粘贴之前备份的文字。这台设备上现在的进度会被替换。</p><textarea id="paste" aria-label="粘贴备份内容"></textarea><p id="say" role="status"></p>', {back: me}); say('');
+  foot(['恢复', () => {
+    let o = null; try { o = JSON.parse($('paste').value.trim()); } catch (e) {}
+    const good = o && o.app === 'shuaci' && o.srs && typeof o.srs === 'object' && Object.values(o.srs).every(s => s && Number.isFinite(s.step) && /^\d{4}-\d\d-\d\d$/.test(s.due));
+    if (!good) return say('这段文字不完整，回备忘录重新复制全部。');
+    KEYS.forEach(k => { if (k in o) put(k, o[k]); else try { localStorage.removeItem(P + k); } catch (e) {} }); readAll(); if (![5, 10, 15].includes(mins)) mins = 10; openG = null; home();
+  }]);
+}
+
+addEventListener('pagehide', release);
 (async () => {
-  try {
-    const d = await (await fetch('clips.json', {cache: 'no-cache'})).json();
-    WORDS = d.words; GLOSS = d.glossary;
-    CLIPS = d.clips.filter(c => c.status === 'approved').map(c => ({...c, start0: c.start, end0: c.end, ...trims[c.id]}));
-  } catch (e) { $('lines').textContent = location.protocol === 'file:' ? '要放到网址上才能打开，双击文件不行。' : '片段没读到，刷新再试一次。'; return; }
-  const want = (new URLSearchParams(location.search).get('w') || '').trim().toLowerCase().replace(/\s+/g, '-');
-  w = Math.max(0, words().findIndex(x => x.id === want));
-  draw();
-  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+  view('load', '', {noNav: true});
+  try { const d = await (await fetch('clips.json', {cache: 'no-cache'})).json(); WORDS = d.words; GLOSS = d.glossary; GROUPS = d.groups; CLIPS = d.clips.filter(c => c.status === 'approved'); }
+  catch (e) { view('load', '<h1 class="h2">没读到内容</h1><p class="lead" style="margin-top:12px">检查网络后再试。</p>', {noNav: true}); foot(['再试一次', () => location.reload()]); return; }
+  readAll(); const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+  const w = (Q.get('w') || '').trim().toLowerCase().replace(/\s+/g, '-');
+  if (W(w) && clipsOf(w).length) openWord(w, null, home); else needPick() && !dueList().length ? pickGroup() : home();
 })();
 </script>
 </body>
