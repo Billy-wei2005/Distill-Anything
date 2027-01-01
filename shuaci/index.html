@@ -198,7 +198,7 @@ $('wordBtn').onclick = () => switchWord(1);
 function menu(open) { $('menu').hidden = !open; $('swipe').hidden = open; $('menuBtn').setAttribute('aria-expanded', open); if (open) { soundOn(); halt(); turn(0); $('wheelHint').textContent = HINT; } else fit(); }
 $('menuBtn').onclick = () => menu($('menu').hidden);
 // 滚轮：上下拨动，松手带惯性并停在最近一项，首尾循环，每过一项响一声
-const ITEMS = [['词汇', () => menu(false)], ['短故事'], ['游戏'], ['复习'], ['跟读'], ['我的']];
+const ITEMS = [['词汇', () => menu(false)], ['短故事'], ['复习'], ['跟读'], ['我的']];
 const ROW = 48, STEP = 24 * Math.PI / 180, RAD = ROW / STEP, GLIDE = 240, HINT = '上下滚动，点中间一项进入';
 let pos = 0, goal = 0, spin = 0, last = 0, lastTick = 0, grab = null, audio = null, tickBuf = null;
 const item = n => ITEMS[((n % ITEMS.length) + ITEMS.length) % ITEMS.length];
