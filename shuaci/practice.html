@@ -49,11 +49,30 @@ h1{margin:0;font-size:18px;flex:1}
 .list{margin:0 0 18px;padding:0;list-style:none}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2B3444;font-size:17px}
 .list span{color:var(--soft);font-size:14px;flex:none;align-self:center}
+/* 选择页：和“词汇”页同一套样式 */
+.sel .top{padding:12px 16px;gap:14px;min-height:0}
+.sel .top a,.sel #backB{width:48px;height:44px;margin:0;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);display:flex;align-items:center;justify-content:center}
+.sel h1{font-size:17px}.sel #count{font-size:14px}
+.sel #stage{padding:4px 16px 12px}
+.lb{font-size:14px;color:var(--soft);margin:14px 0 8px}.lb:first-child{margin-top:4px}
+.grp{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left}
+.grp>div{flex:1;min-width:0}.grp b{font-size:16px}.grp i{display:block;font-style:normal;margin-top:5px;font-size:14px;line-height:1.5;color:var(--soft)}
+.grp span{flex:none;font-size:14px;color:var(--soft)}
+.grp[aria-pressed=true]{border-color:var(--cyan)}.grp[aria-pressed=true] b{color:var(--cyan)}
+.own{width:100%;height:50px;border:1.5px dashed var(--line);border-radius:14px;background:none;font-size:15px;font-weight:700}
+.opt{width:100%;min-height:50px;display:flex;align-items:center;gap:12px;padding:0;border:0;border-bottom:1px solid #1F2735;background:none;font-size:16px;text-align:left}
+.opt em{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center}
+.opt svg{width:16px;height:16px;stroke:#06232A;stroke-width:3;visibility:hidden}
+.opt[aria-checked=true]{color:var(--cyan)}.opt[aria-checked=true] em{background:var(--cyan);border-color:var(--cyan)}.opt[aria-checked=true] svg{visibility:visible}
+.opt u{text-decoration:none;flex:none}.opt span{margin-left:auto;font-size:14px;color:var(--soft);text-align:right}
+.sel #bar{padding:10px 16px 14px}
+.sel #bar button{height:50px;border:1.5px solid var(--cyan);border-radius:25px;font-size:16px}
+.sel #bar button:disabled{opacity:1;background:var(--panel);border-color:var(--line);color:#9AA6B8}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="top"><a id="home" href="./" aria-label="回到刷词"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 id="title">复习</h1><span id="count"></span></div>
+  <div class="top"><a id="home" href="./" aria-label="回到刷词"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button id="backB" aria-label="回到复习" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="title">复习</h1><span id="count"></span></div>
   <div class="video" id="video" hidden><div id="player"></div></div>
   <div id="stage"></div>
   <div id="bar" hidden></div>
@@ -68,13 +87,16 @@ const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); retur
 
 // 进度：seen 看完的片段，srs 每个词组的下次复习日，done 今天做了几个
 const GAPS = [1, 3, 7, 14], NEED = 3;
-let WORDS = [], CLIPS = [], srs = get('shuaci-srs', {}), size = get('shuaci-size', 10);
+let WORDS = [], CLIPS = [], GROUPS = [], srs = get('shuaci-srs', {});
 let done = get('shuaci-done', {}); if (done.day !== day()) done = {day: day(), n: 0};
 const clipsOf = w => CLIPS.filter(c => c.word === w.id);
 function enroll() { const seen = get('shuaci-seen', {}); WORDS.forEach(w => { if (!srs[w.id] && clipsOf(w).filter(c => seen[c.id]).length >= Math.min(NEED, clipsOf(w).length)) srs[w.id] = {step: 0, due: day()}; }); put('shuaci-srs', srs); }
 const due = () => WORDS.filter(w => srs[w.id] && srs[w.id].due <= day()).sort((a, b) => srs[a.id].due < srs[b.id].due ? -1 : 1);
 function grade(w, ok) {
-  const s = srs[w.id], gap = ok ? GAPS[Math.min(s.step, GAPS.length - 1)] : 1;
+  const s = srs[w.id];
+  // 没到日子就自己提前练：答对不改日期，答错才提前到明天
+  if (ok && s.due > day()) { srs[w.id] = {...s, last: clip.id}; put('shuaci-srs', srs); done.n++; put('shuaci-done', done); results.push({w, ok, gap: wait(s.due)}); return; }
+  const gap = ok ? GAPS[Math.min(s.step, GAPS.length - 1)] : 1;
   srs[w.id] = {step: ok ? s.step + 1 : 1, due: day(gap), last: clip.id}; put('shuaci-srs', srs);
   done.n++; put('shuaci-done', done); results.push({w, ok, gap});
 }
@@ -121,7 +143,7 @@ function noCaptions() {
 function broken() {
   dead.clear(); fails = 0; $('title').textContent = '复习';
   stage.innerHTML = '<p class="big">视频暂时放不出来</p><p class="say">检查网络后再试。进度没有丢。</p>';
-  bar([['回到复习首页', homePage], ['再试一次', openWord, 'main']]);
+  bar([['回到复习首页', () => { stage.scrollTop = 0; homePage(); }], ['再试一次', openWord, 'main']]);
 }
 window.onYouTubeIframeAPIReady = () => start();
 
@@ -132,28 +154,40 @@ function bar(list) {
 }
 const speedBtn = () => [rate + '×', b => { rate = rate === 1 ? .5 : 1; b.textContent = rate + '×'; if (last) last.r = rate; if (seg) seg.r = rate; if (ready && player.setPlaybackRate) player.setPlaybackRate(rate); }];
 
-// 开始页
-let queue = [], at = 0, word, clip, line, firstTry, results = [];
+// 选择页：组来自“词汇”页；没设过组就用现成的场景组。on 是这次要复习的词组
+let queue = [], at = 0, word, clip, line, firstTry, results = [], sets = [], on = null;
+const wait = d => Math.round((new Date(d + 'T12:00') - new Date(day() + 'T12:00')) / 864e5);
+const note = w => !srs[w.id] ? '还没复习过' : srs[w.id].due <= day() ? '今天复习' : wait(srs[w.id].due) === 1 ? '明天复习' : wait(srs[w.id].due) + ' 天后复习';
+function readSets() {
+  const v = get('shuaci-sets', []), mine = Array.isArray(v) && v.length, turn = list => list.map(g => ({title: g.title, words: g.words.map(id => WORDS.find(w => w.id === id)).filter(Boolean)})).filter(g => g.words.length);
+  sets = turn(mine ? v : GROUPS).map((g, k) => ({...g, title: mine ? `第 ${k + 1} 组 · ${g.title}` : g.title}));
+  on = new Set((sets[mine ? Math.min(get('shuaci-set', 0), sets.length - 1) : -1] || {words: due()}).words.map(w => w.id));
+}
+function frame(title, back) {
+  release(); hush(); $('video').hidden = true; document.body.classList.add('sel'); $('title').textContent = title;
+  $('home').hidden = !!back; $('backB').hidden = !back; $('backB').onclick = back;
+}
+function foot() { $('count').textContent = `已选 ${on.size} 个`; bar([[on.size ? `开始复习 ${on.size} 个` : '先选要复习的', begin, 'main']]); $('bar').firstChild.disabled = !on.size; }
+function begin() {
+  const list = WORDS.filter(w => on.has(w.id)); list.forEach(w => { if (!srs[w.id]) srs[w.id] = {step: 0, due: day()}; }); put('shuaci-srs', srs);
+  queue = shuffle(list); at = 0; results = []; dead.clear(); openWord();
+}
 function homePage() {
-  release(); hush(); $('video').hidden = true; $('title').textContent = '复习'; $('count').textContent = ''; bar([]);
-  const d = due(), all = Object.keys(srs).length, left = size ? Math.max(0, size - done.n) : d.length, seen = get('shuaci-seen', {});
-  const wait = WORDS.filter(w => !srs[w.id]), near = wait.map(w => ({w, n: clipsOf(w).filter(c => seen[c.id]).length})).sort((a, b) => b.n - a.n);
-  const next = Object.values(srs).map(s => s.due).filter(x => x > day()).sort()[0];
-  const n = Math.min(d.length, left || (size || d.length));
-  let h = '';
-  if (!all) h += `<p class="big">还没有要复习的词组</p><p class="say">一个词组看完 ${NEED} 段，就会自动进来。</p>`;
-  else if (!d.length) h += `<p class="big">今天的复习完成了</p><p class="say">${next ? '下一次：' + next.slice(5).replace('-', ' 月 ').replace(/\b0/g, '') + ' 日' : ''}</p>`;
-  else h += `<p class="big">今天有 ${d.length} 个词组要复习</p><p class="say">今天已完成 ${done.n} 个${left ? '' : '，到了你定的数量，想多练可以再来一组'}。</p>`;
-  h += `<p class="say" id="sz">每天复习几个</p><div class="seg" role="group" aria-labelledby="sz">${[5, 10, 15, 0].map(k => `<button data-n="${k}" aria-pressed="${k === size}">${k || '全部'}</button>`).join('')}</div>`;
-  if (wait.length) h += `<p class="say">还没进入复习</p><ul class="list">${near.slice(0, 5).map(x => `<li>${esc(x.w.text)}<span>看完 ${x.n}/${Math.min(NEED, clipsOf(x.w).length)} 段</span></li>`).join('')}</ul>`;
-  stage.innerHTML = h; stage.scrollTop = 0;
-  stage.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { size = +b.dataset.n; put('shuaci-size', size); homePage(); });
-  const acts = [];
-  if (wait.length) acts.push(['全部词组直接加入', () => { wait.forEach(w => srs[w.id] = {step: 0, due: day()}); put('shuaci-srs', srs); homePage(); }]);
-  if (d.length) acts.push([left ? `开始复习 ${n} 个` : `再来 ${n} 个`, () => { queue = shuffle(d.slice(0, n)); at = 0; results = []; dead.clear(); openWord(); }, 'main']);
-  bar(acts);
+  frame('复习'); const d = due(), y = stage.scrollTop;
+  const card = (k, title, words, sub, tag) => `<button class="grp" data-k="${k}" aria-pressed="${words.every(w => on.has(w.id))}"><div><b>${esc(title)}</b><i>${sub}</i></div><span>${tag}</span></button>`;
+  const tag = ws => { const n = ws.filter(w => on.has(w.id)).length, t = ws.filter(w => srs[w.id] && srs[w.id].due <= day()).length; return n && n < ws.length ? `选了 ${n} 个` : t ? `今天 ${t} 个` : ''; };
+  stage.innerHTML = (d.length ? '<div class="lb">到日子的</div>' + card('due', '今天该复习的', d, `一共 ${d.length} 个${done.n ? `，今天已完成 ${done.n} 个` : ''}`, '') : '')
+    + '<div class="lb">按组选，可以选几组</div>' + sets.map((g, k) => card(k, g.title, g.words, g.words.map(w => esc(w.text)).join('、'), tag(g.words))).join('') + '<button class="own" id="own">自己选</button>';
+  stage.scrollTop = y; foot(); $('own').onclick = ownPage;
+  stage.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const ws = b.dataset.k === 'due' ? d : sets[+b.dataset.k].words, full = ws.every(w => on.has(w.id)); ws.forEach(w => full ? on.delete(w.id) : on.add(w.id)); homePage(); });
+}
+function ownPage() {
+  frame('自己选', () => { stage.scrollTop = 0; homePage(); });
+  stage.innerHTML = [...due(), ...WORDS.filter(w => !due().includes(w))].map(w => `<button class="opt" role="checkbox" aria-checked="${on.has(w.id)}" data-id="${w.id}"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></em><u lang="en">${esc(w.text)}</u><span>${note(w)}</span></button>`).join(''); stage.scrollTop = 0; foot();
+  stage.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; on.has(id) ? on.delete(id) : on.add(id); b.setAttribute('aria-checked', on.has(id)); foot(); });
 }
 function openWord() {
+  document.body.classList.remove('sel'); $('home').hidden = false; $('backB').hidden = true;
   release(); if (at >= queue.length) return finish();
   word = queue[at]; const ok = clipsOf(word).filter(c => !dead.has(c.video_id) && c.lines.some(l => l.target));
   if (!ok.length) { queue.splice(at, 1); return openWord(); }
@@ -262,13 +296,13 @@ function finish() {
   hush(); $('video').hidden = true; $('title').textContent = '复习'; $('count').textContent = '';
   const good = results.filter(r => r.ok).length;
   stage.innerHTML = results.length ? `<p class="big">${results.length} 个词组，记住了 ${good} 个</p><ul class="list">${results.map(r => `<li>${esc(r.w.text)}<span>${r.ok ? '记住了，' + (r.gap === 1 ? '明天' : r.gap + ' 天后') + '再来' : '没记牢，明天再来'}</span></li>`).join('')}</ul>` : '<p class="big">这些片段暂时都播不了</p><p class="say">检查网络，过一会儿再试。</p>';
-  stage.scrollTop = 0; bar([['回到复习首页', homePage], ['继续刷词', () => location.href = './', 'main']]);
+  stage.scrollTop = 0; bar([['回到复习首页', () => { stage.scrollTop = 0; homePage(); }], ['继续刷词', () => location.href = './', 'main']]);
 }
 addEventListener('pagehide', release);
 (async () => {
-  try { const d = await (await fetch('clips.json', {cache: 'no-cache'})).json(); CLIPS = d.clips.filter(c => c.status === 'approved'); WORDS = d.words.filter(w => clipsOf(w).length); }
+  try { const d = await (await fetch('clips.json', {cache: 'no-cache'})).json(); GROUPS = d.groups || []; CLIPS = d.clips.filter(c => c.status === 'approved'); WORDS = d.words.filter(w => clipsOf(w).length); }
   catch (e) { stage.innerHTML = '<p class="say">片段没读到，刷新再试一次。</p>'; return; }
-  enroll(); homePage();
+  enroll(); readSets(); homePage();
 })();
 </script>
 </body>
