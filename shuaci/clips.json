@@ -272,7 +272,8 @@
      "zh": "直到我弄清楚是谁杀了我？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "figure-out-2",
@@ -291,7 +292,8 @@
      "zh": "我手里的全在这儿了。他们会查出我做了什么。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "figure-out-3",
@@ -317,7 +319,8 @@
      "zh": "你得想出办法反击。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "figure-out-4",
@@ -336,7 +339,8 @@
      "zh": "你得想清楚，你对他是不是一辈子的感情。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "end-up-1",
@@ -346,7 +350,7 @@
    "end": 46,
    "genre": "剧情",
    "title": "Sully",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 40.5,
@@ -355,7 +359,8 @@
      "zh": "我们的工作是查明飞机怎么会落到哈德逊河里。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "end-up-2",
@@ -365,7 +370,7 @@
    "end": 91,
    "genre": "犯罪",
    "title": "American Hustle",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 86,
@@ -374,7 +379,8 @@
      "zh": "……那你现在怎么会落到跟我坐在这屋里？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "end-up-3",
@@ -384,7 +390,7 @@
    "end": 13,
    "genre": "喜剧",
    "title": "Anger Management",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 7.4,
@@ -400,7 +406,8 @@
      "zh": "怎么最后又亲上了？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "end-up-4",
@@ -410,7 +417,7 @@
    "end": 151,
    "genre": "爱情",
    "title": "She's All That",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 144,
@@ -426,7 +433,8 @@
      "zh": "我最好的朋友。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "come-up-with-1",
@@ -436,7 +444,7 @@
    "end": 105.3,
    "genre": "喜剧",
    "title": "Roger Dodger",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 100,
@@ -459,7 +467,8 @@
      "zh": "你根本招架不住。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "come-up-with-2",
@@ -485,7 +494,8 @@
      "zh": "他们自己就想出了一个，比我能想到的任何东西都糟糕得多。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "come-up-with-3",
@@ -511,7 +521,8 @@
      "zh": "我要继续打下去。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "come-up-with-4",
@@ -537,7 +548,8 @@
      "zh": "先生们，我给咱们这个周末想了个小小的建造项目。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "come-up-with-5",
@@ -547,7 +559,7 @@
    "end": 248.3,
    "genre": "剧情",
    "title": "Downton Abbey",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 242,
@@ -563,7 +575,8 @@
      "zh": "嗯，我相信我们会想出个主意的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "turn-out-1",
@@ -573,7 +586,7 @@
    "end": 39.6,
    "genre": "悬疑",
    "title": "A Simple Favor",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 27,
@@ -589,7 +602,8 @@
      "zh": "结果他是我同父异母的哥哥。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "turn-out-2",
@@ -615,7 +629,8 @@
      "zh": "是啊，结果那是个谎话。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "turn-out-3",
@@ -634,7 +649,8 @@
      "zh": "原来我不小心拿了杰夫·皮博迪的钥匙，",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "turn-out-4",
@@ -644,7 +660,7 @@
    "end": 24.3,
    "genre": "喜剧",
    "title": "Jimmy Kimmel Live",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 18,
@@ -660,7 +676,8 @@
      "zh": "没人下毒。结果是一只坏掉的蛤蜊。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "turn-out-5",
@@ -679,7 +696,8 @@
      "zh": "什么急事？我来告诉你一个坏消息。原来我还得继续上学。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "show-up-1",
@@ -705,7 +723,8 @@
      "zh": "这样你每五年左右出现一次的时候，就不会觉得不方便了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "show-up-2",
@@ -715,7 +734,7 @@
    "end": 48.3,
    "genre": "历史",
    "title": "The King's Speech",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 42,
@@ -731,7 +750,8 @@
      "zh": "只要你早上准时到岗就行。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "show-up-3",
@@ -757,7 +777,8 @@
      "zh": "那场葬礼你必须到场。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "show-up-4",
@@ -783,7 +804,8 @@
      "zh": "我相信你儿子。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "show-up-5",
@@ -809,7 +831,8 @@
      "zh": "诀窍就是：人先到场，然后尽力去活。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-over-1",
@@ -835,7 +858,8 @@
      "zh": "你会走出来的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-over-2",
@@ -861,7 +885,8 @@
      "zh": "没事，他会缓过来的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-over-3",
@@ -894,7 +919,8 @@
      "zh": "我可一点都没接受，温妮。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-over-4",
@@ -920,7 +946,8 @@
      "zh": "他那样一直不停手，我到现在都不敢相信。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-over-5",
@@ -939,7 +966,8 @@
      "zh": "天哪，你真是经历了一场危机，你知道吗？你是怎么走出来的？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "mess-up-1",
@@ -965,7 +993,8 @@
      "zh": "你不会搞砸的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "mess-up-2",
@@ -991,7 +1020,8 @@
      "zh": "我搞砸了。我需要有人来接我。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "mess-up-3",
@@ -1017,7 +1047,8 @@
      "zh": "我好像几乎每次都搞砸。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "mess-up-4",
@@ -1043,7 +1074,8 @@
      "zh": "我明白，宝贝。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "mess-up-5",
@@ -1069,7 +1101,8 @@
      "zh": "对不起，但是我，我搞砸了，行吗？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "run-into-1",
@@ -1102,7 +1135,8 @@
      "zh": "你怎么找到我的？",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "run-into-3",
@@ -1121,7 +1155,8 @@
      "zh": "我真觉得我遇见波莉是有原因的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "run-into-4",
@@ -1147,7 +1182,8 @@
      "zh": "因为罗斯先生是我遇到过的律师里，唯一真正在乎我儿子的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "run-into-5",
@@ -1180,7 +1216,8 @@
      "zh": "我碰见了一个前女友。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "put-up-with-1",
@@ -1199,7 +1236,8 @@
      "zh": "你怎么受得了这家伙？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "put-up-with-2",
@@ -1225,7 +1263,8 @@
      "zh": "如果我是神，就不用忍受这些没用又烦人的家伙了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "put-up-with-3",
@@ -1251,7 +1290,8 @@
      "zh": "你怎么受得了他？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "put-up-with-4",
@@ -1270,7 +1310,8 @@
      "zh": "我没必要忍受这个。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "put-up-with-5",
@@ -1289,7 +1330,8 @@
      "zh": "在这期间，我们得忍他漫长的六个星期。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-rid-of-1",
@@ -1315,7 +1357,8 @@
      "zh": "你干嘛急着把我打发走？你有安排？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-rid-of-2",
@@ -1341,7 +1384,8 @@
      "zh": "我本来有一套最喜欢的，但弄坏了，只好扔掉。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-rid-of-3",
@@ -1351,7 +1395,7 @@
    "end": 14.3,
    "genre": "爱情",
    "title": "Friends with Benefits",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 9.0,
@@ -1367,7 +1411,8 @@
      "zh": "他们可以少用一个飞行员，拿他的工资提供热午餐。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-rid-of-4",
@@ -1377,7 +1422,7 @@
    "end": 32.3,
    "genre": "律政",
    "title": "The Devil's Advocate",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 29.0,
@@ -1386,7 +1431,8 @@
      "zh": "既然你在弄，就顺便把四号和六号去掉吧。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-rid-of-5",
@@ -1405,7 +1451,8 @@
      "zh": "听着，我们不喂海鸥，因为喂了就赶不走了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "go-through-1",
@@ -1424,7 +1471,8 @@
      "zh": "我不要再经历一次这种事了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "go-through-2",
@@ -1450,7 +1498,8 @@
      "zh": "我不会让这些家庭经历我经历过的事。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "go-through-3",
@@ -1460,7 +1509,7 @@
    "end": 43.3,
    "genre": "剧情",
    "title": "Fleishman Is in Trouble",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 41.0,
@@ -1476,7 +1525,8 @@
      "zh": "哦，谢谢。没事的。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "go-through-4",
@@ -1486,7 +1536,7 @@
    "end": 76.3,
    "genre": "恐怖",
    "title": "Midsommar",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 70.0,
@@ -1502,7 +1552,8 @@
      "zh": "我在经历什么？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "go-through-5",
@@ -1528,7 +1579,8 @@
      "zh": "哈珀女士，我们理解你正在经历的事。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "make-up-your-mind-1",
@@ -1561,7 +1613,8 @@
      "zh": "等一下。我已经拿定主意了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "make-up-your-mind-2",
@@ -1587,7 +1640,8 @@
      "zh": "不，我不回答你的问题，因为你们早就有结论了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "make-up-your-mind-3",
@@ -1606,7 +1660,8 @@
      "zh": "我早就认定，你是我唯一想要的女人，斯嘉丽。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "make-up-your-mind-4",
@@ -1632,7 +1687,8 @@
      "zh": "我还没拿定主意。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "make-up-your-mind-5",
@@ -1658,7 +1714,8 @@
      "zh": "我还说不好。我还没拿定主意。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-away-with-1",
@@ -1684,7 +1741,8 @@
      "zh": "你知道他不会让你得逞的，对吧，霍格？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-away-with-2",
@@ -1710,7 +1768,8 @@
      "zh": "你逃不掉的。哦，我偏能。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-away-with-3",
@@ -1720,7 +1779,7 @@
    "end": 80.3,
    "genre": "恐怖",
    "title": "Scream",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 78.0,
@@ -1729,7 +1788,8 @@
      "zh": "你们绝对逃不掉的。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-away-with-4",
@@ -1755,7 +1815,8 @@
      "zh": "我要怎么做才能逃脱？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "get-away-with-5",
@@ -1774,7 +1835,8 @@
      "zh": "你炒了我“吃豆人”，还想没事？没门。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "work-out-1",
@@ -1800,7 +1862,8 @@
      "zh": "她有权开始新的生活。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "work-out-2",
@@ -1826,7 +1889,8 @@
      "zh": "不过对我来说效果不太好，你懂吧？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "work-out-3",
@@ -1859,7 +1923,8 @@
      "zh": "那你的父母在哪儿？",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "work-out-4",
@@ -1885,7 +1950,8 @@
      "zh": "我可不让一个陌生人开车送他。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "work-out-5",
@@ -1895,7 +1961,7 @@
    "end": 215.3,
    "genre": "剧情",
    "title": "Crossroads",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 207.0,
@@ -1918,7 +1984,8 @@
      "zh": "别担心。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "let-down-1",
@@ -1944,7 +2011,8 @@
      "zh": "呃，先生，我得告诉您，我差一点就让您失望了。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "let-down-2",
@@ -1977,33 +2045,35 @@
      "zh": "我会到的。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "let-down-3",
    "word": "let-down",
    "video_id": "Ugg6NDxwGF4",
-   "start": 119.7,
-   "end": 126.3,
+   "start": 120.2,
+   "end": 126.8,
    "genre": "剧情",
    "title": "Rocky Balboa",
    "status": "approved",
    "lines": [
     {
-     "start": 120.0,
-     "end": 124.0,
+     "start": 120.5,
+     "end": 124.5,
      "en": "Now you're all I have",
      "zh": "现在我只剩下你了，",
      "target": false
     },
     {
-     "start": 124.0,
-     "end": 126.0,
+     "start": 124.5,
+     "end": 126.5,
      "en": "and you never {let me down}.",
      "zh": "而你从来没让我失望过。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "let-down-4",
@@ -2029,7 +2099,8 @@
      "zh": "别让我失望。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "count-on-1",
@@ -2055,7 +2126,8 @@
      "zh": "包在我身上。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "count-on-2",
@@ -2088,7 +2160,8 @@
      "zh": "我们向你保证。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "count-on-3",
@@ -2098,7 +2171,7 @@
    "end": 141.5,
    "genre": "犯罪",
    "title": "Drop Dead Sexy",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 137.9,
@@ -2107,7 +2180,8 @@
      "zh": "埃迪，我得知道我能不能靠得住你。我没事。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "count-on-4",
@@ -2126,7 +2200,8 @@
      "zh": "我需要知道，我能指望你来执行法律。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "count-on-5",
@@ -2152,33 +2227,35 @@
      "zh": "所以别让我失望，我也不会让你们失望。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "look-forward-to-1",
    "word": "look-forward-to",
    "video_id": "qV8m4Cg8YTQ",
-   "start": 38.7,
-   "end": 44.3,
+   "start": 39.7,
+   "end": 45.3,
    "genre": "喜剧",
    "title": "30 Rock",
    "status": "approved",
    "lines": [
     {
-     "start": 39.0,
-     "end": 41.0,
+     "start": 40.0,
+     "end": 42.0,
      "en": "Who did my Sudoku puzzle?",
      "zh": "谁做了我的数独？",
      "target": false
     },
     {
-     "start": 41.0,
-     "end": 44.0,
+     "start": 42.0,
+     "end": 45.0,
      "en": "I have been {looking forward to} this puzzle all morning.",
      "zh": "我一上午都盼着做这道题。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "look-forward-to-2",
@@ -2204,59 +2281,62 @@
      "zh": "我真替他们难过。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "look-forward-to-3",
    "word": "look-forward-to",
    "video_id": "sSY3YUrdSJI",
-   "start": 230.5,
-   "end": 236.1,
+   "start": 232.0,
+   "end": 237.6,
    "genre": "剧情",
    "title": "Terms of Endearment",
    "status": "approved",
    "lines": [
     {
-     "start": 230.8,
-     "end": 232.8,
+     "start": 232.3,
+     "end": 234.3,
      "en": "I've heard so much about you.",
      "zh": "我常听人说起你。",
      "target": false
     },
     {
-     "start": 232.8,
-     "end": 235.8,
+     "start": 234.3,
+     "end": 237.3,
      "en": "Yes, well, your mother's really been {looking forward to} this, too.",
      "zh": "是啊，你妈妈也一直很期待这次见面。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "look-forward-to-4",
    "word": "look-forward-to",
    "video_id": "1nQvC58Hndo",
-   "start": 107.7,
-   "end": 113.3,
+   "start": 108.7,
+   "end": 114.3,
    "genre": "爱情",
    "title": "Love Again",
    "status": "approved",
    "lines": [
     {
-     "start": 108.0,
-     "end": 110.0,
+     "start": 109.0,
+     "end": 111.0,
      "en": "But if I tell her, she'll never speak to me again.",
      "zh": "可如果我告诉她，她就再也不会理我了。",
      "target": false
     },
     {
-     "start": 112.0,
-     "end": 113.0,
+     "start": 113.0,
+     "end": 114.0,
      "en": "I was {looking forward to} this.",
      "zh": "我一直很期待今天。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "look-forward-to-5",
@@ -2282,7 +2362,8 @@
      "zh": "克里斯盼这个盼了一整个星期了，是吧？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "give-up-on-1",
@@ -2308,7 +2389,8 @@
      "zh": "我不明白。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "give-up-on-2",
@@ -2334,26 +2416,28 @@
      "zh": "但你别给我放弃，布罗克。继续走。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "give-up-on-3",
    "word": "give-up-on",
    "video_id": "RK8xHq6dfAo",
-   "start": 158.6,
-   "end": 163.2,
+   "start": 159.6,
+   "end": 164.2,
    "genre": "传记",
    "title": "Hidden Figures",
    "status": "approved",
    "lines": [
     {
-     "start": 158.9,
-     "end": 162.9,
+     "start": 159.9,
+     "end": 163.9,
      "en": "It's good to know NASA hasn't {given up on} good old-fashioned brain power.",
      "zh": "很高兴知道 NASA 还没放弃老派的人脑运算。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "give-up-on-4",
@@ -2379,40 +2463,42 @@
      "zh": "你得帮我们。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "give-up-on-5",
    "word": "give-up-on",
    "video_id": "Wm3wh_C8uvc",
-   "start": 96.7,
-   "end": 105.3,
+   "start": 97.2,
+   "end": 105.8,
    "genre": "剧情",
    "title": "Youth in Oregon",
    "status": "approved",
    "lines": [
     {
-     "start": 97.0,
-     "end": 98.0,
+     "start": 97.5,
+     "end": 98.5,
      "en": "Why are you here?",
      "zh": "你怎么在这儿？",
      "target": false
     },
     {
-     "start": 98.0,
-     "end": 100.0,
+     "start": 98.5,
+     "end": 100.5,
      "en": "This is where I'm supposed to be.",
      "zh": "这就是我该在的地方。",
      "target": false
     },
     {
-     "start": 102.0,
-     "end": 105.0,
+     "start": 102.5,
+     "end": 105.5,
      "en": "You all {gave up on} me a long time ago.",
      "zh": "你们很久以前就都放弃我了。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "take-a-toll-on-1",
@@ -2438,73 +2524,76 @@
      "zh": "而且已经伤到了他的身心健康。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "take-a-toll-on-2",
    "word": "take-a-toll-on",
    "video_id": "KMT4pVK-uFo",
-   "start": 17.7,
-   "end": 25.3,
+   "start": 18.2,
+   "end": 25.8,
    "genre": "喜剧",
    "title": "Uncoupled",
    "status": "approved",
    "lines": [
     {
-     "start": 18.0,
-     "end": 20.0,
+     "start": 18.5,
+     "end": 20.5,
      "en": "Do you have any idea what it's like to be single again",
      "zh": "你知道重新变回单身是什么滋味吗，",
      "target": false
     },
     {
-     "start": 20.0,
-     "end": 22.0,
+     "start": 20.5,
+     "end": 22.5,
      "en": "for a gay man at my age?",
      "zh": "对我这个年纪的男同志来说？",
      "target": false
     },
     {
-     "start": 22.0,
-     "end": 25.0,
+     "start": 22.5,
+     "end": 25.5,
      "en": "I can see it's really {taking its toll}.",
      "zh": "我看得出来，这真的让你很受折磨。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "take-a-toll-on-3",
    "word": "take-a-toll-on",
    "video_id": "vqPT1IbJrX8",
-   "start": 42.7,
-   "end": 51.3,
+   "start": 44.7,
+   "end": 53.3,
    "genre": "动画",
    "title": "Rise of the Guardians",
    "status": "approved",
    "lines": [
     {
-     "start": 43.0,
-     "end": 45.0,
+     "start": 45.0,
+     "end": 47.0,
      "en": "Wait, but where's Bunny?",
      "zh": "等等，邦尼在哪儿？",
      "target": false
     },
     {
-     "start": 45.0,
-     "end": 48.0,
+     "start": 47.0,
+     "end": 50.0,
      "en": "Losing Easter {took its toll on} all of us.",
      "zh": "失去复活节，对我们所有人都是打击。",
      "target": true
     },
     {
-     "start": 49.0,
-     "end": 51.0,
+     "start": 51.0,
+     "end": 53.0,
      "en": "Bunny, most of all.",
      "zh": "邦尼受的打击最大。",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "take-a-toll-on-4",
@@ -2530,7 +2619,8 @@
      "zh": "我知道做单亲妈妈把你累坏了，",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "find-out-1",
@@ -2540,7 +2630,7 @@
    "end": 58.3,
    "genre": "恐怖",
    "title": "Fright Night",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 53.0,
@@ -2556,7 +2646,8 @@
      "zh": "在我发现你是个骗子之前。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "find-out-2",
@@ -2582,7 +2673,8 @@
      "zh": "哦，还有什么比这更糟？",
      "target": false
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "find-out-3",
@@ -2592,7 +2684,7 @@
    "end": 22.3,
    "genre": "动画",
    "title": "Tinker Bell: NeverBeast",
-   "status": "approved",
+   "status": "rejected",
    "lines": [
     {
      "start": 16.0,
@@ -2615,7 +2707,8 @@
      "zh": "不过你一弄清楚就告诉我。",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "find-out-4",
@@ -2641,7 +2734,8 @@
      "zh": "我们等消息的时候，你想进屋去吗？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   },
   {
    "id": "find-out-5",
@@ -2667,7 +2761,8 @@
      "zh": "你要多久才能弄清楚？",
      "target": true
     }
-   ]
+   ],
+   "reviewed": true
   }
  ],
  "glossary": {
