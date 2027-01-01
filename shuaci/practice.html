@@ -80,7 +80,7 @@ function grade(w, ok) {
 }
 
 // 播放器：只播 seg 这一小段，播完停住再回调
-let player, ready = false, seg = null, last = null, loaded = '', jump = 0, rate = 1, stuck = 0, dead = new Set();
+let player, ready = false, seg = null, last = null, loaded = '', jump = 0, rate = 1, stuck = 0, dead = new Set(), fails = 0;
 const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api';
 function play(a, b, then, r = rate) {
   seg = last = {a, b, then, r}; if (!ready) return;
@@ -102,13 +102,22 @@ function start() {
       onReady: () => { ready = true; loaded = clip.video_id; if (seg) play(seg.a, seg.b, seg.then, seg.r); },
       onStateChange: e => {
         if (e.data !== 1) return;
-        player.setPlaybackRate((seg || last || {r: 1}).r); try { player.unloadModule('captions'); } catch (x) {}
+        player.setPlaybackRate((seg || last || {r: 1}).r); noCaptions(); setTimeout(noCaptions, 300); setTimeout(() => { if (player.getPlayerState() === 1) fails = 0; }, 800);
         if ($('msg') && $('msg').textContent.startsWith('点一下视频')) say('');
         if (!seg && last) { seg = {...last, then: null}; if (player.getCurrentTime() > last.b - .2) { jump = Date.now(); player.seekTo(last.a, true); } }
       },
-      onError: () => { dead.add(clip.video_id); hush(); loaded = ''; openWord(); }
+      onApiChange: noCaptions,
+      onError: () => { dead.add(clip.video_id); hush(); loaded = ''; ++fails >= 3 ? broken() : openWord(); }
     }
   });
+}
+// YouTube 自带字幕会露答案：它一加载就关掉
+function noCaptions() { try { player.setOption('captions', 'track', {}); } catch (x) {} try { player.unloadModule('captions'); } catch (x) {} }
+// 连着 3 段放不出来，多半是网络或 YouTube 的问题：停下来，不再往后跳
+function broken() {
+  dead.clear(); fails = 0; $('title').textContent = '复习';
+  stage.innerHTML = '<p class="big">视频暂时放不出来</p><p class="say">检查网络后再试。进度没有丢。</p>';
+  bar([['回到复习首页', homePage], ['再试一次', openWord, 'main']]);
 }
 window.onYouTubeIframeAPIReady = () => start();
 
