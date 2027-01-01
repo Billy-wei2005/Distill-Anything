@@ -67,12 +67,47 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #paramP code{display:block;overflow-wrap:anywhere;color:#fff;font-size:12px;line-height:1.5}
 .adj{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .adj button{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
+/* 本组 / 全部 */
+.top:has(#scope){gap:8px}
+#scope{width:48px;flex:none;padding:0;flex-direction:column;gap:1px;justify-content:center;font-size:11px;line-height:1.1;white-space:nowrap}
+#scope svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#scope[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+#wordBtn{padding:0 13px;gap:8px;white-space:nowrap}
+/* 词汇页 */
+#vocab{max-width:480px;height:100dvh;min-height:480px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#vocab .top{flex:none;align-items:center;gap:14px;justify-content:flex-start}
+#vocab h1{margin:0;font-size:17px;flex:1}
+#vTop{width:48px;padding:0;justify-content:center}
+#vTop svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vCount{color:var(--soft);font-size:14px}
+#vBody{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 12px}
+.lb{font-size:14px;color:var(--soft);margin:14px 0 8px}.lb:first-child{margin-top:4px}
+.grp{border:1.5px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;display:flex;align-items:center;padding-right:10px}
+.grp.on{border-color:var(--cyan)}.grp.on b{color:var(--cyan)}
+.grp>.pick{flex:1;min-width:0;padding:12px 6px 12px 14px;border:0;background:none;text-align:left;border-radius:12px}
+.grp b{font-size:16px}.grp i{display:block;font-style:normal;margin-top:5px;font-size:14px;line-height:1.5;color:var(--soft)}
+.ud{flex:none;display:flex;flex-direction:column}
+.ud button{width:44px;height:36px;border:0;background:none;color:var(--soft);display:flex;align-items:center;justify-content:center}
+.ud button:disabled{opacity:.25}.ud svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.off1{flex:none;height:44px;padding:0 6px;border:0;background:none;font-size:14px;color:var(--soft)}
+.add{flex:none;height:44px;margin-left:6px;padding:0 15px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:14px;font-weight:700}
+.own{width:100%;height:50px;border:1.5px dashed var(--line);border-radius:14px;background:none;font-size:15px;font-weight:700}
+.opt{width:100%;min-height:50px;display:flex;align-items:center;gap:12px;padding:0;border:0;border-bottom:1px solid #1F2735;background:none;font-size:16px;text-align:left}
+.opt em{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center}
+.opt svg{width:16px;height:16px;fill:none;stroke:#06232A;stroke-width:3;visibility:hidden}
+.opt[aria-checked=true]{color:var(--cyan)}.opt[aria-checked=true] em{background:var(--cyan);border-color:var(--cyan)}.opt[aria-checked=true] svg{visibility:visible}
+.opt span{margin-left:auto;font-size:14px;color:var(--soft);text-align:right}.opt u{text-decoration:none;flex:none}
+.opt:disabled{color:#8D99AB;cursor:default}.opt:disabled em{opacity:.4}
+.vf{flex:none;padding:10px 16px 14px;border-top:1px solid #2B3444}
+#vOk{width:100%;height:50px;border:1.5px solid var(--cyan);border-radius:25px;background:var(--cyan);color:#06232A;font-size:16px;font-weight:700}
+#vOk:disabled{background:var(--panel);border-color:var(--line);color:#9AA6B8;cursor:default}
 </style>
 </head>
 <body>
 <div id="app">
   <div class="top">
     <button class="cap" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="cap" id="scope" aria-pressed="false"></button>
     <button class="cap" id="wordBtn" aria-label="切换词组"><span id="word" lang="en"></span><span id="count"></span></button>
   </div>
   <div class="video"><div id="player"></div></div>
@@ -108,14 +143,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     </div>
   </div>
 </div>
+<div id="vocab" hidden>
+  <div class="top"><button class="cap" id="vTop"></button><h1 id="vTitle"></h1><span id="vCount" role="status"></span></div>
+  <div id="vBody"></div>
+  <div class="vf"><button id="vOk"></button></div>
+</div>
 <script>
 // 片段库在 clips.json：加词、加片段只改那个文件
 let CLIPS = [], WORDS = [], GLOSS = {};
 
 const $ = id => document.getElementById(id);
-const words = () => WORDS.filter(x => CLIPS.some(c => c.word === x.id));
+// 分组：sets 是用户排好的组，cur1 是正在播的那一组，all 为真就把所有组接着放。没设过组时播放全部词组
+const store = (k, d) => { try { return JSON.parse(localStorage.getItem('shuaci-' + k)) ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem('shuaci-' + k, JSON.stringify(v)); } catch (e) {} };
+let GROUPS = [], sets = store('sets', []), cur1 = store('set', 0), all = store('all', false);
+const has = id => CLIPS.some(c => c.word === id), W1 = id => WORDS.find(x => x.id === id);
+const words = () => (sets.length ? (all ? sets.flatMap(g => g.words) : sets[cur1].words).map(W1).filter(Boolean) : WORDS).filter(x => has(x.id));
 const word = () => words()[w];
-let w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
+let hintAt = 0, w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
 const SPEEDS = [1, 0.5]; let speed = 0, showZh = true;
 const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
 const dead = new Set();
@@ -145,7 +190,7 @@ function lineHTML(en) {
 }
 function draw() {
   const c = cur(), L = list();
-  $('word').textContent = word().text; remember();
+  $('word').textContent = word().text; remember(); follow();
   if (!c) { $('count').textContent = ''; $('bars').innerHTML = ''; $('src').textContent = ''; $('lines').textContent = '这些片段暂时都播不了，换个词试试。'; $('json').textContent = ''; return; }
   $('count').textContent = (i + 1) + '/' + L.length;
   $('bars').innerHTML = L.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join('');
@@ -159,6 +204,22 @@ function draw() {
 function fit() { const t = $('lines').parentNode; for (const k of [1, .93, .86, .8, .74]) { t.style.setProperty('--k', k); if (t.scrollHeight <= t.clientHeight) break; } }
 addEventListener('resize', fit);
 function param() { const c = cur(); $('json').textContent = JSON.stringify({id: c.id, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
+// 播到哪一组就记住哪一组；换组时底部小字提示几秒
+function follow() {
+  keep('last', word().id); scope(); if (!sets.length) return;
+  const k = sets.findIndex(g => g.words.includes(word().id)); if (k < 0 || k === cur1) return;
+  cur1 = k; keep('set', k); setHint();
+}
+function setHint() { clearTimeout(hintAt); $('hint').textContent = `第 ${cur1 + 1} 组，共 ${sets.length} 组`; hintAt = setTimeout(hint, 4000); }
+function scope() {
+  const on = !sets.length || all;
+  $('scope').innerHTML = on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 012-2h10"/></svg>全部' : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>本组';
+  $('scope').setAttribute('aria-pressed', on); $('scope').setAttribute('aria-label', on ? '播放范围：全部' : '播放范围：本组');
+}
+$('scope').onclick = () => {
+  if (!sets.length) { vocab(); return; }
+  const id = word().id; all = !all; keep('all', all); w = Math.max(0, words().findIndex(x => x.id === id)); scope(); setHint();
+};
 function load() {
   draw(); const c = cur(); if (!c || !ready) return;
   jumping = Date.now();
@@ -200,7 +261,7 @@ $('wordBtn').onclick = () => switchWord(1);
 function menu(open) { $('menu').hidden = !open; $('swipe').hidden = open; $('menuBtn').setAttribute('aria-expanded', open); if (open) { soundOn(); halt(); turn(0); $('wheelHint').textContent = HINT; } else fit(); }
 $('menuBtn').onclick = () => menu($('menu').hidden);
 // 滚轮：上下拨动，松手带惯性并停在最近一项，首尾循环，每过一项响一声
-const ITEMS = [['词汇', () => menu(false)], ['短故事'], ['复习', () => location.href = 'practice.html'], ['跟读'], ['我的']];
+const ITEMS = [['当前', () => menu(false)], ['词汇', () => { menu(false); vocab(); }], ['短故事'], ['复习', () => location.href = 'practice.html'], ['跟读'], ['我的']];
 const ROW = 48, STEP = 24 * Math.PI / 180, RAD = ROW / STEP, GLIDE = 240, HINT = '上下滚动，点中间一项进入';
 let pos = 0, goal = 0, spin = 0, last = 0, lastTick = 0, grab = null, audio = null, tickBuf = null;
 const item = n => ITEMS[((n % ITEMS.length) + ITEMS.length) % ITEMS.length];
@@ -229,7 +290,7 @@ function turn(v) {
     b.style.visibility = on ? '' : 'hidden'; if (!on) return;
     b.textContent = item(n)[0]; b.style.transform = `translateY(${RAD * Math.sin(t)}px) scaleY(${Math.cos(t)})`; b.style.opacity = Math.cos(t) ** 1.2;
   }));
-  if (c !== was || !$('wheelT').textContent) { const m = item(c); $('wheelT').textContent = m === ITEMS[0] ? '当前' : m[1] ? '进入' : '策划中'; $('wheel').setAttribute('aria-valuetext', m[0] + (m[1] ? '' : '，策划中')); $('wheelHint').textContent = HINT; }
+  if (c !== was || !$('wheelT').textContent) { const m = item(c); $('wheelT').textContent = m === ITEMS[0] ? words().length + ' 个词组' : m[1] ? '进入' : '策划中'; $('wheel').setAttribute('aria-valuetext', m[0] + (m[1] ? '' : '，策划中')); $('wheelHint').textContent = HINT; }
 }
 function glide(to) { goal = to; last = performance.now(); if (!spin) spin = requestAnimationFrame(roll); }
 function roll(now) {
@@ -268,7 +329,6 @@ wheel.addEventListener('keydown', e => {
   if (n) { e.preventDefault(); e.stopPropagation(); soundOn(); glide((spin ? goal : Math.round(pos)) + n); }
   else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
 });
-turn(0);
 $('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
 $('zhBtn').onclick = () => { showZh = !showZh; $('zhBtn').setAttribute('aria-pressed', showZh); $('zhT').textContent = showZh ? '中文' : '已隐藏'; $('lines').classList.toggle('hide-zh', !showZh); };
 $('speedBtn').onclick = () => { speed = (speed + 1) % SPEEDS.length; $('speedT').textContent = SPEEDS[speed] + '×'; setRate(); };
@@ -296,6 +356,52 @@ $('listP').onclick = e => {
   i = k; $('listT').click(); if (!$('menu').hidden) menu(false); load();
 };
 
+// 词汇页：上面排好要播的组，下面加新的组；点确认才生效
+const SIZE = 5, BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>', BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+let plan = null, from = 0;
+const names = ids => ids.filter(has).map(id => esc(W1(id).text)).join('、'), brief = m => m.replace(/（[^）]*）/g, '').split('；')[0];
+const used = () => new Set(plan.flatMap(g => g.words)), free = () => { const u = used(); return WORDS.filter(x => has(x.id) && !u.has(x.id)); };
+function vocab() {
+  if (!plan) { plan = sets.map(g => ({...g})); from = Math.min(cur1, Math.max(0, plan.length - 1)); }
+  if (ready && player.pauseVideo) player.pauseVideo();
+  $('app').hidden = true; $('vocab').hidden = false; drawSets();
+}
+function leave() { $('vocab').hidden = true; $('app').hidden = false; fit(); }
+function vHead(icon, label, f, title) { $('vTop').innerHTML = icon; $('vTop').setAttribute('aria-label', label); $('vTop').onclick = f; $('vTitle').textContent = title; }
+function vFoot(text, f) { $('vOk').textContent = text; $('vOk').disabled = !f; $('vOk').onclick = f; }
+function drawSets() {
+  const body = $('vBody'), y = body.scrollTop, u = used(), more = GROUPS.filter(g => g.words.some(has) && !g.words.some(id => u.has(id))), left = free().length;
+  vHead(BURGER, '菜单', () => { leave(); menu(true); }, '词汇'); $('vCount').textContent = plan.length ? `已设 ${plan.length} 组` : '还没分组';
+  body.innerHTML = (plan.length ? '<div class="lb">播放顺序</div>' : '') + plan.map((g, k) => `<div class="grp ${k === from ? 'on' : ''}"><button class="pick" data-from="${k}" aria-pressed="${k === from}"><b>第 ${k + 1} 组 · ${esc(g.title)}</b><i>${names(g.words)}</i></button><button class="off1" data-del="${k}" aria-label="移除第 ${k + 1} 组">移除</button><div class="ud"><button data-up="${k}" aria-label="第 ${k + 1} 组往前排" ${k ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button data-down="${k}" aria-label="第 ${k + 1} 组往后排" ${k < plan.length - 1 ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>`).join('')
+    + (left ? '<div class="lb">再加一组</div>' : '') + more.map(g => `<div class="grp"><div class="pick"><b>${esc(g.title)}</b><i>${names(g.words)}</i></div><button class="add" data-add="${g.id}" aria-label="加入${esc(g.title)}">加入</button></div>`).join('')
+    + (left ? `<button class="own" id="own">自己选 ${Math.min(SIZE, left)} 个</button>` : '');
+  body.scrollTop = y;
+  vFoot(plan.length ? `确认，从第 ${from + 1} 组开始` : `不分组，播放全部 ${WORDS.filter(x => has(x.id)).length} 个`, confirmSets);
+}
+function swap(a, b) { [plan[a], plan[b]] = [plan[b], plan[a]]; if (from === a) from = b; else if (from === b) from = a; }
+$('vBody').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.id === 'own') return choose();
+  if (d.from) from = +d.from; else if (d.up) swap(+d.up, d.up - 1); else if (d.down) swap(+d.down, +d.down + 1);
+  else if (d.del) { const k = +d.del; plan.splice(k, 1); if (from > k || from >= plan.length) from = Math.max(0, from - 1); }
+  else if (d.add) { const g = GROUPS.find(x => x.id === d.add); plan.push({title: g.title, words: [...g.words]}); } else return;
+  drawSets();
+};
+// 自己选：剩下不到 5 个时，选完剩下的就行
+function choose() {
+  const on = new Set(), ok = free().map(x => x.id), need = Math.min(SIZE, ok.length), taken = plan.flatMap((g, k) => g.words.filter(has).map(id => [id, k + 1])), srs = store('srs', {});
+  const back = () => { $('vBody').scrollTop = 0; drawSets(); };
+  vHead(BACK, '回到词汇', back, `自己选 ${need} 个`);
+  $('vBody').innerHTML = [...ok.map(id => `<button class="opt" role="checkbox" aria-checked="false" data-id="${id}"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></em><u lang="en">${esc(W1(id).text)}</u><span>${esc(brief(W1(id).meaning))}${srs[id] ? ' · 复习中' : ''}</span></button>`), ...taken.map(([id, k]) => `<button class="opt" disabled><em></em><u lang="en">${esc(W1(id).text)}</u><span>已在第 ${k} 组</span></button>`)].join(''); $('vBody').scrollTop = 0;
+  const paint = () => { $('vCount').textContent = `${on.size} / ${need}`; on.size === need ? vFoot('加入这一组', () => { plan.push({title: '自选', words: ok.filter(id => on.has(id))}); back(); }) : vFoot(`还差 ${need - on.size} 个`, null); };
+  $('vBody').querySelectorAll('[data-id]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; if (on.has(id)) on.delete(id); else if (on.size < need) on.add(id); else return; b.setAttribute('aria-checked', on.has(id)); paint(); });
+  paint();
+}
+function confirmSets() {
+  sets = plan; cur1 = from; plan = null; keep('sets', sets); keep('set', cur1);
+  w = all && sets.length ? Math.max(0, words().findIndex(x => sets[cur1].words.includes(x.id))) : 0; i = 0; leave(); load(); sets.length ? setHint() : hint();
+}
+
 let p0 = null, wheelAt = 0; const z = $('swipe');
 z.addEventListener('pointerdown', e => p0 = [e.clientX, e.clientY]);
 addEventListener('pointerup', e => {
@@ -307,6 +413,7 @@ addEventListener('pointercancel', () => p0 = null);
 // 触控板左右滑：累计横向位移，触发一次后等手势停下再接受下一次
 let sideSum = 0, sideAt = 0, sideLock = false;
 addEventListener('wheel', e => {
+  if (!$('vocab').hidden) return;
   if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
   e.preventDefault();
   const now = Date.now();
@@ -316,16 +423,20 @@ addEventListener('wheel', e => {
 }, {passive: false});
 z.addEventListener('wheel', e => {
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; if (Math.abs(e.deltaY) < 25 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); e.deltaY > 0 ? next() : prev(); }, {passive: true});
-addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); if (e.key === 'ArrowDown') next(); if (e.key === 'ArrowUp') prev(); if (e.key === 'ArrowRight') switchWord(1); if (e.key === 'ArrowLeft') switchWord(-1); });
+addEventListener('keydown', e => { if (!$('vocab').hidden) return; if (e.key === 'Escape') menu(false); if (e.key === 'ArrowDown') next(); if (e.key === 'ArrowUp') prev(); if (e.key === 'ArrowRight') switchWord(1); if (e.key === 'ArrowLeft') switchWord(-1); });
 (async () => {
   try {
     const d = await (await fetch('clips.json', {cache: 'no-cache'})).json();
-    WORDS = d.words; GLOSS = d.glossary;
+    WORDS = d.words; GLOSS = d.glossary; GROUPS = d.groups || [];
     CLIPS = d.clips.filter(c => c.status === 'approved').map(c => ({...c, start0: c.start, end0: c.end, ...trims[c.id]}));
   } catch (e) { $('lines').textContent = location.protocol === 'file:' ? '要放到网址上才能打开，双击文件不行。' : '片段没读到，刷新再试一次。'; return; }
-  const want = (new URLSearchParams(location.search).get('w') || '').trim().toLowerCase().replace(/\s+/g, '-');
+  sets = (Array.isArray(sets) ? sets : []).filter(g => g && Array.isArray(g.words) && g.words.some(has)); if (!sets[cur1]) cur1 = 0;
+  // 网址里带的词优先，其次接着上次的词；词在别的组里就切到那一组
+  const asked = (new URLSearchParams(location.search).get('w') || '').trim().toLowerCase().replace(/\s+/g, '-');
+  const want = [asked, store('last', '')].find(x => x && has(x) && (!sets.length || sets.some(g => g.words.includes(x))));
+  if (want && sets.length) cur1 = sets.findIndex(g => g.words.includes(want));
   w = Math.max(0, words().findIndex(x => x.id === want));
-  draw();
+  turn(0); draw();
   const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
 })();
 </script>
