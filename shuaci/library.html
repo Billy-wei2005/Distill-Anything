@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>失语城：图书馆</title>
+<style>
+:root{--bg:#0B0E14;--panel:#141923;--line:#66748A;--soft:#B6C0CF;--cyan:#22D3EE;--gold:#FFD166;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#app{max-width:480px;height:100dvh;min-height:520px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.cap{height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);padding:0 15px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.cap svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#back{width:48px;padding:0}
+h1{margin:0;font-size:17px;flex:1;min-width:0}h1 small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--soft)}
+#scene{flex:none;position:relative;height:clamp(190px,31vh,270px);background:#080A10}
+#cv{width:100%;height:100%;display:block}
+#flash{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;font-weight:700;color:var(--gold);pointer-events:none}
+#flash span{background:#0B0E14E6;padding:5px 12px;border-radius:14px}
+#main{flex:1;min-height:0;overflow-y:auto;padding:16px 18px}
+#text p{margin:0 0 15px;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62;color:#EEF2F7}
+#text button{font:inherit;padding:0;border:0;background:none;color:inherit;border-bottom:1.5px dotted var(--cyan)}
+#text button.on{color:var(--cyan)}
+#gist{margin:0 0 15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);font-size:15px;line-height:1.65;color:var(--soft)}
+#note{margin:4px 0 0;padding-top:12px;border-top:1px solid #2B3444;font-size:15px;line-height:1.6;color:var(--soft)}#note b{display:block;margin-top:4px;color:var(--gold);font-weight:400}
+.foot{flex:none;border-top:1px solid #2B3444;padding:10px 16px 14px}
+#mean{min-height:24px;margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--cyan)}
+.acts{display:flex;gap:8px}
+.go{flex:1;height:50px;border:0;border-radius:25px;background:var(--cyan);color:#06232A;font-size:16px;font-weight:700}
+.acts .cap{height:50px;border-radius:25px}
+.cap[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.msg{max-width:88%;margin:0 0 12px;padding:11px 14px;border-radius:14px;background:var(--panel);border:1.5px solid #2F394A;font-size:17px;line-height:1.5}
+.msg small{display:block;margin-bottom:3px;font-size:13px;color:var(--soft)}
+.msg i{display:block;font-style:normal;margin-top:5px;font-size:14px;color:var(--soft)}
+.msg button{border:0;background:none;padding:8px 14px 0 0;min-height:36px;font-size:13px;color:var(--cyan)}
+.me{margin-left:auto;background:#113640;border-color:#1E5563;width:fit-content}
+.me.bad{background:#2A1F27;border-color:#5A3B48;letter-spacing:1px}
+#hints{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+#hints button{flex:none;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:15px}
+#say{display:flex;gap:8px}
+#in{flex:1;min-width:0;height:50px;border:1.5px solid var(--line);border-radius:25px;background:var(--panel);color:#fff;padding:0 18px;font-size:16px}
+#mic,#send{flex:none;width:50px;height:50px;padding:0;border-radius:25px}
+#mic.on{background:#B3261E;border-color:#B3261E}#send{background:var(--cyan);border-color:var(--cyan);color:#06232A}
+#more{display:flex;gap:8px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a class="cap" id="back" href="./" aria-label="回到刷词"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1><span lang="en">The Happy Prince</span><small id="where"></small></h1><a class="cap" href="the-happy-prince.txt" download="The Happy Prince.txt">下载全书</a></div>
+  <div id="scene"><canvas id="cv" role="img" aria-label="方块图书馆，一张桌子，书里的角色坐在对面"></canvas><div id="flash" role="status"></div></div>
+  <div id="main"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const BOOK = {"title": "The Happy Prince", "author": "Oscar Wilde", "pages": [{"text": ["High above the city, on a tall column, stood the statue of the Happy Prince. He was gilded all over with thin leaves of fine gold, for eyes he had two bright sapphires, and a large red ruby glowed on his sword-hilt.", "He was very much admired indeed. “He is as beautiful as a weathercock,” remarked one of the Town Councillors who wished to gain a reputation for having artistic tastes; “only not quite so useful,” he added, fearing lest people should think him unpractical, which he really was not.", "“Why can’t you be like the Happy Prince?” asked a sensible mother of her little boy who was crying for the moon. “The Happy Prince never dreams of crying for anything.”", "“I am glad there is someone in the world who is quite happy,” muttered a disappointed man as he gazed at the wonderful statue.", "“He looks just like an angel,” said the Charity Children as they came out of the cathedral in their bright scarlet cloaks and their clean white pinafores.", "“How do you know?” said the Mathematical Master, “you have never seen one.”", "“Ah! but we have, in our dreams,” answered the children; and the Mathematical Master frowned and looked very severe, for he did not approve of children dreaming."], "gist": "城里最高处站着快乐王子的雕像，浑身贴着金子，眼睛是蓝宝石，剑上有红宝石。人人都夸他，孩子们说他像天使，数学老师却不许孩子做梦。"}, {"text": ["One night there flew over the city a little Swallow. His friends had gone away to Egypt six weeks before, but he had stayed behind, for he was in love with the most beautiful Reed. He had met her early in the spring as he was flying down the river after a big yellow moth, and had been so attracted by her slender waist that he had stopped to talk to her.", "“Shall I love you?” said the Swallow, who liked to come to the point at once, and the Reed made him a low bow. So he flew round and round her, touching the water with his wings, and making silver ripples. This was his courtship, and it lasted all through the summer.", "“It is a ridiculous attachment,” twittered the other Swallows; “she has no money, and far too many relations,” and indeed the river was quite full of Reeds. Then, when the autumn came they all flew away.", "After they had gone he felt lonely, and began to tire of his ladylove. “She has no conversation,” he said, “and I am afraid that she is a coquette, for she is always flirting with the wind.” And certainly, whenever the wind blew, the Reed made the most graceful curtseys. “I admit that she is domestic,” he continued, “but I love travelling, and my wife, consequently, should love travelling also.”", "“Will you come away with me?” he said finally to her; but the Reed shook her head, she was so attached to her home.", "“You have been trifling with me,” he cried. “I am off to the Pyramids. Goodbye!” and he flew away."], "gist": "小燕子爱上了一根芦苇，为她留下了整个夏天。朋友们都飞去埃及了。他问芦苇愿不愿意一起走，芦苇舍不得家，他生气地飞走了。"}, {"text": ["All day long he flew, and at nighttime he arrived at the city. “Where shall I put up?” he said; “I hope the town has made preparations.”", "Then he saw the statue on the tall column.", "“I will put up there,” he cried; “it is a fine position, with plenty of fresh air.” So he alighted just between the feet of the Happy Prince.", "“I have a golden bedroom,” he said softly to himself as he looked round, and he prepared to go to sleep; but just as he was putting his head under his wing a large drop of water fell on him. “What a curious thing!” he cried; “there is not a single cloud in the sky, the stars are quite clear and bright, and yet it is raining. The climate in the north of Europe is really dreadful. The Reed used to like the rain, but that was merely her selfishness.”", "Then another drop fell.", "“What is the use of a statue if it cannot keep the rain off?” he said; “I must look for a good chimney-pot,” and he determined to fly away.", "But before he had opened his wings, a third drop fell, and he looked up, and saw—Ah! what did he see?", "The eyes of the Happy Prince were filled with tears, and tears were running down his golden cheeks. His face was so beautiful in the moonlight that the little Swallow was filled with pity.", "“Who are you?” he said.", "“I am the Happy Prince.”", "“Why are you weeping then?” asked the Swallow; “you have quite drenched me.”"], "gist": "燕子飞到城里，睡在雕像脚下。天上没有云，却有水滴落在他身上。他抬头一看，王子满脸是泪。燕子问：你为什么哭？"}], "glossary": {"column": "圆柱", "statue": "雕像", "gilded": "镀了金的", "sapphires": "蓝宝石", "ruby": "红宝石", "glowed": "发光", "sword-hilt": "剑柄", "admired": "受人赞赏", "weathercock": "屋顶上的风向鸡", "remarked": "评论说", "councillors": "议员", "reputation": "名声", "artistic": "有艺术眼光的", "fearing": "担心", "lest": "以免", "unpractical": "不切实际的", "sensible": "明智的，讲道理的", "muttered": "小声嘀咕", "disappointed": "失望的", "gazed": "凝视", "charity": "慈善；Charity Children：慈善学校的孩子", "cathedral": "大教堂", "scarlet": "鲜红的", "cloaks": "斗篷", "pinafores": "围裙式罩衫", "mathematical": "数学的；Mathematical Master：数学老师", "frowned": "皱眉", "severe": "严厉的", "approve": "赞成", "swallow": "燕子", "reed": "芦苇", "stayed": "留下", "moth": "飞蛾", "attracted": "被吸引", "slender": "纤细的", "waist": "腰", "bow": "鞠躬", "ripples": "波纹", "courtship": "追求，求爱", "lasted": "持续", "ridiculous": "可笑的", "attachment": "依恋", "twittered": "叽叽喳喳地说", "relations": "亲戚", "lonely": "孤单的", "ladylove": "心上人", "conversation": "交谈；has no conversation：不会聊天", "coquette": "爱卖弄风情的女子", "flirting": "调情", "graceful": "优雅的", "curtseys": "屈膝礼", "admit": "承认", "domestic": "顾家的，爱待在家里的", "consequently": "因此", "attached": "依恋的，舍不得的", "trifling": "戏弄；trifle with：玩弄（感情）", "pyramids": "金字塔", "nighttime": "夜里", "preparations": "准备", "alighted": "（鸟）落下", "position": "位置", "curious": "奇怪的", "single": "一个，单独的", "dreadful": "糟糕的", "merely": "只不过", "selfishness": "自私", "chimney-pot": "烟囱顶", "determined": "下定决心", "tears": "眼泪", "cheeks": "脸颊", "moonlight": "月光", "pity": "怜悯", "weeping": "哭泣", "drenched": "弄得湿透"}};
+const $ = id => document.getElementById(id), esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let S = {page: 0, done: [0, 0, 0], notes: ['', '', '']}; try { const v = JSON.parse(localStorage.getItem('shuaci-library') || 'null'); if (v && Array.isArray(v.done) && v.done.length === 3) S = v; } catch (e) {}
+const keep = () => { try { localStorage.setItem('shuaci-library', JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- 每页一个角色、一个问题、一组预先写好的回应 ----------
+   rules 从上往下找第一条对得上的：[正则, 英文回应, 中文, 场景里出现的东西] */
+const CAST = [
+ {who: 'child', name: '慈善学校的孩子', ask: ["You're new here. Look at the Happy Prince up there. Do you think he is really happy?", '你是新来的吧。看上面那个快乐王子，你觉得他真的快乐吗？'],
+  hints: ['I think he is', "I don't think he is happy, because", 'He looks like'],
+  rules: [
+   [/\b(chicken|rooster|hen|weathercock)\b/, 'A chicken? Here? Oh no. It is sitting on my homework.', '鸡？在这里？糟了，它坐在我的作业上。', 'chicken'],
+   [/\b(moon)\b/, 'I asked for the moon once. My mother gave me soup.', '我也要过月亮。我妈给了我一碗汤。', 'moon'],
+   [/\b(statue|stone|metal|not alive|isn't alive|dead|can't feel|cannot feel|no heart)\b/, "Shh! Don't say that so loudly. What if he can hear you?", '嘘！别说这么大声，万一他听得见呢？'],
+   [/\b(gold|golden|rich|money|ruby|sapphires?|jewels?)\b/, 'So gold makes people happy? I have one button. Am I sad, then?', '有金子就会快乐？我只有一颗纽扣，那我算难过吗？', 'coin'],
+   [/\b(angel|dreams?|dreaming)\b/, 'You dream too! Please do not tell the Mathematical Master.', '你也会做梦！千万别告诉数学老师。', 'star'],
+   [/\b(alone|lonely|no friends?|by himself)\b/, 'I never thought of that. It must be quiet up there at night.', '我从没这么想过。晚上那上面一定很安静。'],
+   [/\b(not|never|unhappy|sad|no)\b|n't\b/, 'Then why does everyone call him happy? Did anyone ask him?', '那大家为什么叫他"快乐"王子？有人问过他吗？'],
+   [/\b(yes|happy|smil\w+|i think he is|sure|of course)\b/, 'Maybe. But he never says anything. I talk a lot when I am happy.', '也许吧。可他从不说话。我一高兴，话就特别多。'],
+   [/\b(don't know|dont know|not sure|maybe|perhaps)\b/, 'That is an honest answer. The Mathematical Master never says "I don\'t know".', '这是句老实话。数学老师从来不说"我不知道"。']],
+  short: ['Is that all? Tell me why!', '就这些？告诉我为什么嘛！'], other: ['I never thought of it like that. I will dream about it tonight.', '我从没这样想过。今晚我要梦见它。']},
+ {who: 'bird', name: '小燕子', ask: ['I asked her to come to Egypt with me. She said no, so I left. Was I wrong?', '我请她跟我去埃及，她不肯，我就走了。我做错了吗？'],
+  hints: ['You should', 'I think you were wrong, because', 'If I were you, I would'],
+  rules: [
+   [/\bget(ting)? over (her|it|this)\b/, 'Get over her? I am a bird. I get over everything.', '走出来（飞过她）？我是鸟，什么都飞得过去。', 'star'],
+   [/\b(give up on|gave up on)\b/, 'I did not give up on her. She gave up on the sky.', '不是我放弃了她，是她放弃了天空。'],
+   [/\blet (her|him) down\b/, 'I let her down? She is the one who never stood up and left.', '我让她失望了？从没站起来走的人可是她。'],
+   [/\bmake up (your|her|my) mind\b/, 'I made up my mind. My wings are still thinking about it.', '我拿定主意了，可我的翅膀还在犹豫。'],
+   [/\b(marry|wife|married)\b/, 'Marry a plant? My mother would fall out of the nest.', '娶一棵植物？我妈会从窝里摔下来。'],
+   [/\b(eat|food|hungry|dinner|lunch)\b/, 'You want me to EAT her? I only asked for advice!', '你让我"吃"了她？我只是想听个建议！', 'fish'],
+   [/\b(egypt|pyramids?)\b/, 'Egypt is warm, and nobody there flirts with the wind. Look!', '埃及很暖和，那里没人跟风调情。你看！', 'pyramid'],
+   [/\b(roots?|plant|reed|cannot move|can't move|cant move|home)\b/, 'Oh. She has roots. You know, nobody told me that.', '哦……她有根。你知道吗，从来没人告诉过我。'],
+   [/\b(wait|stay|stayed|go back|come back|return|visit)\b/, 'Go back? It is getting cold, and I am very small.', '回去？天越来越冷了，而我这么小。'],
+   [/\b(sorry|apologi\w+|say sorry)\b/, 'I have never said sorry to a plant. Will you teach me?', '我从没跟植物道过歉，你教我好吗？'],
+   [/\b(love|heart)\b/, 'Love! It lasted all summer. For a swallow, that is a very long time.', '爱！整整一个夏天。对燕子来说，这可很久了。', 'heart'],
+   [/\b(not wrong|weren't wrong|wasn't wrong|right|no|fine|ok|okay)\b/, 'Thank you. Then why do I keep looking back at the river?', '谢谢。那我为什么还老回头看那条河？'],
+   [/\b(wrong|yes|selfish|bad|mistake)\b/, 'Hmm. I came here for a nice answer. I got a true one.', '唔。我想听好听的，你却给了句实话。']],
+  short: ['Birds like long songs. Say more!', '鸟喜欢长一点的歌，多说几句！'], other: ['You talk more than the Reed ever did. I like you.', '你比芦苇会聊天多了，我喜欢你。']},
+ {who: 'prince', name: '快乐王子', ask: ['Everyone calls me happy. But you see my tears. Why do you think I am weeping?', '人人都说我快乐，可你看见了我的眼泪。你猜，我为什么哭？'],
+  hints: ['Maybe you are weeping because', 'Did you lose', 'Can you see'],
+  rules: [
+   [/\b(umbrella|rain|raining)\b/, 'Thank you. But this rain comes from inside.', '谢谢你。可是这场雨，是从里面下的。', 'umbrella'],
+   [/\b(tissue|handkerchief|towel)\b/, 'How kind. Nobody has given me anything for a hundred years.', '你真好。好久好久没有人给过我东西了。', 'tissue'],
+   [/\b(hug)\b/, 'I cannot hug you back. But please do not stop.', '我没法回抱你，但请不要停。', 'heart'],
+   [/\b(poor|people|city|see|seen|look|children|hungry|help)\b/, 'You are very close. I stand so high that I can see everything.', '你已经很接近了。我站得这么高，什么都看得见。', 'star'],
+   [/\b(alone|lonely|friends?|nobody)\b/, 'Lonely? Yes, at night. But that is not the reason.', '孤单？夜里会有。但原因不是这个。'],
+   [/\b(love|miss|lost|lose|girl|princess)\b/, 'You think of love. The Swallow would like you.', '你想到了爱。燕子会喜欢你的。', 'heart'],
+   [/\b(cold|snow|winter|hurts?|pain|feet|legs|tired)\b/, 'My feet are fastened here. But my feet are not what hurts.', '我的脚被固定在这里。可疼的并不是脚。'],
+   [/\b(sell|steal|take your|ruby|sapphire|gold|money)\b/, 'You are looking at my gold. Everyone does. Look a little higher.', '你在看我的金子，人人都这样。再往上看一点。', 'coin'],
+   [/\b(happy|joy|laugh\w*)\b/, 'Tears of joy? I would like that. Not tonight.', '喜极而泣？那该多好。可惜今晚不是。'],
+   [/\b(sad|unhappy|cry\w*|sorry)\b/, 'Sad, yes. But sad for whom?', '难过，是的。可是，为谁难过呢？']],
+  short: ['Take your time. I am a statue. I can wait.', '慢慢说。我是雕像，我等得起。'], other: ['Nobody has ever guessed that. Stay with me a little longer.', '从来没人这样猜过。再陪我一会儿吧。']}
+];
+// 不管跟谁聊，提到这些东西，桌上就真的会出现
+const THINGS = [
+ [/\b(kopi|coffee)\b/, 'You put coffee on a library book. Very brave.', '你把咖啡放在图书馆的书上，真勇敢。', 'coffee'],
+ [/\bchicken rice\b/, 'It smells wonderful. The librarian is coming. Hide it!', '好香啊。管理员来了，快藏起来！', 'coffee'],
+ [/\b(chicken|hen|rooster)\b/, 'I said talk, not chicken. Well, now we are three.', '我说的是聊天，不是来只鸡。好吧，现在我们有三个了。', 'chicken'],
+ [/\bcats?\b/, 'A cat! It walked across page two. Now page two is missing.', '一只猫！它踩过第二页，现在第二页不见了。', 'cat'],
+ [/\bfish\b/, 'Why is there a fish? This is a dry book.', '怎么有条鱼？这是一本干的书。', 'fish']
+];
+const PHRASES = [[/\b(get|gets|got|getting) over\b/, 'get over'], [/\b(give|gave|given|giving) up on\b/, 'give up on'], [/\blet (her|him|me|you|them|us) down\b/, 'let down'], [/\b(make|made) up (your|my|her|his) minds?\b/, 'make up your mind'], [/\bcount(ed|ing)? on\b/, 'count on'], [/\blook(s|ed|ing)? forward to\b/, 'look forward to'], [/\b(find|found|finds) out\b/, 'find out'], [/\bfigur(e|ed|ing) (it )?out\b/, 'figure out'], [/\b(put|puts|putting) up with\b/, 'put up with'], [/\bmess(ed|ing)? (it |this )?up\b/, 'mess up'], [/\bturn(s|ed)? out\b/, 'turn out'], [/\b(run|ran|running) into\b/, 'run into'], [/\b(go|went|going|gone) through\b/, 'go through'], [/\b(get|got|getting) rid of\b/, 'get rid of'], [/\bwork(s|ed)? out\b/, 'work out'], [/\b(come|came) up with\b/, 'come up with'], [/\bshow(s|ed)? up\b/, 'show up'], [/\bget away with\b/, 'get away with'], [/\btak(e|en|ing) (a|its) toll\b/, 'take a toll on'], [/\bend(s|ed)? up\b/, 'end up']];
+function answer(raw) {
+  const c = CAST[S.page], t = raw.toLowerCase().replace(/[‘’]/g, "'");
+  if (/[\u3400-\u9fff]/.test(t)) return {garble: true};
+  if (!/[a-z]/.test(t)) return {r: [null, ...c.short]};
+  const first = c.rules.find(r => r[0].test(t)), thing = THINGS.find(r => r[0].test(t)); let r = first && (first[3] || !thing) ? first : thing || first;
+  if (!r) r = [null, ...(t.trim().split(/\s+/).length < 4 ? c.short : c.other)];
+  return {r, phrase: (PHRASES.find(p => p[0].test(t)) || [])[1]};
+}
+
+/* ---------- 方块场景：几十个盒子，一张画布，不用任何游戏引擎 ---------- */
+const cv = $('cv'), cx = cv.getContext('2d'); let props = [], hop = 0, running = false, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mix = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const gray = h => { const v = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), g = Math.round((v[0] * .3 + v[1] * .59 + v[2] * .11) * .55 + 12).toString(16).padStart(2, '0'); return '#' + g + g + g; };
+function paint(now) {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!r.width) return;
+  if (cv.width !== Math.round(r.width * d)) { cv.width = Math.round(r.width * d); } if (cv.height !== Math.round(r.height * d)) cv.height = Math.round(r.height * d);
+  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, r.width, r.height);
+  const U = Math.min(r.width / 11.4, r.height / 7), ox = r.width / 2, oy = r.height * .67;
+  const P = (x, y, z) => [ox + (x - y) * U * .86, oy + (x + y - 8) * U * .46 - z * U];
+  const quad = (c, ...p) => { cx.fillStyle = c; cx.strokeStyle = c; cx.lineWidth = .6; cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(...q) : cx.moveTo(...q)); cx.closePath(); cx.fill(); cx.stroke(); };
+  const box = ([x, y, z, w, e, h, c, lit]) => {
+    if (lit !== undefined && !S.done[lit]) c = gray(c); const X = x + w, Y = y + e, Z = z + h;
+    quad(mix(c, '#000000', .42), P(x, Y, z), P(X, Y, z), P(X, Y, Z), P(x, Y, Z)); quad(mix(c, '#000000', .22), P(X, y, z), P(X, Y, z), P(X, Y, Z), P(X, y, Z)); quad(c, P(x, y, Z), P(X, y, Z), P(X, Y, Z), P(x, Y, Z));
+  };
+  // 地面、两面书墙
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) box([i, j, -.3, 1, 1, .3, (i + j) % 2 ? '#8A5A3C' : '#7B4F34', 2]);
+  const ink = ['#D1495B', '#2E86AB', '#EDAE49', '#66A182', '#8D6BC4', '#E07A3F'];
+  const shelf = (side, lit) => { for (let s = 0; s < 3; s++) { const z = s * 1.35; side ? box([-.7, 0, z, .7, 8, .16, '#6B4226', lit]) : box([0, -.7, z, 8, .7, .16, '#6B4226', lit]);
+    for (let k = 0; k < 20; k++) { const h = .72 + ((k * 7 + s * 5) % 5) * .09, c = ink[(k * 5 + s * 3 + side) % 6], a = k * .4; if ((k + s * 3) % 9 === 8) continue; side ? box([-.6, a, z + .16, .5, .34, h, c, lit]) : box([a, -.6, z + .16, .34, .5, h, c, lit]); } }
+    side ? box([-.7, 0, 4.05, .7, 8, .16, '#6B4226', lit]) : box([0, -.7, 4.05, 8, .7, .16, '#6B4226', lit]); };
+  shelf(0, 0); shelf(1, 1);
+  // 桌子和人按远近排
+  const o = [], who = CAST[S.page].who, up = hop > now ? Math.abs(Math.sin((hop - now) / 110)) * .35 : 0;
+  const add = (k, ...b) => o.push([k, b]);
+  const man = (x, y, skin, shirt, hair, z = 0, lit, face) => add(x + y, [x, y, .2 + z, .8, .8, 1, shirt, lit], [x + .08, y + .08, 1.2 + z, .64, .64, .62, skin, lit], [x + .04, y + .04, 1.72 + z, .72, .72, .2, hair, lit], ...(face ? [[x + .2, y + .7, 1.48 + z, .1, .04, .14, '#1B1F27'], [x + .48, y + .7, 1.48 + z, .1, .04, .14, '#1B1F27']] : []));
+  if (who === 'child') man(3.4, 1.5, '#F1C7A3', '#C8323F', '#5B3A22', up, undefined, true);
+  if (who === 'bird') add(4.6, [3.2, 1.5, .2, 1.1, .8, .9, '#6B4226'], [3.4, 1.6, 1.1 + up, .7, .6, .5, '#27406B'], [3.5, 1.75, 1.55 + up, .45, .45, .4, '#27406B'], [3.5, 2.15, 1.15 + up, .5, .06, .32, '#F2F2F2'], [3.66, 2.2, 1.68 + up, .14, .22, .1, '#F5A623'], [3.55, 2.2, 1.8 + up, .08, .04, .1, '#FFFFFF'], [3.82, 2.2, 1.8 + up, .08, .04, .1, '#FFFFFF'], [3.15, 1.7, 1.25 + up, .25, .4, .14, '#1B2C4B']);
+  if (who === 'prince') add(4.6, [3.1, 1.3, 0, 1.3, 1, 1, '#8B94A3'], [3.4, 1.5, 1 + up, .75, .6, 1.05, '#F2B632'], [3.45, 1.52, 2.05 + up, .62, .56, .58, '#FFD166'], [3.42, 1.5, 2.6 + up, .7, .6, .16, '#F2B632'], [3.55, 2.08, 2.28 + up, .12, .04, .12, '#2D6BE0'], [3.82, 2.08, 2.28 + up, .12, .04, .12, '#2D6BE0'], [4.2, 1.9, 1.2 + up, .1, .1, .8, '#DCE3EC'], [4.13, 1.84, 1.3 + up, .24, .24, .18, '#E0243B']);
+  add(7.2, [2.2, 3, 0, .25, .25, 1, '#5A3820'], [5.4, 3, 0, .25, .25, 1, '#5A3820'], [2.2, 4.7, 0, .25, .25, 1, '#5A3820'], [5.4, 4.7, 0, .25, .25, 1, '#5A3820'], [2, 2.8, 1, 3.9, 2.4, .22, '#A9713F'], [3.3, 3.7, 1.22, .62, .8, .1, '#F4EBD6'], [3.95, 3.7, 1.22, .62, .8, .1, '#FFF8E7'], [2.3, 3.05, 1.22, .4, .4, .1, '#3C4657'], [2.44, 3.19, 1.32, .12, .12, .7, '#3C4657'], [2.25, 3, 1.95, .5, .5, .34, '#FFE08A']);
+  man(3.6, 5.7, '#2B323D', '#1792A8', '#20262F');
+  const T = {
+    chicken: (x, y, z) => [[x, y, z, .6, .45, .4, '#FFFFFF'], [x + .4, y + .1, z + .4, .26, .26, .3, '#FFFFFF'], [x + .46, y + .16, z + .7, .14, .14, .12, '#E0243B'], [x + .5, y + .36, z + .48, .1, .16, .08, '#F5A623']],
+    cat: (x, y, z) => [[x, y, z, .7, .36, .34, '#F08A3C'], [x + .5, y + .02, z + .3, .34, .34, .32, '#F08A3C'], [x + .52, y + .05, z + .62, .1, .1, .12, '#C9652A'], [x + .72, y + .05, z + .62, .1, .1, .12, '#C9652A'], [x - .1, y + .14, z + .3, .1, .1, .5, '#C9652A']],
+    fish: (x, y, z) => [[x, y, z, .6, .26, .24, '#5BC0DE'], [x - .2, y + .04, z, .2, .18, .34, '#2E86AB']],
+    coffee: (x, y, z) => [[x, y, z, .5, .5, .07, '#FFFFFF'], [x + .1, y + .1, z + .07, .3, .3, .32, '#FFFFFF'], [x + .14, y + .14, z + .39, .22, .22, .03, '#5B3317']],
+    coin: (x, y, z) => [0, 1, 2].map(k => [x + k * .2, y + (k % 2) * .2, z, .3, .3, .12 + k * .12, '#FFD166']),
+    umbrella: (x, y, z) => [[x + .35, y + .35, z, .08, .08, 1, '#DCE3EC'], [x, y, z + .95, .8, .8, .14, '#E0243B'], [x + .2, y + .2, z + 1.09, .4, .4, .12, '#FF6B6B']],
+    tissue: (x, y, z) => [[x, y, z, .6, .4, .26, '#5BC0DE'], [x + .2, y + .14, z + .26, .2, .12, .18, '#FFFFFF']],
+    pyramid: (x, y, z) => [0, 1, 2, 3].map(k => [x + k * .13, y + k * .13, z + k * .2, 1 - k * .26, 1 - k * .26, .2, k % 2 ? '#E9C46A' : '#DDB04F']),
+    heart: (x, y, z) => [[x + .12, y, z + .2, .2, .2, .2, '#FF5D73'], [x + .5, y, z + .2, .2, .2, .2, '#FF5D73'], [x, y, z + .1, .82, .2, .2, '#FF5D73'], [x + .2, y, z - .1, .42, .2, .2, '#FF5D73']].sort((a, b) => a[2] - b[2]),
+    star: (x, y, z) => [[x + .2, y, z, .2, .2, .2, '#FFD166'], [x, y, z + .2, .6, .2, .2, '#FFE08A'], [x + .2, y, z + .4, .2, .2, .2, '#FFD166']],
+    moon: (x, y, z) => [[x, y, z, .8, .3, .8, '#FFF3C4'], [x + .1, y + .06, z + .8, .6, .2, .1, '#FFF3C4']]
+  };
+  props.forEach((p, k) => { const t = Math.min(1, (now - p.at) / 420), b = calm ? 0 : (1 - t) * (1 - t) * 4, air = {heart: 1, star: 1, moon: 1}[p.k], x = [4.9, 2.9, 4.8][k % 3], y = [3.1, 3.2, 4.4][k % 3]; add(air ? 20 : 7.3 + k * .01, ...T[p.k](air ? 5.2 : x, air ? 1.2 + k * .3 : y, (air ? 2.4 : 1.22) + b)); });
+  o.sort((a, b) => a[0] - b[0]).forEach(q => q[1].forEach(box));
+}
+function play() { if (running) return; running = true; const f = n => { paint(n); if (n < hop || props.some(p => n - p.at < 450)) requestAnimationFrame(f); else { running = false; paint(n); } }; requestAnimationFrame(f); }
+new ResizeObserver(() => paint(performance.now())).observe(cv);
+function react(k) { const n = performance.now(); if (!calm) hop = n + 700; if (k) { props = [...props.filter(p => p.k !== k), {k, at: n}].slice(-3); } play(); }
+let flashAt = 0; function flash(t) { clearTimeout(flashAt); $('flash').innerHTML = `<span>${esc(t)}</span>`; flashAt = setTimeout(() => $('flash').innerHTML = '', 3200); }
+
+/* ---------- 朗读 ---------- */
+let voiceOn = false;
+function hush() { voiceOn = false; if (window.speechSynthesis) speechSynthesis.cancel(); const b = $('hear'); if (b) { b.textContent = '朗读'; b.setAttribute('aria-pressed', false); } }
+function speak(list, end) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); list.forEach((t, k) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .9; if (k === list.length - 1) u.onend = () => end && end(); speechSynthesis.speak(u); }); }
+
+/* ---------- 读 ---------- */
+function where() { $('where').textContent = `第 ${S.page + 1} 页，试读共 3 页`; }
+function read() {
+  hush(); props = []; where(); const p = BOOK.pages[S.page], keys = Object.keys(BOOK.glossary).sort((a, b) => b.length - a.length).map(k => k.replace(/[-]/g, '\\-')), rx = new RegExp(`(?<![A-Za-z-])(${keys.join('|')})(?![A-Za-z-])`, 'gi');
+  $('main').innerHTML = `<div id="gist" hidden>${esc(p.gist)}</div><div id="text" lang="en">${p.text.map(t => `<p>${esc(t).replace(rx, m => `<button data-w="${m.toLowerCase()}">${m}</button>`)}</p>`).join('')}</div>${S.notes[S.page] ? `<div id="note">你写在这页边上的话<b lang="en">${esc(S.notes[S.page])}</b></div>` : ''}`; $('main').scrollTop = 0;
+  $('foot').innerHTML = `<p id="mean" role="status">点带虚线的词看意思</p><div class="acts"><button class="cap" id="hear" aria-pressed="false">朗读</button><button class="cap" id="gb" aria-pressed="false">大意</button><button class="go" id="sit">坐下来聊</button></div>`;
+  if (!window.speechSynthesis) $('hear').hidden = true;
+  $('text').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#text .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); $('mean').textContent = b.textContent + '：' + BOOK.glossary[b.dataset.w]; };
+  $('hear').onclick = () => { if (voiceOn) return hush(); voiceOn = true; $('hear').textContent = '停止'; $('hear').setAttribute('aria-pressed', true); speak(p.text, hush); };
+  $('gb').onclick = () => { const g = $('gist'); g.hidden = !g.hidden; $('gb').setAttribute('aria-pressed', !g.hidden); if (!g.hidden) $('main').scrollTop = 0; };
+  $('sit').onclick = talk; paint(performance.now());
+}
+
+/* ---------- 聊 ---------- */
+let rec = null;
+function line(c, en, zh) {
+  const d = document.createElement('div'); d.className = 'msg'; d.innerHTML = `<small>${esc(c.name)}</small><span lang="en">${esc(en)}</span>${zh ? `<i hidden>${esc(zh)}</i><div>${window.speechSynthesis ? '<button>再听</button>' : ''}<button>看中文</button></div>` : ''}`; $('log').append(d);
+  const b = [...d.querySelectorAll('button')]; if (b.length) { b[b.length - 1].onclick = e => { const i = d.querySelector('i'); i.hidden = !i.hidden; e.target.textContent = i.hidden ? '看中文' : '收起中文'; }; if (b.length > 1) b[0].onclick = () => speak([en]); }
+  $('main').scrollTop = 1e6;
+}
+function talk() {
+  hush(); const c = CAST[S.page], R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  $('main').innerHTML = '<div id="log" role="log"></div>';
+  $('foot').innerHTML = `<div id="hints" lang="en">${c.hints.map(h => `<button>${esc(h)} …</button>`).join('')}</div><form id="say"><input id="in" lang="en" autocomplete="off" autocapitalize="sentences" maxlength="200" placeholder="用英语说" aria-label="用英语说"><button type="button" class="cap" id="mic" aria-label="用嘴说"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button class="cap" id="send" aria-label="说出去"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button></form><div id="more"><button class="cap" id="again">回去看这页</button><button class="go" id="next" hidden></button></div>`;
+  $('log').innerHTML = '<p style="margin:0 0 12px;font-size:13px;color:var(--soft)">对面是书里的角色，回答是预先写好的，不是真人。</p>'; line(c, ...c.ask); react(); speak([c.ask[0]]); more();
+  document.querySelectorAll('#hints button').forEach((b, k) => b.onclick = () => { $('in').value = c.hints[k] + ' '; $('in').focus(); });
+  $('again').onclick = read; $('say').onsubmit = e => { e.preventDefault(); const t = $('in').value.trim(); if (!t) return; $('in').value = ''; send(t); };
+  if (!R) $('mic').hidden = true;
+  $('mic').onclick = () => {
+    if (rec) return rec.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); rec = new R(); rec.lang = 'en-US'; rec.interimResults = true; $('mic').classList.add('on'); $('in').placeholder = '在听，说吧'; let err = '';
+    rec.onresult = e => { if ($('in')) $('in').value = [...e.results].map(r => r[0].transcript).join(''); }; rec.onerror = e => err = e.error;
+    rec.onend = () => { rec = null; if (!$('mic')) return; $('mic').classList.remove('on'); $('in').placeholder = '用英语说'; if (err) flash(err === 'not-allowed' || err === 'service-not-allowed' ? '没有麦克风权限，先打字也行' : '没听清，再说一次或打字'); };
+    try { rec.start(); } catch (e) { rec = null; $('mic').classList.remove('on'); flash('语音用不了，先打字'); }
+  };
+}
+function more() { const n = $('next'); n.hidden = !S.done[S.page]; n.textContent = S.page < 2 ? '翻到下一页' : '他到底为什么哭'; n.onclick = () => { if (S.page < 2) { S.page++; keep(); read(); } else end(); }; }
+function send(t) {
+  const c = CAST[S.page], a = answer(t), d = document.createElement('div'); d.className = 'msg me' + (a.garble ? ' bad' : ''); d.textContent = a.garble ? '咕噜咕噜 ▒▒ 咕噜 ▒' : t; if (!a.garble) d.lang = 'en'; $('log').append(d); $('main').scrollTop = 1e6;
+  if (a.garble) { react(); line(c, '…? Is that a bird song?', '……？这是鸟叫吗？'); flash('在这里，中文没有声音'); return; }
+  const first = !S.done[S.page]; S.done[S.page] = 1; S.notes[S.page] = t; keep();
+  setTimeout(() => { if (!$('log')) return; line(c, a.r[1], a.r[2]); react(a.r[3]); speak([a.r[1]]); more(); if (a.phrase) { react('star'); flash('你用上了 ' + a.phrase); } else if (first) flash('你说的话，让图书馆亮了一块'); }, 450);
+}
+function end() {
+  hush(); $('where').textContent = '试读结束';
+  $('main').innerHTML = `<div id="gist" style="color:#fff;font-size:16px">王子的回答在第 4 页，试读版还没做。想马上知道，可以下载全书接着读。</div><div id="note" style="border:0;padding:0">你在书边留下的三句话${S.notes.map(n => n ? `<b lang="en">${esc(n)}</b>` : '').join('')}</div>`; $('main').scrollTop = 0;
+  $('foot').innerHTML = '<div class="acts"><a class="cap" href="the-happy-prince.txt" download="The Happy Prince.txt">下载全书</a><button class="go" id="re">从头再玩一次</button></div>';
+  $('re').onclick = () => { S = {page: 0, done: [0, 0, 0], notes: ['', '', '']}; keep(); read(); };
+}
+addEventListener('pagehide', hush);
+read();
+</script>
+</body>
+</html>
