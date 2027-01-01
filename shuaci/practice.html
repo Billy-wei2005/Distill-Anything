@@ -92,7 +92,7 @@ function play(a, b, then, r = rate) {
 function hush() { seg = null; clearTimeout(stuck); if (ready && player.pauseVideo) player.pauseVideo(); }
 setInterval(() => {
   if (!ready || !seg || player.getPlayerState() !== 1) return;
-  const t = player.getCurrentTime(); if (Date.now() - jump < 1500 && (t < seg.a - 2 || t > seg.b + 1)) return;
+  noCaptions(); const t = player.getCurrentTime(); if (Date.now() - jump < 1500 && (t < seg.a - 2 || t > seg.b + 1)) return;
   if (t >= seg.b) { const f = seg.then; hush(); if (f) f(); }
 }, 60);
 function start() {
@@ -102,17 +102,21 @@ function start() {
       onReady: () => { ready = true; loaded = clip.video_id; if (seg) play(seg.a, seg.b, seg.then, seg.r); },
       onStateChange: e => {
         if (e.data !== 1) return;
-        player.setPlaybackRate((seg || last || {r: 1}).r); noCaptions(); setTimeout(noCaptions, 300); setTimeout(() => { if (player.getPlayerState() === 1) fails = 0; }, 800);
+        player.setPlaybackRate((seg || last || {r: 1}).r); try { player.unloadModule('captions'); } catch (x) {} setTimeout(() => { if (player.getPlayerState() === 1) fails = 0; }, 800);
         if ($('msg') && $('msg').textContent.startsWith('点一下视频')) say('');
         if (!seg && last) { seg = {...last, then: null}; if (player.getCurrentTime() > last.b - .2) { jump = Date.now(); player.seekTo(last.a, true); } }
       },
-      onApiChange: noCaptions,
       onError: () => { dead.add(clip.video_id); hush(); loaded = ''; ++fails >= 3 ? broken() : openWord(); }
     }
   });
 }
-// YouTube 自带字幕会露答案：它一加载就关掉
-function noCaptions() { try { player.setOption('captions', 'track', {}); } catch (x) {} try { player.unloadModule('captions'); } catch (x) {} }
+// YouTube 自带字幕会露答案。只在播放循环里查、真开着才关，最多每 0.5 秒一次；
+// 不能放进 onApiChange：关字幕本身会再触发它，页面会卡死
+let capAt = 0;
+function noCaptions() {
+  if (Date.now() - capAt < 500) return; capAt = Date.now();
+  try { const t = player.getOption('captions', 'track'); if (t && t.languageCode) player.setOption('captions', 'track', {}); } catch (x) {}
+}
 // 连着 3 段放不出来，多半是网络或 YouTube 的问题：停下来，不再往后跳
 function broken() {
   dead.clear(); fails = 0; $('title').textContent = '复习';
