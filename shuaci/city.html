@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>失语城：新加坡</title>
+<style>
+:root{--bg:#0B0E14;--panel:#141923;--line:#66748A;--soft:#B6C0CF;--cyan:#22D3EE;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{max-width:480px;height:100dvh;min-height:520px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.top{flex:none;display:flex;align-items:center;gap:14px;padding:12px 16px}
+#back{width:48px;height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);display:flex;align-items:center;justify-content:center}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font-size:17px;flex:1}.top span{font-size:14px;color:var(--soft)}
+#map{flex:1;min-height:0;position:relative}
+#cv{width:100%;height:100%;display:block;cursor:pointer}
+#tags button{position:absolute;transform:translate(-50%,-100%);min-width:64px;height:44px;padding:0 4px;border:0;background:none;font-size:13px;font-weight:700;white-space:nowrap}
+#tags i{font-style:normal;padding:5px 10px;border-radius:13px;background:#0B0E14E0;border:1.5px solid #3A4558;color:#C3CCD9}
+#tags .open i{border-color:#7A8AA3;color:#fff}
+#tags [aria-pressed=true] i{border-color:var(--cyan);color:var(--cyan)}
+.card{flex:none;padding:12px 16px 14px;border-top:1px solid #2B3444}
+.card b{font-size:17px}.card p{margin:5px 0 12px;min-height:44px;font-size:15px;line-height:1.5;color:var(--soft)}
+#go{width:100%;height:50px;border:1.5px solid var(--cyan);border-radius:25px;background:var(--cyan);color:#06232A;font-size:16px;font-weight:700}
+#go:disabled{background:var(--panel);border-color:var(--line);color:#9AA6B8;cursor:default}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><a id="back" href="./" aria-label="回到刷词"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>新加坡</h1><span id="lit"></span></div>
+  <div id="map"><canvas id="cv" aria-hidden="true"></canvas><div id="tags"></div></div>
+  <div class="card"><b id="name"></b><p id="note" role="status"></p><button id="go"></button></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let lib = null; try { lib = JSON.parse(localStorage.getItem('shuaci-library') || 'null'); } catch (e) {}
+const read = lib && Array.isArray(lib.done) ? lib.done.filter(Boolean).length : 0;
+// 一个地方一行：加新场景只要填 page，灰楼就会上色、能进
+const PLACES = [
+ {id: 'lib', name: '图书馆', x: 1, y: 1, w: 2.4, d: 1.8, page: 'library.html', note: read ? `《快乐王子》读到第 ${Math.min(read + 1, 4)} 页。书里的角色在桌边等你。` : '读一页《快乐王子》，和书里的角色坐下来聊。他们只听得懂英语。'},
+ {id: 'kopi', name: '咖啡店', x: 5.6, y: 1.2, w: 2, d: 1.6, note: '阿姨只听得懂 kopi 的叫法。叫错了，端来什么就喝什么。'},
+ {id: 'mart', name: '超市', x: 1, y: 4.6, w: 1.9, d: 1.8, note: '收银员会故意算错账，听不出来就白亏。'},
+ {id: 'school', name: '老师办公室', x: 5.9, y: 4.4, w: 1.7, d: 1.9, note: '谈孩子的教育。这一局你是家长，下一局你是老师。'},
+ {id: 'meet', name: '会议室', x: 1.3, y: 7.3, w: 1.6, d: 1.3, note: '谈判，或者演示你的项目。讲到一半，可能会停电。'},
+ {id: 'cafe', name: '咖啡馆', x: 6.8, y: 7.2, w: 1.5, d: 1.3, note: '隔壁桌在聊一个秘密，听懂了才能加入。'}];
+let sel = PLACES[0];
+const cv = $('cv'), cx = cv.getContext('2d'), N = 9.4; let U = 30, K = .5, ox = 0, oy = 0;
+const P = (x, y, z) => [ox + (x - y) * U * .86, oy + (x + y) * U * K - z * U * 1.12];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), hex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''), dark = (c, k) => hex(rgb(c).map(v => v * (1 - k)));
+const gray = h => { const v = rgb(h), g = (v[0] * .3 + v[1] * .59 + v[2] * .11) * .5 + 26; return hex([g, g, g * 1.06]); };
+function quad(c, ...p) { cx.fillStyle = c; cx.strokeStyle = c; cx.lineWidth = .6; cx.beginPath(); p.forEach((q, i) => i ? cx.lineTo(...q) : cx.moveTo(...q)); cx.closePath(); cx.fill(); cx.stroke(); }
+function box(x, y, z, w, d, h, c) { const X = x + w, Y = y + d, Z = z + h; quad(dark(c, .42), P(x, Y, z), P(X, Y, z), P(X, Y, Z), P(x, Y, Z)); quad(dark(c, .22), P(X, y, z), P(X, Y, z), P(X, Y, Z), P(X, y, Z)); quad(c, P(x, y, Z), P(X, y, Z), P(X, Y, Z), P(x, Y, Z)); }
+const ART = {
+ lib: (b, x, y, w, d) => { b(x, y, 0, w, d, 1.5, '#E8D8B4'); for (let k = 0; k < 5; k++) b(x + .2 + k * .46, y + d, 0, .16, .1, 1.3, '#FFF6DF'); b(x + .15, y + .15, 1.5, w - .3, d - .3, .3, '#C8553D'); b(x + .7, y + .5, 1.8, .22, .8, .7, '#2E86AB'); b(x + .94, y + .5, 1.8, .22, .8, .85, '#EDAE49'); b(x + 1.18, y + .5, 1.8, .22, .8, .62, '#66A182'); },
+ kopi: (b, x, y, w, d) => { b(x, y, 0, w, d, .9, '#F2C14E'); b(x - .1, y - .1, .9, w + .35, d + .35, .14, '#D1495B'); b(x + .3, y + d + .3, 0, .4, .4, .34, '#8FD3C1'); b(x + 1.1, y + d + .3, 0, .4, .4, .34, '#8FD3C1'); b(x + .7, y + .4, 1.04, .5, .5, .5, '#FFFFFF'); },
+ mart: (b, x, y, w, d) => { b(x, y, 0, w, d, 1, '#4FB286'); b(x + .1, y + d, .1, w - .5, .06, .55, '#CDEFF5'); b(x + .1, y + .1, 1, w - .2, .3, .5, '#F26B4E'); },
+ school: (b, x, y, w, d) => { b(x, y, 0, w, d, 1.5, '#F4F1E8'); for (let k = 0; k < 3; k++) b(x + .16 + k * .5, y + d, .85, .32, .05, .36, '#2E86AB'); b(x + .1, y + .1, 1.5, w - .2, d - .2, .14, '#2E5A88'); b(x + .7, y + .8, 1.64, .07, .07, .9, '#FFFFFF'); b(x + .77, y + .8, 2.2, .44, .05, .3, '#E0243B'); },
+ meet: (b, x, y, w, d) => { b(x, y, 0, w, d, 3.3, '#3D6FA5'); for (let k = 0; k < 6; k++) { b(x + .1, y + d, .25 + k * .5, w - .2, .04, .28, '#BFE3F5'); b(x + w, y + .1, .25 + k * .5, .04, d - .2, .28, '#BFE3F5'); } b(x + .4, y + .4, 3.3, .5, .4, .4, '#2B4E75'); },
+ cafe: (b, x, y, w, d) => { b(x, y, 0, w, d, .95, '#7B5236'); b(x - .05, y + d - .1, .75, w + .1, .5, .1, '#F4EBD6'); b(x + .5, y + .4, .95, .5, .5, .5, '#FFFFFF'); b(x + .58, y + .48, 1.45, .34, .34, .03, '#4A2A17'); }};
+function tree(x, y, h = .5) { box(x + .12, y + .12, 0, .14, .14, h, '#7A4E2D'); box(x - .06, y - .06, h, .5, .5, .42, '#3E8E5A'); box(x + .05, y + .05, h + .42, .28, .28, .22, '#57AD70'); }
+// 城市远处的三座高楼托着一条船形平台，和水边的小摩天轮
+function bay() { for (let k = 0; k < 3; k++) box(8.15, .55 + k * .95, 0, .5, .5, 2.9, '#B9C7D6'); box(8.05, .25, 2.9, .7, 3, .2, '#E3EAF2'); }
+function paint() {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!r.width) return; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, r.width, r.height);
+  U = Math.min(r.width / 16.4, r.height / 12.2); K = Math.max(.46, Math.min(.68, (r.height / U - 4.6) / (2 * N))); ox = r.width / 2; oy = r.height / 2 - N * U * K + U * 1.1;
+  box(-.5, -.5, -.55, N + 1, N + 1, .4, '#1F6F8B'); box(0, 0, -.15, N, N, .15, '#6FAE6B');
+  box(3.95, 0, 0, .95, N, .02, '#59616E'); box(0, 3.5, 0, N, .85, .02, '#59616E'); for (let k = 0; k < 10; k++) { if (Math.abs(k - 3.6) > .7) box(4.38, .2 + k * .95, .02, .08, .4, .01, '#E9E3C8'); if (Math.abs(k - 4) > .7) box(.2 + k * .95, 3.88, .02, .4, .08, .01, '#E9E3C8'); }
+  const o = PLACES.map(p => [p.x + p.w / 2 + p.y + p.d / 2, () => { const on = !!p.page; if (p === sel) { box(p.x - .22, p.y - .22, 0, p.w + .44, p.d + .44, .05, '#22D3EE'); } ART[p.id]((x, y, z, w, d2, h, c) => box(x, y, z + .05, w, d2, h, on ? c : gray(c)), p.x, p.y, p.w, p.d); }]);
+  [[.3, .3], [.3, 2.7], [3.3, .4], [5.1, 2.9], [3.2, 8.4], [3.3, 6.9], [5.3, 5.2], [5.5, 8.6], [8.5, 4.6], [8.6, 6.3], [.3, 8.8]].forEach(t => o.push([t[0] + t[1] + .4, () => tree(...t)])); o.push([9.4, bay]);
+  // 街上走着的小人
+  [[4.1, 2.2, '#D1495B'], [4.5, 5.6, '#EDAE49'], [2.4, 3.65, '#1792A8'], [7.4, 3.9, '#8D6BC4']].forEach(m => o.push([m[0] + m[1] + .2, () => { box(m[0], m[1], 0, .24, .24, .34, m[2]); box(m[0] + .03, m[1] + .03, .34, .18, .18, .2, '#E8B98F'); }]));
+  o.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
+  const H = {lib: 2.5, kopi: 1.5, mart: 1.5, school: 2.1, meet: 3.7, cafe: 1.5};
+  [...$('tags').children].forEach((b, k) => { const p = PLACES[k], q = P(p.x + p.w / 2, p.y + p.d / 2, H[p.id]); b.style.left = Math.max(44, Math.min(r.width - 44, q[0])) + 'px'; b.style.top = q[1] + 6 + 'px'; b.setAttribute('aria-pressed', p === sel); });
+}
+function choose(p) { sel = p; $('name').textContent = p.name; $('note').textContent = p.note; $('go').textContent = p.page ? '进去' : '还在盖'; $('go').disabled = !p.page; paint(); }
+$('tags').innerHTML = PLACES.map((p, k) => `<button data-k="${k}" class="${p.page ? 'open' : ''}"><i>${p.name}</i></button>`).join('');
+$('tags').onclick = e => { const b = e.target.closest('button'); if (b) choose(PLACES[b.dataset.k]); };
+cv.onclick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 1e9; PLACES.forEach(p => { const q = P(p.x + p.w / 2, p.y + p.d / 2, .6), d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = p; } }); if (bd < U * 2.2) choose(best); };
+$('go').onclick = () => location.href = sel.page;
+$('lit').textContent = `亮了 ${PLACES.filter(p => p.page).length} / ${PLACES.length}`;
+new ResizeObserver(paint).observe(cv); choose(sel);
+</script>
+</body>
+</html>
