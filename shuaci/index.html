@@ -40,9 +40,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .rail button[aria-pressed=true]{color:var(--cyan)}
 #speedT{height:27px;display:flex;align-items:center;font-size:16px;font-weight:800;color:#fff}
 #save[aria-pressed=true] svg{fill:currentColor}
-.param{border-top:1px solid #2B3444;padding:6px 16px 10px;font-size:13px;color:var(--soft)}
-.param summary{min-height:36px;display:flex;align-items:center;cursor:pointer}
-.param code{display:block;overflow-wrap:anywhere;color:#fff;font-size:12px;line-height:1.5}
+.foot{flex:none;border-top:1px solid #2B3444;padding:4px 16px 8px;font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:24px}
+.tabs button{border:0;background:none;padding:0;min-height:40px;font-size:13px;color:var(--soft)}
+.tabs button[aria-expanded=true]{color:#fff;font-weight:700}
+#listP:not([hidden]){display:flex;flex-direction:column;max-height:200px;overflow-y:auto;padding-bottom:4px}
+#listP button{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:0 10px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;color:#fff}
+#listP button span{flex:none;color:var(--soft);font-size:13px}
+#listP button[aria-current]{background:var(--panel)}
+#listP button[aria-current] b{color:var(--cyan)}
+#listP button:disabled{opacity:.5}
+#paramP code{display:block;overflow-wrap:anywhere;color:#fff;font-size:12px;line-height:1.5}
 .adj{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .adj button{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
 </style>
@@ -70,56 +78,61 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>换剧</button>
     </div>
   </div>
-  <details class="param"><summary>片段参数</summary>
-    <code id="json"></code>
-    <div class="adj"><button data-k="start" data-d="-0.5">起点早 0.5 秒</button><button data-k="start" data-d="0.5">起点晚 0.5 秒</button><button data-k="end" data-d="-0.5">终点早 0.5 秒</button><button data-k="end" data-d="0.5">终点晚 0.5 秒</button></div>
-  </details>
+  <div class="foot">
+    <div class="tabs"><button id="listT" aria-expanded="false" aria-controls="listP">片段列表</button><button id="paramT" aria-expanded="false" aria-controls="paramP">片段参数</button></div>
+    <div id="listP" hidden></div>
+    <div id="paramP" hidden>
+      <code id="json"></code>
+      <div class="adj"><button data-k="start" data-d="-0.5">起点早 0.5 秒</button><button data-k="start" data-d="0.5">起点晚 0.5 秒</button><button data-k="end" data-d="-0.5">终点早 0.5 秒</button><button data-k="end" data-d="0.5">终点晚 0.5 秒</button><button id="reset">还原</button><button id="copy">复制参数</button></div>
+    </div>
+  </div>
 </div>
 <script>
-// 片段库：word 词组，video_id 视频，start/end 起止秒，lines 每句 [开始秒, 结束秒, 英文, 中文]
-const CLIPS = [
-  {word:'figure out',video_id:'dAzuZ-V81I0',start:92.5,end:99.5,genre:'悬疑',title:'Happy Death Day',lines:[[93,96,"So I'm supposed to keep dying...",'所以我得一直死下去……'],[96,99.5,'until I {figure out} who my killer is?','直到我弄清楚是谁杀了我？']]},
-  {word:'figure out',video_id:'QlSAiI3xMh4',start:109,end:114,genre:'惊悚',title:'Snowden',lines:[[109,114,"This is everything I have. They're gonna {figure out} what I've done.",'我手里的全在这儿了。他们会查出我做了什么。']]},
-  {word:'figure out',video_id:'45Iuy6YmMBs',start:131,end:137.5,genre:'喜剧',title:'Happiness for Beginners',lines:[[131,133.8,'...life really takes a toll.','……生活真的很消磨人。'],[133.8,137.5,'You gotta {figure out} a way to fight back.','你得想出办法反击。']]},
-  {word:'figure out',video_id:'8KOgi5ENDYQ',start:86.5,end:91,genre:'爱情',title:'Red, White & Royal Blue',lines:[[86.5,91,'You need to {figure out} if you feel forever about him.','你得想清楚，你对他是不是一辈子的感情。']]},
-  {word:'end up',video_id:'VOJebaUWRfg',start:40.5,end:46,genre:'剧情',title:'Sully',lines:[[40.5,46,'Our job is to investigate how a plane {ended up} in the Hudson River.','我们的工作是查明飞机怎么会落到哈德逊河里。']]},
-  {word:'end up',video_id:'NqgjPRNRDSY',start:86,end:91,genre:'犯罪',title:'American Hustle',lines:[[86,91,'...how come you {end up} in this room with me right now?','……那你现在怎么会落到跟我坐在这屋里？']]},
-  {word:'end up',video_id:'zEYkLkJs5g0',start:7.4,end:13,genre:'喜剧',title:'Anger Management',lines:[[7.4,10.2,"You're having this horrible evening.",'你们这一晚过得糟透了。'],[10.2,13,'Now, how do you {end up} kissing again?','怎么最后又亲上了？']]},
-  {word:'end up',video_id:'vEZ0k5ySLTg',start:144,end:151,genre:'爱情',title:"She's All That",lines:[[144,148,'I mean, what did you {end up} losing?','我是说，你最后失去了什么？'],[148,151,'My best friend.','我最好的朋友。']]}
-];
-const MEAN = {'figure out':'figure out：想明白，弄清楚','end up':'end up：最后落到某个结果、某个地方'};
-const GLOSS = {so:'所以',"i'm":'我是',supposed:'应该，本该',to:'去，到',keep:'一直，继续',dying:'死（正在死）',until:'直到',i:'我',who:'谁',my:'我的',killer:'凶手',is:'是',this:'这',everything:'一切',have:'有',"they're":'他们是',gonna:'将要（going to）',what:'什么',"i've":'我已经',done:'做（完成）',life:'生活，人生',really:'真的',takes:'takes a toll：造成损耗',a:'一个',toll:'takes a toll：造成损耗',you:'你',gotta:'必须（have got to）',way:'办法',fight:'战斗',back:'fight back：反击',need:'需要',if:'是否，如果',feel:'感觉',forever:'永远',about:'关于，对',him:'他',our:'我们的',job:'工作',investigate:'调查',how:'怎么',plane:'飞机',in:'在……里',the:'这，那',hudson:'哈德逊（河名）',river:'河',come:'how come：怎么会',room:'房间',with:'和',me:'我',right:'right now：此刻',now:'现在',"you're":'你是',having:'经历，度过',horrible:'糟糕的',evening:'夜晚',do:'（助动词）',kissing:'接吻',again:'又，再次',mean:'意思是',did:'（助动词，过去）',losing:'失去',best:'最好的',friend:'朋友'};
+// 片段库在 clips.json：加词、加片段只改那个文件
+let CLIPS = [], WORDS = [], GLOSS = {};
 
 const $ = id => document.getElementById(id);
-const words = [...new Set(CLIPS.map(c => c.word))];
+const words = () => WORDS.filter(x => CLIPS.some(c => c.word === x.id));
+const word = () => words()[w];
 let w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
 const SPEEDS = [1, 0.75, 1.25]; let speed = 0, showZh = true;
 const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
 const dead = new Set();
+const isSaved = c => !!(saved[c.id] ?? saved[c.video_id]);
+let trims = {}; try { trims = JSON.parse(localStorage.getItem('shuaci-trims') || '{}'); } catch (e) {}
+const keepTrims = () => { try { localStorage.setItem('shuaci-trims', JSON.stringify(trims)); } catch (e) {} };
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+// 地址栏带上当前的词，复制链接就能直接打开它
+function remember() { const u = new URL(location.href); u.searchParams.set('w', word().id); history.replaceState(null, '', u); }
+function drawList() {
+  const c = cur();
+  $('listP').innerHTML = CLIPS.filter(x => x.word === word().id).map(x => `<button data-id="${x.id}" ${x === c ? 'aria-current="true"' : ''} ${dead.has(x.video_id) ? 'disabled' : ''}><b>${esc(x.title)}</b><span>${dead.has(x.video_id) ? '播不了' : esc(x.genre) + ' · ' + clock(x.start) + (isSaved(x) ? ' · 已收藏' : '')}</span></button>`).join('');
+}
 let saved = {}; try { saved = JSON.parse(localStorage.getItem('shuaci-saved') || '{}'); } catch (e) {}
 
-const list = () => CLIPS.filter(c => c.word === words[w] && !dead.has(c.video_id) && (genre === '全部' || c.genre === genre));
+const list = () => CLIPS.filter(c => c.word === word().id && !dead.has(c.video_id) && (genre === '全部' || c.genre === genre));
 const cur = () => list()[i];
 
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function lineHTML(en) {
-  return en.split(/(\{[^}]+\})/).filter(Boolean).map(p => p[0] === '{'
+  return esc(en).split(/(\{[^}]+\})/).filter(Boolean).map(p => p[0] === '{'
     ? `<button class="w hit" data-hit="1">${p.slice(1, -1)}</button>`
     : p.replace(/[A-Za-z']+/g, m => `<button class="w" data-w="${m.toLowerCase()}">${m}</button>`)).join('');
 }
 function draw() {
   const c = cur(), L = list();
-  $('word').textContent = words[w];
+  $('word').textContent = word().text; remember();
   $('genre').textContent = genre === '全部' ? '全部题材' : genre;
   if (!c) { $('count').textContent = ''; $('bars').innerHTML = ''; $('src').textContent = ''; $('lines').textContent = '这些片段暂时都播不了，换个词试试。'; $('json').textContent = ''; return; }
   $('count').textContent = (i + 1) + '/' + L.length;
   $('bars').innerHTML = L.map((_, k) => `<i><b style="width:${k < i ? 100 : 0}%"></b></i>`).join('');
   $('src').textContent = c.genre + ' · ' + c.title;
-  $('lines').innerHTML = c.lines.map(l => `<div class="row"><p class="en" lang="en">${lineHTML(l[2])}</p><p class="zh">${l[3]}</p></div>`).join('');
+  $('lines').innerHTML = c.lines.map(l => `<div class="row"><p class="en" lang="en">${lineHTML(l.en)}</p><p class="zh">${esc(l.zh)}</p></div>`).join('');
   $('pop').textContent = '';
-  $('save').setAttribute('aria-pressed', !!saved[c.video_id]);
+  $('save').setAttribute('aria-pressed', isSaved(c)); drawList();
   param();
 }
-function param() { const c = cur(); $('json').textContent = JSON.stringify({word: c.word, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
+function param() { const c = cur(); $('json').textContent = JSON.stringify({id: c.id, video_id: c.video_id, start: c.start, end: c.end, genre: c.genre}); }
 function load() {
   draw(); const c = cur(); if (!c || !ready) return;
   jumping = Date.now();
@@ -127,19 +140,19 @@ function load() {
   started ? player.loadVideoById(o) : player.cueVideoById(o);
 }
 function next() {
-  if (i < list().length - 1) i++; else { w = (w + 1) % words.length; i = 0; if (!list().length) genre = '全部'; }
+  if (i < list().length - 1) i++; else { w = (w + 1) % words().length; i = 0; if (!list().length) genre = '全部'; }
   load();
 }
 function hint() { $('hint').textContent = (started ? '' : '点视频开始播放。') + '上滑换下一段，左右滑换词。' + (dead.size ? `已跳过 ${dead.size} 段播不了的。` : ''); }
 function prev() { if (i > 0) { i--; load(); } }
-function switchWord(d) { w = (w + d + words.length) % words.length; i = 0; if (!list().length) genre = '全部'; load(); }
+function switchWord(d) { w = (w + d + words().length) % words().length; i = 0; if (!list().length) genre = '全部'; load(); }
 
 function tick() {
   const c = cur(); if (!ready || !c || !player.getCurrentTime) return;
   if (player.getPlayerState() !== 1) return;
   const t = player.getCurrentTime();
   if (Date.now() - jumping < 1500 && (t < c.start - 2 || t > c.end + 1)) return;
-  document.querySelectorAll('.row').forEach((r, k) => r.classList.toggle('on', t >= c.lines[k][0] - .3 && t < c.lines[k][1]));
+  document.querySelectorAll('.row').forEach((r, k) => r.classList.toggle('on', t >= c.lines[k].start - .3 && t < c.lines[k].end));
   const b = $('bars').children[i]; if (b) b.firstChild.style.width = Math.max(0, Math.min(100, (t - c.start) / (c.end - c.start) * 100)) + '%';
   if (t >= c.end) { jumping = Date.now(); loop ? player.seekTo(c.start, true) : next(); }
 }
@@ -151,25 +164,39 @@ window.onYouTubeIframeAPIReady = () => {
     events: {
       onReady: () => { ready = true; load(); setInterval(tick, 100); },
       onStateChange: e => { if (e.data === 1) { setRate(); try { player.unloadModule('captions'); } catch (x) {} } if ((e.data === 1 || e.data === 3) && !started) { started = true; hint(); } },
-      onError: () => { const c = cur(); if (!c) return; dead.add(c.video_id); hint(); if (i >= list().length) i = 0; if (!list().length && dead.size < CLIPS.length) { genre = '全部'; if (!list().length) w = (w + 1) % words.length; } load(); }
+      onError: () => { const c = cur(); if (!c) return; dead.add(c.video_id); hint(); if (i >= list().length) i = 0; if (!list().length && dead.size < CLIPS.length) { genre = '全部'; if (!list().length) w = (w + 1) % words().length; } load(); }
     }
   });
 };
-if (location.protocol === 'file:') $('hint').textContent = '直接双击打开时 YouTube 会拒绝播放，要放到网址上才能播。';
-const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
-
 $('next').onclick = next;
 $('wordBtn').onclick = () => switchWord(1);
-$('genre').onclick = () => { const g = ['全部', ...new Set(CLIPS.filter(c => c.word === words[w] && !dead.has(c.video_id)).map(c => c.genre))]; genre = g[(g.indexOf(genre) + 1) % g.length]; i = 0; load(); };
+$('genre').onclick = () => { const g = ['全部', ...new Set(CLIPS.filter(c => c.word === word().id && !dead.has(c.video_id)).map(c => c.genre))]; genre = g[(g.indexOf(genre) + 1) % g.length]; i = 0; load(); };
 $('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
 $('zhBtn').onclick = () => { showZh = !showZh; $('zhBtn').setAttribute('aria-pressed', showZh); $('zhT').textContent = showZh ? '中文' : '已隐藏'; $('lines').classList.toggle('hide-zh', !showZh); };
 $('speedBtn').onclick = () => { speed = (speed + 1) % SPEEDS.length; $('speedT').textContent = SPEEDS[speed] + '×'; setRate(); };
-$('save').onclick = () => { const c = cur(); if (!c) return; saved[c.video_id] = !saved[c.video_id]; try { localStorage.setItem('shuaci-saved', JSON.stringify(saved)); } catch (e) {} $('save').setAttribute('aria-pressed', saved[c.video_id]); };
+$('save').onclick = () => { const c = cur(); if (!c) return; saved[c.id] = !isSaved(c); try { localStorage.setItem('shuaci-saved', JSON.stringify(saved)); } catch (e) {} $('save').setAttribute('aria-pressed', isSaved(c)); drawList(); };
 $('lines').onclick = e => {
   const b = e.target.closest('.w'); if (!b) return;
-  $('pop').textContent = b.dataset.hit ? MEAN[words[w]] : b.textContent + '：' + (GLOSS[b.dataset.w] || '');
+  $('pop').textContent = b.dataset.hit ? word().text + '：' + word().meaning : b.textContent + '：' + (GLOSS[b.dataset.w] || '');
 };
-document.querySelectorAll('.adj button').forEach(b => b.onclick = () => { const c = cur(); if (!c) return; c[b.dataset.k] = Math.round((c[b.dataset.k] + Number(b.dataset.d)) * 10) / 10; param(); if (started) { jumping = Date.now(); player.seekTo(c.start, true); } });
+const replay = c => { if (started) { jumping = Date.now(); player.seekTo(c.start, true); } };
+document.querySelectorAll('.adj [data-k]').forEach(b => b.onclick = () => {
+  const c = cur(); if (!c) return;
+  const v = Math.max(0, Math.round((c[b.dataset.k] + Number(b.dataset.d)) * 10) / 10);
+  if (b.dataset.k === 'start' ? v > c.end - 1 : v < c.start + 1) return;
+  c[b.dataset.k] = v; trims[c.id] = {start: c.start, end: c.end}; keepTrims(); param(); drawList(); replay(c);
+});
+$('reset').onclick = () => { const c = cur(); if (!c) return; c.start = c.start0; c.end = c.end0; delete trims[c.id]; keepTrims(); param(); drawList(); replay(c); };
+$('copy').onclick = async () => { let ok = false; try { await navigator.clipboard.writeText($('json').textContent); ok = true; } catch (e) {} $('copy').textContent = ok ? '已复制' : '请长按上面的文字复制'; setTimeout(() => $('copy').textContent = '复制参数', 1500); };
+const panels = [['listT', 'listP'], ['paramT', 'paramP']];
+panels.forEach(([t, p]) => $(t).onclick = () => { const open = $(p).hidden; panels.forEach(([a, b]) => { $(b).hidden = !(open && a === t); $(a).setAttribute('aria-expanded', open && a === t); }); });
+$('listP').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const find = () => list().findIndex(c => c.id === b.dataset.id);
+  let k = find(); if (k < 0) { genre = '全部'; k = find(); }
+  if (k < 0) return;
+  i = k; $('listT').click(); load();
+};
 
 let p0 = null, wheelAt = 0; const z = $('swipe');
 z.addEventListener('pointerdown', e => p0 = [e.clientX, e.clientY]);
@@ -192,7 +219,17 @@ addEventListener('wheel', e => {
 z.addEventListener('wheel', e => {
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; if (Math.abs(e.deltaY) < 25 || Date.now() - wheelAt < 900) return; wheelAt = Date.now(); e.deltaY > 0 ? next() : prev(); }, {passive: true});
 addEventListener('keydown', e => { if (e.key === 'ArrowDown') next(); if (e.key === 'ArrowUp') prev(); if (e.key === 'ArrowRight') switchWord(1); if (e.key === 'ArrowLeft') switchWord(-1); });
-draw();
+(async () => {
+  try {
+    const d = await (await fetch('clips.json', {cache: 'no-cache'})).json();
+    WORDS = d.words; GLOSS = d.glossary;
+    CLIPS = d.clips.filter(c => c.status === 'approved').map(c => ({...c, start0: c.start, end0: c.end, ...trims[c.id]}));
+  } catch (e) { $('lines').textContent = location.protocol === 'file:' ? '要放到网址上才能打开，双击文件不行。' : '片段没读到，刷新再试一次。'; return; }
+  const want = (new URLSearchParams(location.search).get('w') || '').trim().toLowerCase().replace(/\s+/g, '-');
+  w = Math.max(0, words().findIndex(x => x.id === want));
+  draw();
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+})();
 </script>
 </body>
 </html>
