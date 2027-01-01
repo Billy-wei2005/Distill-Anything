@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>刷词：片段审核</title>
+<style>
+:root{--bg:#0B0E14;--panel:#141923;--line:#66748A;--soft:#B6C0CF;--cyan:#22D3EE;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#app{max-width:480px;height:100dvh;min-height:540px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 10px;font-size:15px}
+#word{color:var(--cyan);font-weight:700;font-size:18px}
+#left{color:var(--soft)}
+.video{width:100%;aspect-ratio:16/9;min-height:200px;background:#000;flex:none}
+.video iframe,#player{display:block;width:100%;height:100%;border:0}
+.text{flex:1;min-height:0;overflow-y:auto;padding:12px 16px}
+#src,#msg{font-size:14px;line-height:1.5;color:var(--soft)}
+#msg{color:#FFD27A}
+.row{margin-top:10px;color:#9AA6B8}
+.row.on{color:#fff}
+.row p{margin:0;line-height:1.4}
+.en{font-size:20px;font-weight:700}
+.en b{color:var(--cyan)}
+.zh{font-size:15px}
+.acts{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 12px;border-top:1px solid #2B3444}
+.acts button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:15px}
+.acts .big{min-height:54px;font-size:18px;font-weight:700}
+#ok{background:var(--cyan);border-color:var(--cyan);color:#06232A}
+.acts button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.acts button:disabled{opacity:.45;cursor:default}
+.wide{grid-column:1/-1}
+#out{width:100%;height:110px;margin-top:10px;background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><span id="word" lang="en"></span><span id="left"></span></div>
+  <div class="video"><div id="player"></div></div>
+  <div class="text">
+    <div id="src"></div><div id="msg" aria-live="polite"></div><div id="lines"></div>
+    <textarea id="out" readonly hidden aria-label="审核结果"></textarea>
+  </div>
+  <div class="acts">
+    <button id="early">字幕早了，+0.5 秒</button><button id="late">字幕晚了，−0.5 秒</button>
+    <button id="pad" aria-pressed="false">前后多听 3 秒</button><button id="back">回上一段</button>
+    <button id="no" class="big">不要</button><button id="ok" class="big">通过</button>
+    <button id="copy" class="wide">复制审核结果</button>
+  </div>
+</div>
+<script>
+// 审核结果只存在这台设备的浏览器里；点“复制审核结果”发给 Claude，才会改到 clips.json
+const $ = id => document.getElementById(id), KEY = 'shuaci-review';
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let CLIPS = [], WORDS = [], i = 0, pad = 0, player, ready = false, started = false, jumping = 0, res = {}, off = 0;
+try { res = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+// 每条结果带视频编号和原起点：片段以后换了，旧结果自动作废
+const sig = c => c.video_id + '@' + c.start;
+const got = c => { const r = res[c.id]; return r && r.sig === sig(c) ? r : null; };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(res)); } catch (e) {} };
+const cur = () => CLIPS[i];
+const from = () => Math.max(0, cur().start + off - pad), to = () => cur().end + off + pad;
+function head() {
+  const n = CLIPS.filter(got).length, r = cur() && got(cur());
+  $('left').textContent = n === CLIPS.length ? `全部审完，共 ${n} 段` : `已审 ${n} / ${CLIPS.length}`;
+  const c = cur(), set = CLIPS.filter(x => x.word === c.word);
+  $('word').textContent = WORDS.find(x => x.id === c.word).text;
+  $('src').textContent = `第 ${set.indexOf(c) + 1} 段，共 ${set.length} 段 · ${c.title}` + (off ? ` · 字幕已${off > 0 ? '推后' : '提前'} ${Math.abs(off)} 秒` : '') + (r ? ` · 之前选了${r.ok ? '通过' : '不要'}` : '');
+  $('back').disabled = i === 0;
+}
+function show() {
+  const c = cur(), r = got(c); off = r ? r.shift : 0; $('msg').textContent = started ? '' : '点视频开始播放，之后会自动连播。';
+  $('lines').innerHTML = c.lines.map(l => `<div class="row"><p class="en" lang="en">${esc(l.en).replace(/\{([^}]+)\}/g, '<b>$1</b>')}</p><p class="zh">${esc(l.zh)}</p></div>`).join('');
+  $('lines').parentNode.scrollTop = 0; head();
+  if (!ready) return;
+  jumping = Date.now(); const o = {videoId: c.video_id, startSeconds: from()};
+  started ? player.loadVideoById(o) : player.cueVideoById(o);
+}
+const replay = () => { if (ready && started) { jumping = Date.now(); player.seekTo(from(), true); player.playVideo(); } };
+function decide(ok) {
+  const c = cur(); res[c.id] = {ok, shift: off, sig: sig(c)}; keep();
+  const todo = [...CLIPS.keys()].map(k => (i + 1 + k) % CLIPS.length).find(k => !got(CLIPS[k]));
+  if (todo === undefined) { head(); if (ready) player.pauseVideo(); $('msg').textContent = '全部审完了。点“复制审核结果”，粘贴发给 Claude。'; return; }
+  i = todo; show();
+}
+function shift(d) { const v = Math.round((off + d) * 10) / 10; if (cur().start + v < 0) return; off = v; const r = got(cur()); if (r) { r.shift = off; keep(); } head(); replay(); }
+function tick() {
+  const c = cur(); if (!ready || player.getPlayerState() !== 1) return;
+  const t = player.getCurrentTime(); if (Date.now() - jumping < 1500 && (t < from() - 2 || t > to() + 1)) return;
+  document.querySelectorAll('.row').forEach((r, k) => r.classList.toggle('on', t >= c.lines[k].start + off - .3 && t < c.lines[k].end + off));
+  if (t >= to()) { jumping = Date.now(); player.seekTo(from(), true); }
+}
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    videoId: cur().video_id, width: '100%', height: '100%',
+    playerVars: {playsinline: 1, rel: 0, start: Math.floor(from()), cc_load_policy: 1, cc_lang_pref: 'en', origin: location.origin},
+    events: {
+      onReady: () => { ready = true; show(); setInterval(tick, 100); },
+      onStateChange: e => {
+        if (e.data !== 1) return;
+        if (!started) { started = true; $('msg').textContent = ''; }
+        const d = player.getDuration(); if (d && d < cur().end) $('msg').textContent = '视频比字幕时间还短，多半不是同一个版本。';
+      },
+      onError: () => { $('msg').textContent = '这段播不了，可以点“不要”。'; }
+    }
+  });
+};
+$('ok').onclick = () => decide(true);
+$('no').onclick = () => decide(false);
+$('early').onclick = () => shift(.5);
+$('late').onclick = () => shift(-.5);
+$('pad').onclick = () => { pad = pad ? 0 : 3; $('pad').setAttribute('aria-pressed', !!pad); replay(); };
+$('back').onclick = () => { if (i) { i--; show(); } };
+$('copy').onclick = async () => {
+  const done = CLIPS.filter(got), t = JSON.stringify({
+    审核: `${done.length}/${CLIPS.length}`,
+    通过: done.filter(c => got(c).ok && !got(c).shift).map(c => c.id),
+    通过并平移秒数: Object.fromEntries(done.filter(c => got(c).ok && got(c).shift).map(c => [c.id, got(c).shift])),
+    不要: done.filter(c => !got(c).ok).map(c => c.id)
+  });
+  $('out').value = t; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+  if (!ok) { $('out').hidden = false; $('out').scrollIntoView(); $('out').select(); }
+  $('copy').textContent = ok ? '已复制，粘贴发给 Claude' : '请手动复制上面框里的文字'; setTimeout(() => $('copy').textContent = '复制审核结果', 2500);
+};
+(async () => {
+  try {
+    const d = await (await fetch('clips.json', {cache: 'no-cache'})).json(); WORDS = d.words;
+    CLIPS = WORDS.flatMap(w => d.clips.filter(c => c.word === w.id && !c.reviewed));
+  } catch (e) { $('msg').textContent = '片段没读到，刷新再试一次。'; return; }
+  if (!CLIPS.length) { $('msg').textContent = '没有待审核的片段。'; document.querySelector('.acts').hidden = true; return; }
+  i = Math.max(0, CLIPS.findIndex(c => !got(c))); show();
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+})();
+</script>
+</body>
+</html>
