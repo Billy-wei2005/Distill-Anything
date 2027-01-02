@@ -101,6 +101,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .vf{flex:none;padding:10px 16px 14px;border-top:1px solid #2B3444}
 #vOk{width:100%;height:50px;border:1.5px solid var(--cyan);border-radius:25px;background:var(--cyan);color:#06232A;font-size:16px;font-weight:700}
 #vOk:disabled{background:var(--panel);border-color:var(--line);color:#9AA6B8;cursor:default}
+.fav .pick{display:flex;align-items:center;gap:10px}.fav .pick>span{flex:1;min-width:0}.fav svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fv{padding:12px 0 6px;border-bottom:1px solid #1F2735}.fv b{font-size:18px}.fv b+span{margin-left:10px;font-size:15px;color:var(--soft)}.fv p{margin:6px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.5}.fv p b{font-size:inherit;color:var(--cyan)}.fv small{display:block;margin-top:5px;font-size:13px;color:var(--soft)}
+.fv div{display:flex;gap:18px}.fv div button{height:44px;padding:0;border:0;background:none;font-size:14px;color:var(--soft)}.fv div .hearP{color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -372,7 +375,9 @@ function vFoot(text, f) { $('vOk').textContent = text; $('vOk').disabled = !f; $
 function drawSets() {
   const body = $('vBody'), y = body.scrollTop, u = used(), more = GROUPS.filter(g => g.words.some(has) && !g.words.some(id => u.has(id))), left = free().length;
   vHead(BURGER, '菜单', () => { leave(); menu(true); }, '词汇'); $('vCount').textContent = plan.length ? `已设 ${plan.length} 组` : '还没分组';
-  body.innerHTML = (plan.length ? '<div class="lb">播放顺序</div>' : '') + plan.map((g, k) => `<div class="grp ${k === from ? 'on' : ''}"><button class="pick" data-from="${k}" aria-pressed="${k === from}"><b>第 ${k + 1} 组 · ${esc(g.title)}</b><i>${names(g.words)}</i></button><button class="off1" data-del="${k}" aria-label="移除第 ${k + 1} 组">移除</button><div class="ud"><button data-up="${k}" aria-label="第 ${k + 1} 组往前排" ${k ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button data-down="${k}" aria-label="第 ${k + 1} 组往后排" ${k < plan.length - 1 ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>`).join('')
+  const fav = picks();
+  body.innerHTML = `<div class="grp fav"><button class="pick" id="favs"><span><b>我的收藏</b><i>${fav.length ? `${fav.length} 个：` + fav.slice(0, 4).map(x => esc(x.text)).join('、') + (fav.length > 4 ? ' …' : '') : '还没有。在图书馆点虚线词，再点收藏'}</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`
+    + (plan.length ? '<div class="lb">播放顺序</div>' : '') + plan.map((g, k) => `<div class="grp ${k === from ? 'on' : ''}"><button class="pick" data-from="${k}" aria-pressed="${k === from}"><b>第 ${k + 1} 组 · ${esc(g.title)}</b><i>${names(g.words)}</i></button><button class="off1" data-del="${k}" aria-label="移除第 ${k + 1} 组">移除</button><div class="ud"><button data-up="${k}" aria-label="第 ${k + 1} 组往前排" ${k ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button data-down="${k}" aria-label="第 ${k + 1} 组往后排" ${k < plan.length - 1 ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>`).join('')
     + (left ? '<div class="lb">再加一组</div>' : '') + more.map(g => `<div class="grp"><div class="pick"><b>${esc(g.title)}</b><i>${names(g.words)}</i></div><button class="add" data-add="${g.id}" aria-label="加入${esc(g.title)}">加入</button></div>`).join('')
     + (left ? `<button class="own" id="own">自己选 ${Math.min(SIZE, left)} 个</button>` : '');
   body.scrollTop = y;
@@ -381,12 +386,34 @@ function drawSets() {
 function swap(a, b) { [plan[a], plan[b]] = [plan[b], plan[a]]; if (from === a) from = b; else if (from === b) from = a; }
 $('vBody').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (b.id === 'own') return choose();
+  if (b.id === 'own') return choose(); if (b.id === 'favs') return favs();
   if (d.from) from = +d.from; else if (d.up) swap(+d.up, d.up - 1); else if (d.down) swap(+d.down, +d.down + 1);
   else if (d.del) { const k = +d.del; plan.splice(k, 1); if (from > k || from >= plan.length) from = Math.max(0, from - 1); }
   else if (d.add) { const g = GROUPS.find(x => x.id === d.add); plan.push({title: g.title, words: [...g.words]}); } else return;
   drawSets();
 };
+// 我的收藏：在图书馆等处存下的词（shuaci-picks）。有了影视片段的词会自动出现在“自己选”里
+const picks = () => { const v = store('picks', []); return Array.isArray(v) ? v : []; }, fa = new Audio(); let faId = '';
+function favs() {
+  const mute = () => { fa.pause(); faId = ''; $('vBody').querySelectorAll('.hearP').forEach(x => x.textContent = '听原文'); }, back = () => { mute(); $('vBody').scrollTop = 0; drawSets(); };
+  const draw = () => {
+    const list = picks(), need = list.filter(x => !has(x.id)); $('vCount').textContent = `${list.length} 个`;
+    $('vBody').innerHTML = list.map(x => `<div class="fv" data-id="${esc(x.id)}"><b lang="en">${esc(x.text)}</b><span>${esc(x.meaning)}</span><p lang="en">${esc(x.line).split(x.form).join(`<b>${esc(x.form)}</b>`)}</p><small>${esc(x.book)}，第 ${x.page} 页 · ${has(x.id) ? '已有片段，可以编组' : '还没有影视片段'}</small><div><button class="hearP">听原文</button><button class="drop">移除</button></div></div>`).join('') || '<div class="lb">还没有收藏。打开菜单里的“城市”，进图书馆，点虚线词，再点收藏。</div>';
+    need.length ? vFoot(`复制找片段清单，${need.length} 个词`, copy) : vFoot('没有要找片段的词', null);
+  };
+  const copy = async () => {
+    const t = JSON.stringify({note: '按“刷词 数据采集规范”为这些词找影视片段', clips_per_phrase: 5, phrases: picks().filter(x => !has(x.id)).map(x => ({id: x.id, text: x.text, meaning: x.meaning, forms: [x.text]}))}, null, 2); let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+    $('vOk').textContent = ok ? '已复制，发给找片段的 AI' : '没复制成功，再点一次';
+  };
+  vHead(BACK, '回到词汇', back, '我的收藏'); draw(); $('vBody').scrollTop = 0;
+  $('vBody').querySelectorAll('.fv').forEach(wire);
+  function wire(d) {
+    const id = d.dataset.id;
+    d.querySelector('.hearP').onclick = e => { e.stopPropagation(); const same = faId === id; mute(); if (same) return; faId = id; e.target.textContent = '停止'; fa.src = picks().find(x => x.id === id).voice; fa.onended = mute; fa.onerror = () => { mute(); e.target.textContent = '没有声音，再试一次'; }; fa.play().catch(() => {}); };
+    d.querySelector('.drop').onclick = e => { e.stopPropagation(); mute(); const srs = store('srs', {}); if (!has(id)) delete srs[id]; keep('srs', srs); keep('picks', picks().filter(x => x.id !== id)); const y = $('vBody').scrollTop; draw(); $('vBody').querySelectorAll('.fv').forEach(wire); $('vBody').scrollTop = y; };
+  }
+}
 // 自己选：剩下不到 5 个时，选完剩下的就行
 function choose() {
   const on = new Set(), ok = free().map(x => x.id), need = Math.min(SIZE, ok.length), taken = plan.flatMap((g, k) => g.words.filter(has).map(id => [id, k + 1])), srs = store('srs', {});

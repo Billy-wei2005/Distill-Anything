@@ -24,12 +24,13 @@ h1{margin:0;font-size:17px;flex:1;min-width:0}h1 small{display:block;margin-top:
 #main{flex:1;min-height:0;overflow-y:auto;padding:16px 18px}
 #text p{margin:0 0 15px;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62;color:#EEF2F7}
 #text button{font:inherit;padding:0;border:0;background:none;color:inherit;border-bottom:1.5px dotted var(--cyan)}
-#text button.on{color:var(--cyan)}
+#text button.on{color:var(--cyan)}#text button.kept{border-bottom-style:solid}
+#text p{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #text p.now{color:#fff;background:#16303A;box-shadow:0 0 0 8px #16303A;border-radius:4px}
 #gist{margin:0 0 15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);font-size:15px;line-height:1.65;color:var(--soft)}
 #note{margin:4px 0 0;padding-top:12px;border-top:1px solid #2B3444;font-size:15px;line-height:1.6;color:var(--soft)}#note b{display:block;margin-top:4px;color:var(--gold);font-weight:400}
 .foot{flex:none;border-top:1px solid #2B3444;padding:10px 16px 14px}
-#mean{min-height:24px;margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--cyan)}
+#mrow{min-height:44px;margin:0 0 8px;display:flex;align-items:center;gap:12px}#mean{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.4;color:var(--cyan)}#fav{flex:none}
 .acts{display:flex;gap:8px}
 .go{flex:1;height:50px;border:0;border-radius:25px;background:var(--cyan);color:#06232A;font-size:16px;font-weight:700}
 .acts .cap{height:50px;border-radius:25px}
@@ -208,14 +209,46 @@ function nextClip() { const q = list.shift(); if (!q) { const f = over; over = n
 au.onended = nextClip; au.onerror = () => { if (list.length || over) nextClip(); };
 function speak(who, texts, each, end) { list = texts.map((t, k) => ({f: key(who, t), k})).filter(q => q.f); step = each || null; over = end || null; nextClip(); }
 
+/* ---------- 收藏：存进 shuaci-picks，明天自动进“复习” ---------- */
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const picks = () => { const v = load('shuaci-picks', []); return Array.isArray(v) ? v : []; }, kept = id => picks().some(x => x.id === id);
+const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const tail = w => (w.match(/(ing|ed|ly|s)$/) || [''])[0];
+function pick(b) {
+  const id = b.dataset.w, srs = load('shuaci-srs', {}), old = picks();
+  if (kept(id)) { delete srs[id]; return save('shuaci-picks', old.filter(x => x.id !== id)) && save('shuaci-srs', srs); }
+  const p = b.closest('p'), k = [...p.parentNode.children].indexOf(p), t = BOOK.pages[S.page].text[k], r = document.createRange(); r.setStart(p, 0); r.setEndBefore(b);
+  let at = r.toString().length, form = b.textContent, from = 0, line = t;
+  for (const s of t.split(/(?<=[.!?][”’]?)\s+(?=[“‘A-Z])/)) { const a = t.indexOf(s, from); if (at >= a && at < a + s.length) line = s; from = a + s.length; }
+  const text = line.replace(/^[“‘]/, '').startsWith(form) ? id : form, words = Object.keys(BOOK.glossary).filter(w => w !== id && BOOK.glossary[w] !== BOOK.glossary[id]), same = words.filter(w => tail(w) === tail(id)), rest = words.filter(w => tail(w) !== tail(id));
+  const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  srs[id] = srs[id] || {step: 0, due: day(1)};
+  return save('shuaci-picks', [{id, text, form, meaning: BOOK.glossary[id], line, book: BOOK.title, page: S.page + 1, voice: 'voice/' + key('book', t) + '.mp3', others: [...mix(same), ...mix(rest)].slice(0, 6), at: day()}, ...old]) && save('shuaci-srs', srs);
+}
+
 /* ---------- 读 ---------- */
+// pos：下一次按“朗读”从第几段开始。点一段只读这一段，按钮才一直往下读
+let pos = 0;
+function readOut(k, only) {
+  hush(); const n = BOOK.pages[S.page].text.length, all = [...document.querySelectorAll('#text p')]; voiceOn = true; $('hear').textContent = '停止'; $('hear').setAttribute('aria-pressed', true);
+  list = BOOK.pages[S.page].text.map((t, i) => ({f: key('book', t), k: i})).slice(k, only ? k + 1 : n).filter(q => q.f);
+  step = q => { pos = q.k; all.forEach((x, i) => x.classList.toggle('now', i === q.k)); if (!only) all[q.k].scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}); };
+  over = () => { pos = (pos + 1) % n; hush(); }; nextClip();
+}
 function where() { $('where').textContent = `第 ${S.page + 1} 页，试读共 ${LAST + 1} 页`; }
 function read() {
-  hush(); props = []; where(); const p = BOOK.pages[S.page], keys = Object.keys(BOOK.glossary).sort((a, b) => b.length - a.length).map(k => k.replace(/[-]/g, '\\-')), rx = new RegExp(`(?<![A-Za-z-])(${keys.join('|')})(?![A-Za-z-])`, 'gi');
-  $('main').innerHTML = `<div id="gist" hidden>${esc(p.gist)}</div><div id="text" lang="en">${p.text.map(t => `<p>${esc(t).replace(rx, m => `<button data-w="${m.toLowerCase()}">${m}</button>`)}</p>`).join('')}</div>${S.notes[S.page] ? `<div id="note">你写在这页边上的话<b lang="en">${esc(S.notes[S.page])}</b></div>` : ''}`; $('main').scrollTop = 0;
-  $('foot').innerHTML = `<p id="mean" role="status">点带虚线的词看意思</p><div class="acts"><button class="cap" id="hear" aria-pressed="false">朗读</button><button class="cap" id="gb" aria-pressed="false">大意</button><button class="go" id="sit">坐下来聊</button></div>`;
-  $('text').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#text .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); $('mean').textContent = b.textContent + '：' + BOOK.glossary[b.dataset.w]; };
-  $('hear').onclick = () => { if (voiceOn) return hush(); voiceOn = true; $('hear').textContent = '停止'; $('hear').setAttribute('aria-pressed', true); speak('book', p.text, q => { const all = document.querySelectorAll('#text p'); all.forEach((x, k) => x.classList.toggle('now', k === q.k)); all[q.k].scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}); }, hush); };
+  hush(); pos = 0; props = []; where(); const p = BOOK.pages[S.page], keys = Object.keys(BOOK.glossary).sort((a, b) => b.length - a.length).map(k => k.replace(/[-]/g, '\\-')), rx = new RegExp(`(?<![A-Za-z-])(${keys.join('|')})(?![A-Za-z-])`, 'gi');
+  $('main').innerHTML = `<div id="gist" hidden>${esc(p.gist)}</div><div id="text" lang="en">${p.text.map(t => `<p>${esc(t).replace(rx, m => `<button data-w="${m.toLowerCase()}"${kept(m.toLowerCase()) ? ' class="kept"' : ''}>${m}</button>`)}</p>`).join('')}</div>${S.notes[S.page] ? `<div id="note">你写在这页边上的话<b lang="en">${esc(S.notes[S.page])}</b></div>` : ''}`; $('main').scrollTop = 0;
+  $('foot').innerHTML = `<div id="mrow"><p id="mean" role="status">点段落听这一段，点虚线词看意思</p><button class="cap" id="fav" hidden></button></div><div class="acts"><button class="cap" id="hear" aria-pressed="false">朗读</button><button class="cap" id="gb" aria-pressed="false">大意</button><button class="go" id="sit">坐下来聊</button></div>`;
+  let on = null; const star = () => { const k = kept(on.dataset.w); $('fav').hidden = false; $('fav').textContent = k ? '✓ 已收藏' : '＋ 收藏'; $('fav').setAttribute('aria-pressed', k); };
+  $('text').onclick = e => {
+    const b = e.target.closest('button'), q = e.target.closest('#text p');
+    if (b) { if (on) on.classList.remove('on'); on = b; b.classList.add('on'); $('mean').textContent = b.textContent + '：' + BOOK.glossary[b.dataset.w]; star(); return; }
+    if (!q || String(getSelection()).trim()) return;
+    q.classList.contains('now') ? hush() : readOut([...$('text').children].indexOf(q), true);
+  };
+  $('fav').onclick = () => { if (!pick(on)) return flash('没存上：浏览器不让保存，或者空间满了'); star(); document.querySelectorAll(`#text [data-w="${on.dataset.w}"]`).forEach(x => x.classList.toggle('kept', kept(on.dataset.w))); };
+  $('hear').onclick = () => voiceOn ? hush() : readOut(pos, false);
   $('gb').onclick = () => { const g = $('gist'); g.hidden = !g.hidden; $('gb').setAttribute('aria-pressed', !g.hidden); if (!g.hidden) $('main').scrollTop = 0; };
   $('sit').onclick = talk; paint(performance.now());
 }

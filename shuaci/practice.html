@@ -90,7 +90,7 @@ const GAPS = [1, 3, 7, 14], NEED = 3;
 let WORDS = [], CLIPS = [], GROUPS = [], srs = get('shuaci-srs', {});
 let done = get('shuaci-done', {}); if (done.day !== day()) done = {day: day(), n: 0};
 const clipsOf = w => CLIPS.filter(c => c.word === w.id);
-function enroll() { const seen = get('shuaci-seen', {}); WORDS.forEach(w => { if (!srs[w.id] && clipsOf(w).filter(c => seen[c.id]).length >= Math.min(NEED, clipsOf(w).length)) srs[w.id] = {step: 0, due: day()}; }); put('shuaci-srs', srs); }
+function enroll() { const seen = get('shuaci-seen', {}); WORDS.forEach(w => { if (!w.pick && !srs[w.id] && clipsOf(w).filter(c => seen[c.id]).length >= Math.min(NEED, clipsOf(w).length)) srs[w.id] = {step: 0, due: day()}; }); put('shuaci-srs', srs); }
 const due = () => WORDS.filter(w => srs[w.id] && srs[w.id].due <= day()).sort((a, b) => srs[a.id].due < srs[b.id].due ? -1 : 1);
 function grade(w, ok) {
   const s = srs[w.id];
@@ -161,7 +161,8 @@ const note = w => !srs[w.id] ? '还没复习过' : srs[w.id].due <= day() ? '今
 function readSets() {
   const v = get('shuaci-sets', []), mine = Array.isArray(v) && v.length, turn = list => list.map(g => ({title: g.title, words: g.words.map(id => WORDS.find(w => w.id === id)).filter(Boolean)})).filter(g => g.words.length);
   sets = turn(mine ? v : GROUPS).map((g, k) => ({...g, title: mine ? `第 ${k + 1} 组 · ${g.title}` : g.title}));
-  on = new Set((sets[mine ? Math.min(get('shuaci-set', 0), sets.length - 1) : -1] || {words: due()}).words.map(w => w.id));
+  const fav = WORDS.filter(w => w.pick); if (fav.length) sets.push({title: '我的收藏', words: fav});
+  on = new Set((sets[mine ? Math.min(get('shuaci-set', 0), sets.length - (fav.length ? 2 : 1)) : -1] || {words: due()}).words.map(w => w.id));
 }
 function frame(title, back) {
   release(); hush(); $('video').hidden = true; document.body.classList.add('sel'); $('title').textContent = title;
@@ -189,7 +190,7 @@ function ownPage() {
 function openWord() {
   document.body.classList.remove('sel'); $('home').hidden = false; $('backB').hidden = true;
   release(); if (at >= queue.length) return finish();
-  word = queue[at]; const ok = clipsOf(word).filter(c => !dead.has(c.video_id) && c.lines.some(l => l.target));
+  word = queue[at]; if (word.pick) return openPick(); const ok = clipsOf(word).filter(c => !dead.has(c.video_id) && c.lines.some(l => l.target));
   if (!ok.length) { queue.splice(at, 1); return openWord(); }
   const fresh = ok.filter(c => c.id !== (srs[word.id] || {}).last); clip = shuffle(fresh.length ? fresh : ok)[0];
   line = clip.lines.find(l => l.target); firstTry = true;
@@ -204,7 +205,7 @@ const kind = f => { const a = f.toLowerCase().split(' ')[0]; return /ing$/.test(
 function options() {
   const hit = line.en.match(/\{([^}]+)\}/)[1].toLowerCase(), k = kind(hit);
   const same = w => { const f = w.forms; return shuffle(f.filter(x => kind(x) === k))[0] || (k === 'pp' && f.find(x => kind(x) === 'past')) || f[0]; };
-  return shuffle([hit, ...shuffle(WORDS.filter(w => w.id !== word.id)).slice(0, 3).map(same)]).map(t => ({t, ok: t === hit}));
+  return shuffle([hit, ...shuffle(WORDS.filter(w => !w.pick && w.id !== word.id)).slice(0, 3).map(same)]).map(t => ({t, ok: t === hit}));
 }
 function fill() {
   $('title').textContent = '听声音填空';
@@ -225,6 +226,24 @@ function fill() {
     bar([['再听', () => whole()], speedBtn()]);
   };
   bar([['重新听', () => whole(ask)], speedBtn(), ['直接看题', ask, 'main']]); whole(ask);
+}
+
+// 收藏的词还没有影视片段：只做原句填空，声音是书里那一段的录音
+function openPick() {
+  const p = word.pick, last = () => at + 1 >= queue.length ? '完成' : '下一个', cap = p.form !== p.form.toLowerCase(); clip = {id: ''}; firstTry = true; hush();
+  const fit = t => cap ? t[0].toUpperCase() + t.slice(1) : t, line = x => esc(p.line).split(esc(p.form)).join(x);
+  $('video').hidden = true; $('title').textContent = '原句填空'; $('count').textContent = `${at + 1} / ${queue.length}`;
+  const hear = () => { if (voice && !voice.paused) { voice.pause(); return; } voice = new Audio(p.voice); voice.onerror = () => say('这段声音没放出来，检查网络再试。'); voice.play().catch(() => {}); };
+  stage.innerHTML = `<p class="zh">${esc(p.meaning.split('；')[0])}</p><p class="en" lang="en" id="q">${line('<span class="gap" role="img" aria-label="空格"></span>')}</p><p id="msg" role="status">空格里是哪个词？</p><div class="opts" lang="en"></div>`; stage.scrollTop = 0;
+  shuffle([{t: p.form, ok: true}, ...shuffle(p.others.slice(0, 3)).map(t => ({t: fit(t)}))]).forEach(o => {
+    const b = document.createElement('button'); b.textContent = o.t; stage.querySelector('.opts').append(b);
+    b.onclick = () => {
+      b.disabled = true; b.className = o.ok ? 'yes' : 'no'; if (!o.ok) { firstTry = false; say('不是这个，再想一想，也可以听原文。'); return; }
+      stage.querySelectorAll('.opts button').forEach(x => x.disabled = true); $('q').innerHTML = line(`<b>${esc(p.form)}</b>`); grade(word, firstTry);
+      say((firstTry ? '对了。' : '对了，这个词明天再来一次。') + word.text + '：' + word.meaning); bar([['听原文', hear], [last(), nextWord, 'main']]);
+    };
+  });
+  bar([['听原文', hear]]);
 }
 
 // 第 2 步：看中文排句子。11 个词以上并成小块
@@ -300,7 +319,7 @@ function finish() {
 }
 addEventListener('pagehide', release);
 (async () => {
-  try { const d = await (await fetch('clips.json', {cache: 'no-cache'})).json(); GROUPS = d.groups || []; CLIPS = d.clips.filter(c => c.status === 'approved'); WORDS = d.words.filter(w => clipsOf(w).length); }
+  try { const d = await (await fetch('clips.json', {cache: 'no-cache'})).json(); GROUPS = d.groups || []; CLIPS = d.clips.filter(c => c.status === 'approved'); WORDS = d.words.filter(w => clipsOf(w).length); const v = get('shuaci-picks', []); (Array.isArray(v) ? v : []).forEach(x => { if (!WORDS.some(w => w.id === x.id)) WORDS.push({id: x.id, text: x.text, meaning: x.meaning, pick: x}); }); }
   catch (e) { stage.innerHTML = '<p class="say">片段没读到，刷新再试一次。</p>'; return; }
   enroll(); readSets(); homePage();
 })();
