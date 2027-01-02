@@ -163,7 +163,7 @@ let GROUPS = [], sets = store('sets', []), cur1 = store('set', 0), all = store('
 const has = id => CLIPS.some(c => c.word === id), W1 = id => WORDS.find(x => x.id === id);
 const words = () => (sets.length ? (all ? sets.flatMap(g => g.words) : sets[cur1].words).map(W1).filter(Boolean) : WORDS).filter(x => has(x.id));
 const word = () => words()[w];
-let hintAt = 0, w = 0, i = 0, genre = '全部', loop = true, player, ready = false, started = false, jumping = 0;
+let hintAt = 0, w = 0, i = 0, genre = '全部', loop = false, player, ready = false, started = false, jumping = 0;
 const SPEEDS = [1, 0.5]; let speed = 0, showZh = true;
 const setRate = () => { if (ready && player.setPlaybackRate) player.setPlaybackRate(SPEEDS[speed]); };
 const dead = new Set();
@@ -332,7 +332,10 @@ wheel.addEventListener('keydown', e => {
   if (n) { e.preventDefault(); e.stopPropagation(); soundOn(); glide((spin ? goal : Math.round(pos)) + n); }
   else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
 });
-$('loop').onclick = () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
+// 默认自动：一个词的段落全放完，自动换下一个词；点成“循环”才反复放同一段。记住上次的选择
+const loopUI = () => { $('loop').setAttribute('aria-pressed', loop); $('loopT').textContent = loop ? '循环' : '自动下一段'; };
+loop = store('loop', false) === true; loopUI();
+$('loop').onclick = () => { loop = !loop; keep('loop', loop); loopUI(); };
 $('zhBtn').onclick = () => { showZh = !showZh; $('zhBtn').setAttribute('aria-pressed', showZh); $('zhT').textContent = showZh ? '中文' : '已隐藏'; $('lines').classList.toggle('hide-zh', !showZh); };
 $('speedBtn').onclick = () => { speed = (speed + 1) % SPEEDS.length; $('speedT').textContent = SPEEDS[speed] + '×'; setRate(); };
 $('save').onclick = () => { const c = cur(); if (!c) return; saved[c.id] = !isSaved(c); try { localStorage.setItem('shuaci-saved', JSON.stringify(saved)); } catch (e) {} $('save').setAttribute('aria-pressed', isSaved(c)); drawList(); };
